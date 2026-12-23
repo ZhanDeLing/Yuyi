@@ -1,6 +1,6 @@
 /* 《余忆》网页/手机版弹窗视图层（View - Overlays）：医学知识、回忆档案、多槽位存档、3D 拆信 */
 function openMedSheet(cardId){
- stopAuto();modal=false;showLog=false;activeSheet='med'
+ pauseAutoTimer();modal=false;showLog=false;activeSheet='med'
  if(cardId)selCardId=cardId
  else if(profile.unlocked_cards.length){
   const unread=profile.unlocked_cards.find(id=>!profile.read_cards.includes(id))
@@ -10,12 +10,12 @@ function openMedSheet(cardId){
  hideToast();draw();renderOverlay()
 }
 function openArchivesSheet(tabName){
- stopAuto();modal=false;showLog=false;activeSheet='archives'
+ pauseAutoTimer();modal=false;showLog=false;activeSheet='archives'
  arcTab=tabName||'endings';arcDetail=''
  draw();renderOverlay()
 }
 function openSavesSheet(){
- stopAuto();modal=false;showLog=false;activeSheet='saves';savePending=null;saveMsg=''
+ pauseAutoTimer();modal=false;showLog=false;activeSheet='saves';savePending=null;saveMsg=''
  draw();renderOverlay()
 }
 function openFastSheet(){
@@ -27,7 +27,7 @@ function openResetConfirm(){
  draw();renderOverlay()
 }
 function openLetterCeremony(fromStory){
- stopAuto();modal=false;showLog=false;activeSheet='letter'
+ pauseAutoTimer();modal=false;showLog=false;activeSheet='letter'
  letterMode={fromStory:!!fromStory,phase:'sealed'}
  if(!profile.archives.includes('letter_full')){profile.archives.push('letter_full');persist()}
  draw();renderOverlay()
@@ -35,6 +35,7 @@ function openLetterCeremony(fromStory){
 function closeOverlay(){
  activeSheet=null;letterMode=null;savePending=null
  overlay.className='';overlay.textContent='';draw()
+ if(autoPlay)scheduleAuto()
 }
 function oel(tag,cl,t,p){
  let e=document.createElement(tag);if(cl)e.className=cl

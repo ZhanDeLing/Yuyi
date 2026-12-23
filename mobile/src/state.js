@@ -227,17 +227,22 @@ function canFast(st){
  let n=book[st.at]
  return !!n.lines[st.idx]&&!n.end&&!NO_FAST.has(st.at)
 }
-function stopAuto(){
- autoPlay=false
+function pauseAutoTimer(){
  if(autoTimer){clearTimeout(autoTimer);autoTimer=null}
 }
+function stopAuto(){
+ autoPlay=false
+ pauseAutoTimer()
+}
 function scheduleAuto(){
- if(autoTimer){clearTimeout(autoTimer);autoTimer=null}
- if(!autoPlay||!s||modal||showLog||activeSheet||!canFast(s)){stopAuto();return}
+ pauseAutoTimer()
+ if(!autoPlay||!s||!book[s.at]||book[s.at].end){if(autoPlay)stopAuto();return}
+ if(modal||showLog||activeSheet||!canFast(s))return
  const q=book[s.at].lines[s.idx]
  const ms=Math.max(1400,Math.min(3400,1100+(q.text||'').length*55))
  autoTimer=setTimeout(()=>{
-  if(!autoPlay||!s||modal||showLog||activeSheet||!canFast(s)){stopAuto();draw();return}
+  if(!autoPlay||!s||!book[s.at]||book[s.at].end){stopAuto();draw();return}
+  if(modal||showLog||activeSheet||!canFast(s))return
   act('@next')
  },ms)
 }

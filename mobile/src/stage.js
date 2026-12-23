@@ -53,7 +53,7 @@ function go(st,to){
 function act(id){
  if(activeSheet)return
  let fx=null
- if(id==='@menu'){stopAuto();if(showLog)showLog=false;else modal=!modal}
+ if(id==='@menu'){pauseAutoTimer();if(showLog)showLog=false;else modal=!modal}
  else if(id==='@med'){openMedSheet();return}
  else if(id==='@archives'){openArchivesSheet('endings');return}
  else if(id==='@rewind'){openArchivesSheet('flow');return}
@@ -61,7 +61,7 @@ function act(id){
  else if(id==='@fast'){openFastSheet();return}
  else if(id==='@reset'){openResetConfirm();return}
  else if(id==='@auto'){autoPlay=!autoPlay;draw();if(autoPlay)scheduleAuto();else stopAuto();return}
- else if(id==='@log'){stopAuto();showLog=true}
+ else if(id==='@log'){pauseAutoTimer();showLog=true}
  else if(id==='@log_close'){showLog=false}
  else if(id==='@hint_mode'){alwaysHint=!alwaysHint}
  else if(id==='@font'){largeText=!largeText}
@@ -69,7 +69,7 @@ function act(id){
  else if(id==='@bgm+'){quiet=false;bgmVol=Math.min(100,bgmVol+10)}
  else if(id==='@sfx-'){quiet=false;sfxVol=Math.max(0,sfxVol-10);fx='tap'}
  else if(id==='@sfx+'){quiet=false;sfxVol=Math.min(100,sfxVol+10);fx='tap'}
- else if(id==='@help'){stopAuto();helpStep++}
+ else if(id==='@help'){pauseAutoTimer();helpStep++}
  else if(id==='@sound'){quiet=!quiet;if(!quiet&&bgmVol<=0&&sfxVol<=0){bgmVol=35;sfxVol=55}}
  else if(id==='@start'){stopAuto();s={version:8,at:'door',idx:0,flags:{},log:[],cp:{}};helpStep=0;modal=showLog=false;checkUnlocks('door')}
  else if(id==='@resume'&&saved){stopAuto();s=JSON.parse(JSON.stringify(saved));helpStep=0;modal=showLog=false;checkUnlocks(s.at)}
@@ -101,11 +101,11 @@ function act(id){
    if(s.idx>=v.lines.length){
     lastLineTs=performance.now()
     if(!v.options.length){go(s,v.to);checkUnlocks(s.at);fx=stepSfx(prev,s,null)}
-    if(!canFast(s))stopAuto()
+    if(book[s.at]&&book[s.at].end)stopAuto();else if(!canFast(s))pauseAutoTimer()
    }
    helpStep=0
   }else{
-   stopAuto()
+   pauseAutoTimer()
    if(performance.now()-lastLineTs<220)return
    let o=v.options.find(a=>a.id===id&&ok(a.if,s.flags))
    if(!o)return

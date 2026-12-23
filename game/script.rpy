@@ -52,7 +52,6 @@ label read_yy:
                 $ yy_state = _loaded
                 $ yy_help = 0
         elif cmd_yy == "@finish_letter":
-            $ yy_auto_play = False
             $ yy_state = yc.advance(novel, yy_state, "@finish_letter")
             $ check_unlocks_yy(yy_state["at"])
             $ yy_help = 0
@@ -73,7 +72,7 @@ label read_yy:
                 $ yy_help = 0
             $ yy_state = next_state
             $ check_unlocks_yy(yy_state["at"])
-            if not yc.can_fast(novel, yy_state):
+            if novel[yy_state["at"]].get("end"):
                 $ yy_auto_play = False
     return
 

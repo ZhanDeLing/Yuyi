@@ -82,7 +82,12 @@ class Player(QWidget):
                     self.vm.state = core.advance(BOOK, self.vm.state, '@finish_letter')
                     self.vm.check_unlocks()
                     self.vm.save_to_disk()
+                if self.vm.auto_play:
+                    self.schedule_auto()
         self.repaint()
+
+    def pause_auto_timer(self):
+        self.auto_timer.stop()
 
     def stop_auto(self):
         self.vm.auto_play = False
@@ -91,19 +96,24 @@ class Player(QWidget):
     def schedule_auto(self):
         self.auto_timer.stop()
         vm = self.vm
-        if not vm.auto_play or not vm.state or vm.paused or vm.show_log or vm.letter_anim or not core.can_fast(BOOK, vm.state):
-            self.stop_auto()
+        if not vm.auto_play or not vm.state or BOOK[vm.state['at']].get('end'):
+            if vm.auto_play:
+                self.stop_auto()
+            return
+        if vm.paused or vm.show_log or vm.letter_anim or not core.can_fast(BOOK, vm.state):
             return
         q = BOOK[vm.state['at']]['lines'][vm.state['idx']]
         ms = max(1400, min(3400, 1100 + len(q.get('text', '')) * 55))
         self.auto_timer.start(ms)
 
     def on_auto_tick(self):
-        if self.vm.auto_play and self.vm.state and core.can_fast(BOOK, self.vm.state):
-            self.dispatch('next')
-        else:
+        vm = self.vm
+        if not vm.auto_play or not vm.state or BOOK[vm.state['at']].get('end'):
             self.stop_auto()
             self.repaint()
+            return
+        if core.can_fast(BOOK, vm.state):
+            self.dispatch('next')
 
     def play(self, fx=None):
         vm = self.vm
@@ -131,29 +141,37 @@ class Player(QWidget):
             self.repaint()
             return
         elif key == '@med':
-            self.stop_auto()
+            self.pause_auto_timer()
             vm.paused = False
             vm.toast_msg = ''
             MedicalDialog(self).exec_()
             self.repaint()
+            if vm.auto_play:
+                self.schedule_auto()
             return
         elif key == '@archives':
-            self.stop_auto()
+            self.pause_auto_timer()
             vm.paused = False
             ArchivesDialog(self, initial_tab=0).exec_()
             self.repaint()
+            if vm.auto_play:
+                self.schedule_auto()
             return
         elif key == '@rewind':
-            self.stop_auto()
+            self.pause_auto_timer()
             vm.paused = False
             ArchivesDialog(self, initial_tab=1).exec_()
             self.repaint()
+            if vm.auto_play:
+                self.schedule_auto()
             return
         elif key == '@saves':
-            self.stop_auto()
+            self.pause_auto_timer()
             vm.paused = False
             SavesDialog(self).exec_()
             self.repaint()
+            if vm.auto_play:
+                self.schedule_auto()
             return
         elif key == '@auto':
             vm.auto_play = not vm.auto_play
@@ -247,8 +265,10 @@ class Player(QWidget):
                 vm.help_step = 0
             vm.state = next_state
             vm.check_unlocks()
-            if not core.can_fast(BOOK, vm.state):
+            if BOOK[vm.state['at']].get('end'):
                 self.stop_auto()
+            elif not core.can_fast(BOOK, vm.state):
+                self.pause_auto_timer()
         vm.save_to_disk()
         self.play(sound)
         self.repaint()
