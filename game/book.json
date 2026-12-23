@@ -1,0 +1,9872 @@
+{
+  "door": {
+    "bg": "art/bg/door.png",
+    "lines": [
+      {
+        "n": 16,
+        "text": "三年没回家了。你站在602门前，一路上练了好几遍「妈，我回来了」。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 20,
+        "text": "楼道灯灭了。你跺了一下脚，门缝里飘出红烧肉的香味。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "arrival",
+    "to": "outside",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "outside": {
+    "bg": "art/bg/door.png",
+    "lines": [],
+    "music": "arrival",
+    "to": "",
+    "options": [
+      {
+        "id": "mail",
+        "label": "信箱",
+        "to": "mail",
+        "x": 33,
+        "y": 36,
+        "sfx": "paper",
+        "icon": "inspect",
+        "if": "!mail",
+        "set": {
+          "mail": 1
+        }
+      },
+      {
+        "id": "number",
+        "label": "门牌",
+        "to": "number",
+        "x": 63,
+        "y": 25,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "!number",
+        "set": {
+          "number": 1
+        }
+      },
+      {
+        "id": "milk",
+        "label": "酸奶盒",
+        "to": "milk",
+        "x": 36,
+        "y": 74,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "!milk",
+        "set": {
+          "milk": 1
+        }
+      },
+      {
+        "id": "voice",
+        "label": "看陈姨前几天的消息",
+        "to": "voice",
+        "x": 0,
+        "y": 0,
+        "sfx": "buzz",
+        "icon": "inspect",
+        "if": "!voice",
+        "set": {
+          "voice": 1
+        }
+      },
+      {
+        "id": "chain",
+        "label": "门铃",
+        "to": "chain",
+        "x": 77.6,
+        "y": 42,
+        "sfx": "bell",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "按门铃进屋，也可以先翻看陈姨前几天的消息或看看走廊"
+  },
+  "mail": {
+    "bg": "art/bg/door.png",
+    "lines": [
+      {
+        "n": 29,
+        "text": "铁皮信箱的投递口空着。小时候一考好，妈就往报纸里夹五块钱。你每次都在楼道里把报纸抖开。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "arrival",
+    "to": "outside",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "number": {
+    "bg": "art/bg/door.png",
+    "lines": [
+      {
+        "n": 31,
+        "text": "「602」的「0」还是歪的。小时候你踩着板凳去掰，越掰越歪。后来每回上楼，",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 31,
+        "text": "老远看见那个歪圈，你就知道到了。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "arrival",
+    "to": "outside",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "milk": {
+    "bg": "art/bg/door.png",
+    "lines": [
+      {
+        "n": 33,
+        "text": "盒底印着上个月的日期。谁家扔的呢？",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "arrival",
+    "to": "outside",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "voice": {
+    "bg": "art/bg/door.png",
+    "lines": [
+      {
+        "role": "",
+        "text": "几天前，陈姨发来一段语音。",
+        "face": ""
+      },
+      {
+        "n": 22,
+        "text": "小满，我是你陈姨。隔壁又给你妈送钥匙了。她进了屋，钥匙还插在外头。",
+        "role": "陈姐",
+        "face": "chen"
+      },
+      {
+        "n": 23,
+        "text": "又？这有几回了？",
+        "role": "你",
+        "face": "d_worry"
+      },
+      {
+        "n": 24,
+        "text": "我知道的就两回。你妈说想自己跟你讲。你最近能回来一趟吗？",
+        "role": "陈姐",
+        "face": "chen"
+      },
+      {
+        "n": 25,
+        "text": "能。陈姨，我先看看车票。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 26,
+        "text": "手机屏幕上，记忆门诊的预约时间是下周四上午。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 27,
+        "text": "号约好了。怎么跟她说，还没想好。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "arrival",
+    "to": "outside",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "chain": {
+    "bg": "art/cg/chain.png",
+    "lines": [
+      {
+        "n": 37,
+        "text": "头一声很响。第二声只响了半截，哑在里面。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 38,
+        "text": "来了！",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 39,
+        "text": "拖鞋声近了。门开一条缝，防盗链绷直。母亲眯眼避开灯光，往前凑了凑。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 41,
+        "text": "哎呀，我闺女！你怎么……",
+        "role": "母亲",
+        "face": "m_laugh"
+      },
+      {
+        "n": 43,
+        "text": "你往后让让。我得先关上，才好解这个扣。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 44,
+        "text": "门在眼前合上。你对着门板，小声喊了一声。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 45,
+        "text": "妈。",
+        "role": "你",
+        "face": "d_surprise"
+      },
+      {
+        "n": 46,
+        "text": "哎！",
+        "role": "母亲",
+        "face": "m_smile"
+      },
+      {
+        "n": 48,
+        "text": "这么轻你也听得见啊？",
+        "role": "你",
+        "face": "d_surprise"
+      },
+      {
+        "n": 49,
+        "text": "楼下收纸箱的我都听得见。往后退了没有？",
+        "role": "母亲",
+        "face": "m_smile"
+      },
+      {
+        "n": 50,
+        "text": "退了。你开吧。",
+        "role": "你",
+        "face": "d_smile"
+      }
+    ],
+    "music": "arrival",
+    "to": "welcome",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "welcome": {
+    "bg": "art/cg/welcome.png",
+    "lines": [
+      {
+        "n": 52,
+        "text": "买这么多干吗？给我一袋。",
+        "role": "母亲",
+        "face": "m_laugh"
+      },
+      {
+        "n": 53,
+        "text": "这袋沉，我来。你帮我拿下包吧，带子缠住了。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 54,
+        "text": "她替你把肩带从衣领里解出来，顺手把翻进去的领子也理平了。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "arrival",
+    "to": "entry",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "",
+    "sfx": "chain"
+  },
+  "entry": {
+    "bg": "art/bg/entry.png",
+    "lines": [],
+    "music": "supper",
+    "to": "",
+    "options": [
+      {
+        "id": "keydish",
+        "label": "蓝边钥匙碟",
+        "to": "keydish",
+        "x": 73.5,
+        "y": 48,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "!voice",
+        "set": {
+          "voice": 1,
+          "saw_dish": 1
+        }
+      },
+      {
+        "id": "shoes",
+        "label": "打开鞋柜",
+        "to": "shoes",
+        "x": 81,
+        "y": 68,
+        "sfx": "drawer",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "打开鞋柜换鞋，也可以先看看鞋柜上的蓝边钥匙碟",
+    "sfx": "door"
+  },
+  "shoes": {
+    "bg": "art/bg/entry.png",
+    "lines": [
+      {
+        "n": 55,
+        "text": "小时候一进门，妈就弯腰找拖鞋。鞋柜一开，还是那股淡淡的樟脑丸味儿。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 57,
+        "text": "妈，我回来了。",
+        "role": "你",
+        "face": "d_smile"
+      },
+      {
+        "n": 58,
+        "text": "嗯。进来呀。",
+        "role": "母亲",
+        "face": "m_smile"
+      },
+      {
+        "n": 63,
+        "text": "坐几点的车回来的？",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 64,
+        "text": "下午两点多。出站以后转了一趟公交，倒挺快。",
+        "role": "你",
+        "face": "d_smile"
+      },
+      {
+        "n": 65,
+        "text": "早知道你今天回来，我就多买点肉了。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 66,
+        "text": "这还少啊？我在门外都闻见了。",
+        "role": "你",
+        "face": "d_smile"
+      },
+      {
+        "n": 67,
+        "text": "今天五花肉便宜，我烧了一小锅，原想着分两顿吃。",
+        "role": "母亲",
+        "face": "m_listen"
+      }
+    ],
+    "music": "supper",
+    "to": "pot",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "pot": {
+    "bg": "art/bg/kitchen.png",
+    "lines": [
+      {
+        "n": 68,
+        "text": "你跟到厨房门口。她掀开锅盖，拿筷子戳了戳，挑出一块瘦肉多的，搁在一只小白碗里。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 69,
+        "text": "你认得那只碗。小时候你嫌肥，她总先替你挑几块出来，省得你在桌上翻。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 70,
+        "text": "还用这只碗呢？",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 71,
+        "text": "怎么，用你的还得打报告？",
+        "role": "母亲",
+        "face": "m_smile"
+      },
+      {
+        "n": 72,
+        "text": "得。洗碗也得归我。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 73,
+        "text": "行。这可是你自己说的。",
+        "role": "母亲",
+        "face": "m_smile"
+      },
+      {
+        "n": 74,
+        "text": "你烫得直吸气，吹了半天才喝掉半杯。她回厨房收汁。电视里的姑娘哭完一场，坐上了回乡的长途车。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "supper",
+    "to": "pears",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "pears": {
+    "bg": "art/cg/pears.png",
+    "lines": [
+      {
+        "n": 76,
+        "text": "对了，你今天坐几点的车回来的？",
+        "role": "母亲",
+        "face": "m_smile"
+      },
+      {
+        "n": 77,
+        "text": "「两点多」三个字，刚才明明说过了。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "supper",
+    "to": "",
+    "options": [
+      {
+        "id": "remind",
+        "label": "提醒她",
+        "to": "remind",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "reply": 1
+        }
+      },
+      {
+        "id": "repeat",
+        "label": "再答一遍",
+        "to": "repeat",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "reply": 2
+        }
+      },
+      {
+        "id": "pear",
+        "label": "先接过梨",
+        "to": "pear",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "reply": 3
+        }
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "选择怎么接妈妈刚才问过的话"
+  },
+  "remind": {
+    "bg": "art/cg/pears.png",
+    "lines": [
+      {
+        "n": 85,
+        "text": "妈，你刚才问过啦。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 86,
+        "text": "她的手停在半空。梨块往牙签底下滑了一截。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 87,
+        "text": "哦。那我问点别的。车上卖的饭，还那么贵吗？",
+        "role": "母亲",
+        "face": "m_worry"
+      },
+      {
+        "n": 88,
+        "text": "贵。三十五一盒。旁边那人掀开盖子，我一看，就两片肉。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 89,
+        "text": "那你吃什么了？",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 90,
+        "text": "带了个面包。还好没买，回来能多吃你两块肉。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 91,
+        "text": "她这才把梨递过来。你低头咬了一口，听见她小声嘀咕。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 92,
+        "text": "三十五……我这一锅才多少钱。",
+        "role": "母亲",
+        "face": "m_listen"
+      }
+    ],
+    "music": "supper",
+    "to": "home",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "repeat": {
+    "bg": "art/cg/pears.png",
+    "lines": [
+      {
+        "n": 94,
+        "text": "下午两点多。我在车上吃了盒饭。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 95,
+        "text": "吃过啦？",
+        "role": "母亲",
+        "face": "m_surprise"
+      }
+    ],
+    "music": "supper",
+    "to": "bowl",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "bowl": {
+    "bg": "art/cg/bowl.png",
+    "lines": [
+      {
+        "n": 96,
+        "text": "她看了眼灶边的红烧肉，笑意淡下去。回到厨房，拿碟子扣住小白碗。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 97,
+        "text": "那就不急着盛了。明天热热也好吃。",
+        "role": "母亲",
+        "face": "m_sad"
+      },
+      {
+        "n": 98,
+        "text": "妈，给我留一块。",
+        "role": "你",
+        "face": "d_smile"
+      },
+      {
+        "n": 99,
+        "text": "不是说吃过了吗？",
+        "role": "母亲",
+        "face": "m_surprise"
+      },
+      {
+        "n": 100,
+        "text": "吃过了。可我从楼下就闻见了，一层一层往上爬，就在想是不是咱家的。",
+        "role": "你",
+        "face": "d_smile"
+      },
+      {
+        "n": 102,
+        "text": "从楼下就闻见了？你这张嘴啊。",
+        "role": "母亲",
+        "face": "m_smile"
+      },
+      {
+        "n": 103,
+        "text": "真的。就要你刚挑的那块。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 104,
+        "text": "她揭开碟子，把碗往你这边挪了挪。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 105,
+        "text": "那你过来吃。坐沙发上吃，油又得滴一身。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 107,
+        "text": "妈，明天那顿我也在。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 108,
+        "text": "那我可得把这碗藏起来。",
+        "role": "母亲",
+        "face": "m_listen"
+      }
+    ],
+    "music": "supper",
+    "to": "home",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "pear": {
+    "bg": "art/cg/pears.png",
+    "lines": [
+      {
+        "n": 111,
+        "text": "你咬了两口梨，低头扯纸袋的死结。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 112,
+        "text": "坐车累了吧？先歇会儿，等吃完饭再说。",
+        "role": "母亲",
+        "face": "m_surprise"
+      },
+      {
+        "n": 113,
+        "text": "妈，我听见了。两点多的车。刚才在想，三年前我是不是也坐的这趟。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 114,
+        "text": "她从厨房取来一把黑柄剪刀，手柄朝着你。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 115,
+        "text": "慢慢想。绳子剪了吧，家里多的是。",
+        "role": "母亲",
+        "face": "m_listen"
+      }
+    ],
+    "music": "supper",
+    "to": "home",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "home": {
+    "bg": "art/bg/living.png",
+    "lines": [
+      {
+        "n": 118,
+        "text": "我把青菜再过一下水。你自己倒点水喝啊。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 119,
+        "text": "知道啦。",
+        "role": "你",
+        "face": "d_home_listen"
+      }
+    ],
+    "music": "supper",
+    "to": "look",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "look": {
+    "bg": "art/bg/living.png",
+    "lines": [],
+    "music": "supper",
+    "to": "",
+    "options": [
+      {
+        "id": "cup",
+        "label": "水杯",
+        "to": "cup",
+        "x": 44,
+        "y": 77,
+        "sfx": "bowls",
+        "icon": "inspect",
+        "if": "!cup",
+        "set": {
+          "cup": 1
+        }
+      },
+      {
+        "id": "kitchen",
+        "label": "厨房",
+        "to": "kitchen",
+        "x": 29,
+        "y": 42,
+        "sfx": "steps",
+        "icon": "inspect",
+        "if": "!kitchen",
+        "set": {
+          "kitchen": 1
+        }
+      },
+      {
+        "id": "note",
+        "label": "卧室",
+        "to": "note",
+        "x": 55,
+        "y": 37,
+        "sfx": "steps",
+        "icon": "inspect",
+        "if": "!note",
+        "set": {
+          "note": 1
+        }
+      },
+      {
+        "id": "shirt",
+        "label": "阳台",
+        "to": "shirt",
+        "x": 75,
+        "y": 39,
+        "sfx": "steps",
+        "icon": "inspect",
+        "if": "!shirt",
+        "set": {
+          "shirt": 1
+        }
+      },
+      {
+        "id": "tv",
+        "label": "回去吃饭",
+        "to": "tv",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "cup,kitchen,note,shirt:3",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "等饭时看看屋里，满三处即可回去吃饭"
+  },
+  "cup": {
+    "bg": "art/bg/living.png",
+    "lines": [
+      {
+        "n": 122,
+        "text": "妈，哪杯是我的？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 123,
+        "text": "母亲拿起一杯，迎着窗户转了半圈，又递到你眼前。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 124,
+        "text": "瞧，杯沿上有你的口红。",
+        "role": "母亲",
+        "face": "m_smile"
+      },
+      {
+        "n": 125,
+        "text": "就刚才那口，印子还在啊？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 126,
+        "text": "刚才就灌了半杯。你还说烫呢。",
+        "role": "母亲",
+        "face": "m_smile"
+      },
+      {
+        "n": 128,
+        "text": "好嘛。这下咱俩都找不着了。",
+        "role": "你",
+        "face": "d_home"
+      },
+      {
+        "n": 129,
+        "text": "你拿着不撒手，不就找得着了？",
+        "role": "母亲",
+        "face": "m_smile"
+      }
+    ],
+    "music": "supper",
+    "to": "look",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "kitchen": {
+    "bg": "art/bg/kitchen.png",
+    "lines": [],
+    "music": "supper",
+    "to": "",
+    "options": [
+      {
+        "id": "kitchenread",
+        "label": "读电饭煲上的纸条",
+        "to": "kitchenread",
+        "x": 87,
+        "y": 61,
+        "sfx": "paper",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "读电饭煲上的纸条"
+  },
+  "kitchenread": {
+    "bg": "art/bg/kitchen.png",
+    "lines": [
+      {
+        "n": 131,
+        "text": "「两杯米，水到这条线。」最后一笔拐出去，箭头正对着锅胆上的刻度。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 132,
+        "text": "我记得你以前拿手指一比就行。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 133,
+        "text": "换了个锅，头两回都煮得稀烂。你摸摸，这个底比原来的厚。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 134,
+        "text": "你托了托她递来的旧锅胆。边沿一圈，磕得坑坑洼洼。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 135,
+        "text": "那这个还留着干吗？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 136,
+        "text": "拿来洗米啊。怎么，刚回来就要扔我的东西？",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 137,
+        "text": "不扔。我还指望你把这张纸条也给我抄一份。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 138,
+        "text": "你那个小锅才多大？回头把里头的刻度拍给我看。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 139,
+        "text": "行。回去就拍。",
+        "role": "你",
+        "face": "d_home_listen"
+      }
+    ],
+    "music": "supper",
+    "to": "look",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "note": {
+    "bg": "art/bg/bedroom.png",
+    "lines": [],
+    "music": "supper",
+    "to": "",
+    "options": [
+      {
+        "id": "noteread",
+        "label": "看看门边的便签",
+        "to": "noteread",
+        "x": 12,
+        "y": 36,
+        "sfx": "paper",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "看看门边的便签"
+  },
+  "noteread": {
+    "bg": "art/bg/bedroom.png",
+    "lines": [
+      {
+        "n": 143,
+        "text": "门边贴着几张纸。「早饭后吃药」「周三买菜」。最下面那张比别的白一点。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 144,
+        "text": "「周五给孩子打电话。」",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 145,
+        "text": "今天这张可以撕了吧？人都在这儿了。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 147,
+        "text": "下周五呢？",
+        "role": "母亲",
+        "face": "m_smile"
+      },
+      {
+        "n": 148,
+        "text": "下周五我打给你。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 149,
+        "text": "你上回也说下班打。后来我等到电视剧放完。",
+        "role": "母亲",
+        "face": "m_sad"
+      },
+      {
+        "n": 150,
+        "text": "那回临时开会。我想着太晚了，怕吵醒你。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 151,
+        "text": "我还以为你嫌我老打电话呢。",
+        "role": "母亲",
+        "face": "m_worry"
+      },
+      {
+        "n": 152,
+        "text": "你把手机拿出来，当着她的面把提醒定在晚上八点。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 153,
+        "text": "你看。要是还在开会，我就先给你发一句。别等着，先看你的电视。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 155,
+        "text": "「给妈妈打电话」……行。咱俩各记各的。",
+        "role": "母亲",
+        "face": "m_smile"
+      }
+    ],
+    "music": "supper",
+    "to": "look",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "shirt": {
+    "bg": "art/bg/balcony.png",
+    "lines": [],
+    "music": "supper",
+    "to": "",
+    "options": [
+      {
+        "id": "shirtread",
+        "label": "翻过袖口",
+        "to": "shirtread",
+        "x": 46,
+        "y": 43,
+        "sfx": "paper",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "翻过袖口"
+  },
+  "shirtread": {
+    "bg": "art/bg/balcony.png",
+    "lines": [
+      {
+        "n": 157,
+        "text": "旧衬衣的袖口还在往下滴水。你把它翻过来，一道歪歪扭扭的线从这头跑到那头。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 158,
+        "text": "这不是我头一回踩缝纫机，差点把两只袖子缝一起的那件吗？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 159,
+        "text": "可不是。喊你松脚，你越踩越快。我在边上追着拔插头。",
+        "role": "母亲",
+        "face": "m_laugh"
+      },
+      {
+        "n": 160,
+        "text": "那你还留到现在？这线居然没散。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 161,
+        "text": "你再翻一面。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 162,
+        "text": "歪线的背面，紧贴着一排细密的针脚，颜色浅得几乎看不出来。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 163,
+        "text": "你给我缝过啊。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 164,
+        "text": "嗯。你那会儿不许我拆，我只好从里头走一遍。",
+        "role": "母亲",
+        "face": "m_smile"
+      }
+    ],
+    "music": "supper",
+    "to": "look",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "tv": {
+    "bg": "art/bg/living.png",
+    "lines": [
+      {
+        "n": 167,
+        "text": "开饭啦！你把电视给我留着，我还想知道那姑娘到家没有。",
+        "role": "母亲",
+        "face": "m_smile"
+      },
+      {
+        "n": 168,
+        "text": "到家了。她妈也在等她吃饭。",
+        "role": "你",
+        "face": "d_home"
+      }
+    ],
+    "music": "supper",
+    "to": "supper",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "supper": {
+    "bg": "art/bg/door.png",
+    "lines": [],
+    "music": "supper",
+    "to": "",
+    "options": [],
+    "hint": "",
+    "routes": [
+      [
+        "reply=1",
+        "bread"
+      ],
+      [
+        "reply=2",
+        "lunch"
+      ],
+      [
+        "",
+        "umbrella"
+      ]
+    ],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "bread": {
+    "bg": "art/bg/dinner.png",
+    "lines": [
+      {
+        "n": 172,
+        "text": "先给你盛小半碗？",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 173,
+        "text": "多点吧。我那个面包就这么大。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 174,
+        "text": "你用两根手指比了个圈。她看了一眼，把饭勺往锅里一插。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 175,
+        "text": "你那是面包啊，还是个扣子？",
+        "role": "母亲",
+        "face": "m_laugh"
+      },
+      {
+        "n": 187,
+        "text": "你扒了两口饭。母亲把盘里那块姜挑到自己碗里。小时候你总把它认成肉。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "supper",
+    "to": "heard",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "lunch": {
+    "bg": "art/bg/dinner.png",
+    "lines": [
+      {
+        "n": 177,
+        "text": "她给你盛了一点饭，连碗底都没铺满。小白碗却端端正正地摆在你手边。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 178,
+        "text": "我刚才都吃掉一块了，怎么还有一块？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 179,
+        "text": "这块是我吃的。先搁你这儿。",
+        "role": "母亲",
+        "face": "m_smile"
+      },
+      {
+        "n": 180,
+        "text": "你把碗往两个人中间推了推。她低头夹菜，嘴角慢慢扬了起来。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 187,
+        "text": "你扒了两口饭。母亲把盘里那块姜挑到自己碗里。小时候你总把它认成肉。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "supper",
+    "to": "heard",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "umbrella": {
+    "bg": "art/bg/dinner.png",
+    "lines": [
+      {
+        "n": 182,
+        "text": "想起来了。三年前回家那次也是这趟。你拎着把伞来车站接我。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 183,
+        "text": "还提呢。你说站在南门，我举着伞在北门等了半天。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 184,
+        "text": "今天该给你打个电话的。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 185,
+        "text": "嗯。下回来之前说一声。我好早点把米泡上。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 187,
+        "text": "你扒了两口饭。母亲把盘里那块姜挑到自己碗里。小时候你总把它认成肉。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "supper",
+    "to": "heard",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "heard": {
+    "bg": "art/bg/dinner.png",
+    "lines": [
+      {
+        "role": "",
+        "text": "看着桌上的菜，你想起几天前陈姨发来的那段消息。",
+        "face": ""
+      },
+      {
+        "n": 22,
+        "text": "小满，我是你陈姨。隔壁又给你妈送钥匙了。她进了屋，钥匙还插在外头。",
+        "role": "陈姐",
+        "face": "chen"
+      },
+      {
+        "n": 23,
+        "text": "又？这有几回了？",
+        "role": "你",
+        "face": "d_worry"
+      },
+      {
+        "n": 24,
+        "text": "我知道的就两回。你妈说想自己跟你讲。你最近能回来一趟吗？",
+        "role": "陈姐",
+        "face": "chen"
+      },
+      {
+        "n": 25,
+        "text": "能。陈姨，我先看看车票。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 26,
+        "text": "手机屏幕上，记忆门诊的预约时间是下周四上午。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 27,
+        "text": "号约好了。怎么跟她说，还没想好。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "supper",
+    "to": "keys",
+    "options": [],
+    "hint": "",
+    "routes": [
+      [
+        "voice",
+        "keys"
+      ]
+    ],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "keys": {
+    "bg": "art/bg/dinner.png",
+    "lines": [
+      {
+        "n": 188,
+        "text": "妈，前几天陈姨跟我说了。她说有两回你进了屋，钥匙还留在门上。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 190,
+        "text": "这事他们也跟你说了？",
+        "role": "母亲",
+        "face": "m_surprise"
+      },
+      {
+        "n": 191,
+        "text": "嗯。她说你想自己跟我讲。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 192,
+        "text": "有回我两手都是菜。东西往下一搁，转头就给忘了。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 193,
+        "text": "后来呢？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 194,
+        "text": "后来我把装钥匙的小碟子挪到鞋柜上了。一进门就看得着。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 195,
+        "text": "她朝玄关抬了抬下巴。蓝边碟里躺着一串钥匙。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "supper",
+    "to": "video",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "video": {
+    "bg": "art/cg/meal.png",
+    "lines": [
+      {
+        "n": 199,
+        "text": "上礼拜五咱俩开视频，你说我这锅肉怎么了？",
+        "role": "母亲",
+        "face": "m_worry"
+      },
+      {
+        "n": 200,
+        "text": "我说你把手机往后挪挪。你一揭锅盖，我这边就白茫茫一片。",
+        "role": "你",
+        "face": "d_home_sad"
+      },
+      {
+        "n": 202,
+        "text": "对，光顾着给你看肉了。后来你吃的什么呀？",
+        "role": "母亲",
+        "face": "m_surprise"
+      },
+      {
+        "n": 203,
+        "text": "泡面。你还隔着屏幕盯着我，非得看我打个鸡蛋进去。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 204,
+        "text": "她挑了块瘦的，连汤一起浇在你饭上。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 205,
+        "text": "那天我夹了一块，筷子都伸到手机跟前了。今儿总算夹得着了。",
+        "role": "母亲",
+        "face": "m_sad"
+      },
+      {
+        "n": 206,
+        "text": "妈，这回我尝出来了。比上回你教我做的甜。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 207,
+        "text": "你在家，我就多放小半勺。",
+        "role": "母亲",
+        "face": "m_listen"
+      }
+    ],
+    "music": "supper",
+    "to": "",
+    "options": [
+      {
+        "id": "tell",
+        "label": "提起预约",
+        "to": "tell",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "appointment": 1
+        }
+      },
+      {
+        "id": "more",
+        "label": "再添点饭",
+        "to": "more",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "appointment": 2
+        }
+      },
+      {
+        "id": "usual",
+        "label": "问她平常怎么吃饭",
+        "to": "usual",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "appointment": 3
+        }
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "tell": {
+    "bg": "art/cg/meal.png",
+    "lines": [
+      {
+        "n": 210,
+        "text": "其实我约了个号，想陪你去问问。没先跟你说，是我着急了。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 211,
+        "text": "约的哪天？",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 212,
+        "text": "约在下周四上午。你有安排就改。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 213,
+        "text": "我明早翻翻日历。你先别替我请这个假、那个假的。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 214,
+        "text": "行。明早咱俩一块儿看。",
+        "role": "你",
+        "face": "d_home_listen"
+      }
+    ],
+    "music": "supper",
+    "to": "sink",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "more": {
+    "bg": "art/cg/meal.png",
+    "lines": [
+      {
+        "n": 216,
+        "text": "妈，再给我添一口吧。拌这点汤。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 217,
+        "text": "她盛了小半勺，特意举到你眼前。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 218,
+        "text": "这么多？你点了头我才往下扣。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 219,
+        "text": "就这些。剩下那点汤给你。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 220,
+        "text": "总算有人记着给我留一口了。",
+        "role": "母亲",
+        "face": "m_smile"
+      }
+    ],
+    "music": "supper",
+    "to": "sink",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "usual": {
+    "bg": "art/cg/meal.png",
+    "lines": [
+      {
+        "n": 222,
+        "text": "你一个人在家，一般几点吃？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 223,
+        "text": "片头曲一响我就盛饭。唱完了，正好坐下。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 224,
+        "text": "那今天可晚了。人家都演到第二集了。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 225,
+        "text": "今天有人跟我抢姜吃，晚点儿也行。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 226,
+        "text": "谁跟你抢姜了！",
+        "role": "你",
+        "face": "d_home"
+      }
+    ],
+    "music": "supper",
+    "to": "sink",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "sink": {
+    "bg": "art/bg/kitchen.png",
+    "lines": [
+      {
+        "n": 230,
+        "text": "不是说好你洗吗？怎么到头来我手都湿了？",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 231,
+        "text": "我来我来。你去坐会儿。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 232,
+        "text": "算了，你擦。大碗放底下。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 233,
+        "text": "小碗摞上头，缺口朝里。记着呢。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 235,
+        "text": "洗洁精别再挤了啊。",
+        "role": "母亲",
+        "face": "m_smile"
+      },
+      {
+        "n": 236,
+        "text": "不挤了。你看我这袖子，都能洗一锅碗了。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 238,
+        "text": "这儿都快开了。帮我拿把剪线的小剪刀，茶几抽屉里，红把儿的。",
+        "role": "母亲",
+        "face": "m_listen"
+      }
+    ],
+    "music": "supper",
+    "to": "drawer",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "drawer": {
+    "bg": "art/bg/drawer.png",
+    "lines": [
+      {
+        "n": 240,
+        "text": "剪刀露着半个红把手，上头压着一个铁盒。盒盖贴了条泛黄的胶布，写着「给孩子的」。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "supper",
+    "to": "",
+    "options": [
+      {
+        "id": "pick",
+        "label": "递剪刀",
+        "to": "pick",
+        "x": 69,
+        "y": 74,
+        "sfx": "scissors",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "递剪刀"
+  },
+  "pick": {
+    "bg": "art/bg/drawer.png",
+    "lines": [
+      {
+        "n": 241,
+        "text": "妈，这里头装的什么？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 242,
+        "text": "你小时候那些宝贝。想看就看吧。剪刀先给我，小心点儿。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 244,
+        "text": "明儿给你缝两针。别自己扯，越扯越长。",
+        "role": "母亲",
+        "face": "m_listen"
+      }
+    ],
+    "music": "supper",
+    "to": "",
+    "options": [
+      {
+        "id": "tin",
+        "label": "拿出铁盒",
+        "to": "tin",
+        "x": 48,
+        "y": 67,
+        "sfx": "tin",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "拿出铁盒"
+  },
+  "tin": {
+    "bg": "art/bg/tin.png",
+    "lines": [],
+    "music": "supper",
+    "to": "",
+    "options": [
+      {
+        "id": "award",
+        "label": "展开旧奖状",
+        "to": "award",
+        "x": 49,
+        "y": 35,
+        "sfx": "paper",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "展开旧奖状"
+  },
+  "award": {
+    "bg": "art/bg/tin.png",
+    "lines": [
+      {
+        "n": 246,
+        "text": "最上面那张奖状卷了边。「跳绳比赛第六名」。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 247,
+        "text": "这你也留？一共才六个人。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 248,
+        "text": "最后一下你都没停。怎么不留？",
+        "role": "母亲",
+        "face": "m_smile"
+      },
+      {
+        "n": 249,
+        "text": "你那天不是在上班吗？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 250,
+        "text": "换了半天班。站在围墙外边，隔着栏杆给你数的。",
+        "role": "母亲",
+        "face": "m_smile"
+      },
+      {
+        "n": 251,
+        "text": "你又把奖状翻过来。背面一行铅笔字，写着「一百零三下」。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "supper",
+    "to": "",
+    "options": [
+      {
+        "id": "receipt",
+        "label": "翻开折起的纸角",
+        "to": "receipt",
+        "x": 65,
+        "y": 62,
+        "sfx": "paper",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "翻开折起的纸角"
+  },
+  "receipt": {
+    "bg": "art/bg/tin.png",
+    "lines": [
+      {
+        "n": 253,
+        "text": "奖状下面是一张她穿工作服的照片。旁边压着一张薄薄的挂号凭证。神经内科，三个月前。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 253,
+        "text": "姓名一栏印着「林秀兰」。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "supper",
+    "to": "",
+    "options": [
+      {
+        "id": "why",
+        "label": "问缘由",
+        "to": "why",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "ask": 1
+        }
+      },
+      {
+        "id": "together",
+        "label": "约她同行",
+        "to": "together",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "ask": 2
+        }
+      },
+      {
+        "id": "later",
+        "label": "暂时放回",
+        "to": "later",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "ask": 3
+        }
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "why": {
+    "bg": "art/bg/tin.png",
+    "lines": [
+      {
+        "n": 258,
+        "text": "妈，你三个月前去过神经内科？那时候哪儿不舒服？",
+        "role": "你",
+        "face": "d_home_sad"
+      },
+      {
+        "n": 260,
+        "text": "有几回走到楼下，想不起来自己下来干什么。我就去问了问。",
+        "role": "母亲",
+        "face": "m_worry"
+      },
+      {
+        "n": 261,
+        "text": "大夫怎么说？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 262,
+        "text": "让我下回把平时吃的药都带上。上次问到药名，我就记住个盒子是绿的。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 263,
+        "text": "那些盒子还在吗？明早我陪你找。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 264,
+        "text": "在，最上面那层。明早你替我够一下。",
+        "role": "母亲",
+        "face": "m_listen"
+      }
+    ],
+    "music": "supper",
+    "to": "night",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "together": {
+    "bg": "art/bg/tin.png",
+    "lines": [
+      {
+        "n": 266,
+        "text": "下回去，我陪你坐车，好不好？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 267,
+        "text": "你先跟我说清楚，陪我进去，还是进去替我说？",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 268,
+        "text": "你先说。你要我补，我再补。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 270,
+        "text": "那行。可别走得太快，上回我在那栋楼里绕了好大一圈。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 271,
+        "text": "听你的。走哪边也你带路。",
+        "role": "你",
+        "face": "d_home_listen"
+      }
+    ],
+    "music": "supper",
+    "to": "night",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "later": {
+    "bg": "art/bg/tin.png",
+    "lines": [
+      {
+        "n": 273,
+        "text": "你把纸沿着折痕叠好，放回照片下面。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 274,
+        "text": "这袖子还能补得看不出来吗？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 275,
+        "text": "你要是不催我，能。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 276,
+        "text": "不催。我明天还穿别的。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 277,
+        "text": "要同色的线，还是跟小时候一样，非得挑根红的？",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 278,
+        "text": "同色吧。红的留着，等我自己缝。",
+        "role": "你",
+        "face": "d_home_listen"
+      }
+    ],
+    "music": "supper",
+    "to": "night",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "night": {
+    "bg": "art/bg/tin.png",
+    "lines": [
+      {
+        "n": 280,
+        "text": "她把铁盒按了两下。第二下，盖子才扣住。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 281,
+        "text": "明天真不赶车吧？",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 282,
+        "text": "不赶。请了几天假，能住到星期三。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 284,
+        "text": "那我给你换床厚点的。你睡觉还蹬不蹬被子？",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 285,
+        "text": "……还蹬。给我压条毯子吧。",
+        "role": "你",
+        "face": "d_home_listen"
+      }
+    ],
+    "music": "supper",
+    "to": "midnight",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "midnight": {
+    "bg": "art/bg/midnight.png",
+    "lines": [
+      {
+        "n": 288,
+        "text": "你是被一声轻响弄醒的。过了一会儿，又一声。有人拿勺子在刮锅底。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 289,
+        "text": "推开厨房门，焦味才重起来。母亲已经关了火，正皱着眉，把一勺粥举到灯下看。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "stove",
+    "to": "",
+    "options": [
+      {
+        "id": "stove",
+        "label": "走到锅边",
+        "to": "stove",
+        "x": 28,
+        "y": 62,
+        "sfx": "bowls",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "走到锅边"
+  },
+  "stove": {
+    "bg": "art/cg/stove.png",
+    "lines": [
+      {
+        "n": 290,
+        "text": "妈，这么晚了还没睡？",
+        "role": "你",
+        "face": "d_home_sad"
+      },
+      {
+        "n": 291,
+        "text": "我去收了件衣服，回来就这样了。想着早上给你省点事，倒添了口锅。",
+        "role": "母亲",
+        "face": "m_worry"
+      },
+      {
+        "n": 293,
+        "text": "这锅我明早刷。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 294,
+        "text": "你小时候也这么说。第二天背上书包，一溜烟就跑了。",
+        "role": "母亲",
+        "face": "m_smile"
+      },
+      {
+        "n": 295,
+        "text": "我今天连书包都没带，你还怕我跑？",
+        "role": "你",
+        "face": "d_home"
+      },
+      {
+        "n": 296,
+        "text": "锅凉透，接水泡上。母亲拎着刷子走到玄关，把它挂上你的挎包带。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 297,
+        "text": "明早你要跑，连刷子一起带走。",
+        "role": "母亲",
+        "face": "m_laugh"
+      },
+      {
+        "n": 298,
+        "text": "这下跑不了了。",
+        "role": "你",
+        "face": "d_home"
+      },
+      {
+        "n": 300,
+        "text": "过了一会儿，她把挎包上的刷子取下来，放回池边。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 301,
+        "text": "刚才闻见味儿的时候，我也吓了一跳。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 302,
+        "text": "我刚进来，一下子差点冲你嚷。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 303,
+        "text": "看出来了。跟你小时候憋着不哭，一个样。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 304,
+        "text": "那明早出去吃吧。楼下那家豆浆还开吗？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 305,
+        "text": "开。你要甜的，还是咸的？",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 306,
+        "text": "现在喝咸的了。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 308,
+        "text": "真的呀？那我明早得尝一口。",
+        "role": "母亲",
+        "face": "m_surprise"
+      }
+    ],
+    "music": "stove",
+    "to": "breakfast",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "breakfast": {
+    "bg": "art/bg/breakfast.png",
+    "lines": [
+      {
+        "n": 311,
+        "text": "你刚把锅底刷干净，母亲已经把两碗豆浆的盖子都掀开了。她舀了一小勺咸的，抿了一口，",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 311,
+        "text": "眉心慢慢拧起来。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 312,
+        "text": "你什么时候开始爱喝这个的？",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 313,
+        "text": "上班那幢楼下只有咸的。喝着喝着，就喜欢了。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 314,
+        "text": "那你喝吧。我还是吃我的甜的。",
+        "role": "母亲",
+        "face": "m_smile"
+      }
+    ],
+    "music": "morning",
+    "to": "ask",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "ask": {
+    "bg": "art/bg/door.png",
+    "lines": [],
+    "music": "morning",
+    "to": "",
+    "options": [],
+    "hint": "",
+    "routes": [
+      [
+        "ask=1",
+        "ans1"
+      ],
+      [
+        "ask=2",
+        "ans2"
+      ],
+      [
+        "",
+        "ans3"
+      ]
+    ],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "ans1": {
+    "bg": "art/bg/breakfast.png",
+    "lines": [
+      {
+        "n": 316,
+        "text": "妈，上面哪个袋子？绿盒子在不在里头？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 317,
+        "text": "靠墙那个。连袋子拿下来，别光挑绿的。还有张想问大夫的单子，我拿给你。",
+        "role": "母亲",
+        "face": "m_worry"
+      }
+    ],
+    "music": "morning",
+    "to": "",
+    "options": [
+      {
+        "id": "calendar",
+        "label": "掀开日历",
+        "to": "calendar",
+        "x": 12,
+        "y": 28,
+        "sfx": "paper",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "掀开日历"
+  },
+  "ans2": {
+    "bg": "art/bg/breakfast.png",
+    "lines": [
+      {
+        "n": 319,
+        "text": "你昨晚答应我什么来着？",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 320,
+        "text": "进了诊室你先讲。还有，走慢点。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 321,
+        "text": "嗯。我怕我一着急，自己想问的倒漏了。给你看样东西。",
+        "role": "母亲",
+        "face": "m_listen"
+      }
+    ],
+    "music": "morning",
+    "to": "",
+    "options": [
+      {
+        "id": "calendar",
+        "label": "掀开日历",
+        "to": "calendar",
+        "x": 12,
+        "y": 28,
+        "sfx": "paper",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "掀开日历"
+  },
+  "ans3": {
+    "bg": "art/bg/breakfast.png",
+    "lines": [
+      {
+        "n": 323,
+        "text": "妈，昨天那张挂号单……是你自己去看的吗？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 325,
+        "text": "嗯。这阵子有些事转头就忘，我去问过一回。医生让我再去一趟。我还想跟你商量来着。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 326,
+        "text": "那咱们现在说？锅我刷完了。",
+        "role": "你",
+        "face": "d_home_listen"
+      }
+    ],
+    "music": "morning",
+    "to": "",
+    "options": [
+      {
+        "id": "calendar",
+        "label": "掀开日历",
+        "to": "calendar",
+        "x": 12,
+        "y": 28,
+        "sfx": "paper",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "掀开日历"
+  },
+  "calendar": {
+    "bg": "art/bg/breakfast.png",
+    "lines": [
+      {
+        "n": 328,
+        "text": "她掀起墙上那本日历的一角，取出一张折过的便签。「周五，跟闺女商量。」下面一排小圆圈，",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 328,
+        "text": "有的空着，有的涂黑了。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 329,
+        "text": "一个圈，一个礼拜？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 330,
+        "text": "嗯。涂黑的，是电话打通了。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 331,
+        "text": "打通了怎么也没说？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 332,
+        "text": "有一回你在地铁里，有一回你在吃饭。还有一回……",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 334,
+        "text": "还有一回，是我自己没敢说。",
+        "role": "母亲",
+        "face": "m_sad"
+      },
+      {
+        "n": 335,
+        "text": "你怕我说什么？",
+        "role": "你",
+        "face": "d_home_sad"
+      },
+      {
+        "n": 338,
+        "text": "我怕你一听，回来就把我的缝纫机收了。你舅舅上次来，看见我穿了两回针没穿进去，",
+        "role": "母亲",
+        "face": "m_sad"
+      },
+      {
+        "n": 338,
+        "text": "当天就找人打听旧货回收。",
+        "role": "母亲",
+        "face": "m_sad"
+      },
+      {
+        "n": 339,
+        "text": "你怎么没跟我说过？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 340,
+        "text": "说了呀。你那时候在地铁上，回了我一句「卖了也好」。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 341,
+        "text": "那天，地铁刚进隧道。你只听清了「旧的」「搬走」。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "morning",
+    "to": "",
+    "options": [
+      {
+        "id": "flip",
+        "label": "把手机翻过去",
+        "to": "flip",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "prep": 1
+        }
+      },
+      {
+        "id": "papers",
+        "label": "把材料收好",
+        "to": "papers",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "prep": 2
+        }
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "flip": {
+    "bg": "art/bg/breakfast.png",
+    "lines": [
+      {
+        "n": 343,
+        "text": "妈，我那天听岔了。我以为是洗衣机。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 345,
+        "text": "洗衣机？那台早搬走了。你还记着它哪？",
+        "role": "母亲",
+        "face": "m_surprise"
+      },
+      {
+        "n": 346,
+        "text": "记着。脱水的时候能从这头蹦到那头。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 348,
+        "text": "那张桌子我也要留着。白天光好，楼下谁回来了，我一抬眼就看得见。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 349,
+        "text": "留着。要搬也得你自己点头。",
+        "role": "你",
+        "face": "d_home_listen"
+      }
+    ],
+    "music": "morning",
+    "to": "date",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "papers": {
+    "bg": "art/bg/breakfast.png",
+    "lines": [
+      {
+        "n": 351,
+        "text": "我说的是洗衣机。那天没听清，也没多问你一句。对不起啊，妈。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 353,
+        "text": "我说呢。你小时候光听见机器响，就能在边上看一下午。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 354,
+        "text": "那机器先留着。这个袋子里装上回的病历和用药清单，行吗？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 355,
+        "text": "行。我的名字写大点儿。你一笔连到底，那个「兰」老像个「三」。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 356,
+        "text": "你把笔递给她。她郑重地写了三个字，最后一横拖出去好远。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "morning",
+    "to": "date",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "date": {
+    "bg": "art/bg/breakfast.png",
+    "lines": [
+      {
+        "n": 358,
+        "text": "我来之前约了个号，时间能改。你想去吗？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 359,
+        "text": "想去。先让我看看日子。",
+        "role": "母亲",
+        "face": "m_listen"
+      }
+    ],
+    "music": "morning",
+    "to": "when",
+    "options": [],
+    "hint": "",
+    "routes": [
+      [
+        "appointment=1",
+        "when"
+      ]
+    ],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "when": {
+    "bg": "art/bg/breakfast.png",
+    "lines": [
+      {
+        "n": 362,
+        "text": "这个时间你看看，合不合适？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 363,
+        "text": "下周四上午……行。你把笔给我，我再记一件事。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 365,
+        "text": "这个，我到时候自己问。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 366,
+        "text": "好。我不偷看。",
+        "role": "你",
+        "face": "d_home_listen"
+      }
+    ],
+    "music": "morning",
+    "to": "roster",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "roster": {
+    "bg": "art/bg/roster.png",
+    "lines": [
+      {
+        "n": 369,
+        "text": "母亲在窗边缝袖口。你腾出半张桌子，摊开班表。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 370,
+        "text": "周小满，下周四早上我替你顶了。周五上午那半天，你还调吗？",
+        "role": "同事",
+        "face": "colleague"
+      },
+      {
+        "n": 371,
+        "text": "让我算算。周三得回去交接，周四来回两趟车……",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 372,
+        "text": "周五我反正也在。你今晚之前告诉我就行。",
+        "role": "同事",
+        "face": "colleague"
+      },
+      {
+        "n": 373,
+        "text": "刚是谁喊你小满？",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 374,
+        "text": "跟我换班的。妈，我胳膊有那么长吗？你都量第三回了。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 375,
+        "text": "是你这儿短一截。瞧，线头一抽，里面的边都散了。",
+        "role": "母亲",
+        "face": "m_listen"
+      }
+    ],
+    "music": "morning",
+    "to": "",
+    "options": [
+      {
+        "id": "early",
+        "label": "把空出的半天也排上",
+        "to": "early",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "shift": 1
+        }
+      },
+      {
+        "id": "free",
+        "label": "把周五早晨留空",
+        "to": "free",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "shift": 2
+        }
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "early": {
+    "bg": "art/bg/roster.png",
+    "lines": [
+      {
+        "n": 377,
+        "text": "周五我照常来。上回欠的那半天，我也补了吧。",
+        "role": "你",
+        "face": "d_home_sad"
+      },
+      {
+        "n": 378,
+        "text": "你周四晚上几点到？",
+        "role": "同事",
+        "face": "colleague"
+      },
+      {
+        "n": 379,
+        "text": "末班车，十一点多。能赶上。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 380,
+        "text": "行。那我把两张单子留在你桌上。",
+        "role": "同事",
+        "face": "colleague"
+      },
+      {
+        "n": 382,
+        "text": "你手里那支笔，给我用用。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 383,
+        "text": "写什么？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 384,
+        "text": "车到十一点。你下车了给我发个字。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 393,
+        "text": "她把袖口往你手腕上一比，留出一指。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 394,
+        "text": "行了。你去忙你的。我这儿还要一阵。",
+        "role": "母亲",
+        "face": "m_listen"
+      }
+    ],
+    "music": "morning",
+    "to": "sewing",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "free": {
+    "bg": "art/bg/roster.png",
+    "lines": [
+      {
+        "n": 386,
+        "text": "那半天还是帮我留着吧。我想睡个懒觉。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 387,
+        "text": "行。下回轮我睡，你别赖。",
+        "role": "同事",
+        "face": "colleague"
+      },
+      {
+        "n": 388,
+        "text": "不赖。你挑日子。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 389,
+        "text": "那我周五早上不打给你。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 390,
+        "text": "您哪回早上给我打过？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 391,
+        "text": "我原来想问问，这袖子长短合不合适。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 393,
+        "text": "她把袖口往你手腕上一比，留出一指。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 394,
+        "text": "行了。你去忙你的。我这儿还要一阵。",
+        "role": "母亲",
+        "face": "m_listen"
+      }
+    ],
+    "music": "morning",
+    "to": "sewing",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "sewing": {
+    "bg": "art/bg/sewing.png",
+    "lines": [
+      {
+        "role": "",
+        "text": "周日午后，窗边的缝纫机又响了。",
+        "face": ""
+      },
+      {
+        "n": 397,
+        "text": "周六补好的袖口已经看不出线头了。你把手腕送到窗边，侧着光找了好一会儿。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 398,
+        "text": "别找了。你再使劲抻，我还得给你缝一回。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 399,
+        "text": "我还想请你帮个忙。新买的裤子长了一截，一下雨，两条腿都能扫地。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 400,
+        "text": "那你穿上，站亮一点。鞋也穿上。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 402,
+        "text": "松手。你平常又不会提着裤子上班。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 403,
+        "text": "初中那条，你给我改得一坐下，袜子露这么长。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 404,
+        "text": "你嫌短啊？你那时候跟我说，班里都穿这种。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 405,
+        "text": "都剪掉那么一截了，我说长点儿，还能长回来吗？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 407,
+        "text": "那今天你自己折。我给你踩线。",
+        "role": "母亲",
+        "face": "m_smile"
+      }
+    ],
+    "music": "sewing",
+    "to": "",
+    "options": [
+      {
+        "id": "mirror",
+        "label": "看看镜子里的裤脚",
+        "to": "mirror",
+        "x": 12,
+        "y": 45,
+        "sfx": "tap",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "看看镜子里的裤脚"
+  },
+  "mirror": {
+    "bg": "art/bg/sewing.png",
+    "lines": [
+      {
+        "n": 409,
+        "text": "你弯下身，折起一指宽。她把镜子往下斜了斜，扶着镜框让你看鞋面。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 410,
+        "text": "坐下试试。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 411,
+        "text": "你坐下。袜子刚露出一条白边。你把裤脚又放下半指，抬头看她。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 412,
+        "text": "这样会不会长了点儿？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 413,
+        "text": "你喜欢哪一个？",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 414,
+        "text": "现在这个。",
+        "role": "你",
+        "face": "d_home"
+      },
+      {
+        "n": 415,
+        "text": "那就现在这个。里头我多留点布，哪天又想长了，还能放。",
+        "role": "母亲",
+        "face": "m_smile"
+      },
+      {
+        "n": 416,
+        "text": "妈，我都多大了，还长个儿呢？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 417,
+        "text": "你是长不了。你那鞋底，倒是一年比一年厚。",
+        "role": "母亲",
+        "face": "m_laugh"
+      },
+      {
+        "n": 421,
+        "text": "你换回自己的裤子。母亲把新裤子翻到反面，拿着针朝窗外找光。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "sewing",
+    "to": "desk",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "desk": {
+    "bg": "art/bg/desk.png",
+    "lines": [],
+    "music": "sewing",
+    "to": "",
+    "options": [
+      {
+        "id": "letter",
+        "label": "线抽屉",
+        "to": "letter",
+        "x": 20,
+        "y": 63,
+        "sfx": "drawer",
+        "icon": "inspect",
+        "if": "!letter",
+        "set": {
+          "letter": 1
+        }
+      },
+      {
+        "id": "ledger",
+        "label": "账本",
+        "to": "ledger",
+        "x": 42,
+        "y": 56,
+        "sfx": "paper",
+        "icon": "inspect",
+        "if": "!ledger",
+        "set": {
+          "ledger": 1
+        }
+      },
+      {
+        "id": "album",
+        "label": "旧相册",
+        "to": "album",
+        "x": 79,
+        "y": 59,
+        "sfx": "paper",
+        "icon": "inspect",
+        "if": "!album",
+        "set": {
+          "album": 1
+        }
+      }
+    ],
+    "hint": "趁她穿针，挑一处细看",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "趁妈妈穿针的工夫，从线抽屉、账本、旧相册里选一处细看"
+  },
+  "letter": {
+    "bg": "art/bg/desk.png",
+    "lines": [
+      {
+        "n": 423,
+        "text": "搭把手。红线底下压着一卷藏青的，帮我拿一下。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 424,
+        "text": "你拉开抽屉，线轴往两边滚，中间露出一个没封口的信封。上面写着「小满收」。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 425,
+        "text": "还有人这么叫我啊。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 426,
+        "text": "怎么，你在外头改名了？",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 427,
+        "text": "没有。好久没听人这么叫了。给我的信？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 429,
+        "text": "嗯。昨晚又添了两行。你先别拆，有几句话我还没想好。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 430,
+        "text": "那你想好了，什么时候给我？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 431,
+        "text": "先搁我这儿。等我写好了，你再问问我，愿不愿意一起念。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 432,
+        "text": "好。就放红线底下。藏青的找到了，给。",
+        "role": "你",
+        "face": "d_home_listen"
+      }
+    ],
+    "music": "sewing",
+    "to": "hem",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "ledger": {
+    "bg": "art/bg/desk.png",
+    "lines": [
+      {
+        "n": 434,
+        "text": "你在车票背面算房租和车费。母亲朝账本里夹着的旧合租单努了努嘴。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 435,
+        "text": "跟你合租的小姑娘，还打呼噜吗？",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 436,
+        "text": "她搬走了。现在想听也听不着了。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 437,
+        "text": "那你一个人住，晚上怕不怕？",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 438,
+        "text": "还好。就是有时候进了门，连个能说句「我回来了」的人都没有。",
+        "role": "你",
+        "face": "d_home_sad"
+      },
+      {
+        "n": 440,
+        "text": "你到家给我拨一下。我来应。",
+        "role": "母亲",
+        "face": "m_smile"
+      },
+      {
+        "role": "",
+        "text": "母亲拉开抽屉，自己取了线。",
+        "face": ""
+      }
+    ],
+    "music": "sewing",
+    "to": "hem",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "album": {
+    "bg": "art/bg/factory.png",
+    "lines": [
+      {
+        "n": 442,
+        "text": "你认出厂门左边那只铝桶，比认出照片里的自己还快。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 443,
+        "text": "卖糖粥的！以前我放学就在这儿等你。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 444,
+        "text": "等我，还是等那桶粥？",
+        "role": "母亲",
+        "face": "m_laugh"
+      },
+      {
+        "n": 445,
+        "text": "先等粥。吃完了再等你。",
+        "role": "你",
+        "face": "d_home"
+      },
+      {
+        "n": 446,
+        "text": "怪不得我晚出来一会儿，你就拿着空碗瞪我。",
+        "role": "母亲",
+        "face": "m_smile"
+      },
+      {
+        "role": "",
+        "text": "母亲拉开抽屉，自己取了线。",
+        "face": ""
+      }
+    ],
+    "music": "sewing",
+    "to": "hem",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "hem": {
+    "bg": "art/cg/hem.png",
+    "lines": [
+      {
+        "n": 450,
+        "text": "你这回没等她开口，把剪刀柄送进她掌心。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 451,
+        "text": "哎，正好。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 452,
+        "text": "你换上新裤子，照着她刚才说的，坐下，又站起来。裤脚轻轻扫过鞋面，一点儿也没拖到地上。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 453,
+        "text": "就这个长短。以后都照这个来。",
+        "role": "你",
+        "face": "d_home"
+      },
+      {
+        "n": 454,
+        "text": "那可说不准。下回先问你。",
+        "role": "母亲",
+        "face": "m_smile"
+      }
+    ],
+    "music": "sewing",
+    "to": "pill",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "pill": {
+    "bg": "art/bg/breakfast.png",
+    "lines": [
+      {
+        "n": 457,
+        "text": "母亲把分格药盒搁到灯下，用指甲刮了刮格盖上磨花的小字。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 458,
+        "text": "你有没有不干胶？我想给早上那格做个记号。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 459,
+        "text": "在包里。画个什么？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 460,
+        "text": "太阳。别画只公鸡啊，我看不出你画的鸡和鸭有什么分别。",
+        "role": "母亲",
+        "face": "m_smile"
+      },
+      {
+        "n": 461,
+        "text": "你刚画到第六根光芒，她就催你去端汤。你把画了一半的小太阳剪下来，贴在她指的格盖上。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 462,
+        "text": "先凑合用。明天再给它补两笔。",
+        "role": "你",
+        "face": "d_home_listen"
+      }
+    ],
+    "music": "sewing",
+    "to": "box",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "box": {
+    "bg": "art/bg/tin.png",
+    "lines": [
+      {
+        "n": 463,
+        "text": "吃过饭，她把铁盒从茶几抽屉里抱出来，拿袖子擦了擦盖子上的水印。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 464,
+        "text": "明儿帮我认张照片。你要找得着我，我就告诉你一件事。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 465,
+        "text": "那天那张？穿工作服的？",
+        "role": "你",
+        "face": "d_home"
+      },
+      {
+        "n": 466,
+        "text": "那张就我一个人，有什么好认的。明天这张可有三十几个人。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 467,
+        "text": "那我要猜不着呢？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 468,
+        "text": "猜不着……",
+        "role": "母亲",
+        "face": "m_smile"
+      },
+      {
+        "n": 470,
+        "text": "我也得讲。憋一晚上就够受的了。",
+        "role": "母亲",
+        "face": "m_laugh"
+      }
+    ],
+    "music": "sewing",
+    "to": "letterQ",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "letterQ": {
+    "bg": "art/bg/desk.png",
+    "lines": [
+      {
+        "n": 473,
+        "text": "窗边的灯还亮着。信封压在一卷红线下。母亲正贴一枚旧邮票，贴了两回都翘起来。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 474,
+        "text": "妈，寄给我？我就在这儿呢。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 475,
+        "text": "没打算寄。我就是想看看，贴上去像不像一封正经信。",
+        "role": "母亲",
+        "face": "m_smile"
+      },
+      {
+        "n": 476,
+        "text": "那你还少写个地址。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 477,
+        "text": "写哪儿？你这三年，换过几回住处了？",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 478,
+        "text": "……三回。最后一回忘了告诉你。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 479,
+        "text": "嗯。我寄了罐萝卜干，兜了一大圈，又给寄回来了。",
+        "role": "母亲",
+        "face": "m_sad"
+      },
+      {
+        "n": 480,
+        "text": "你怎么没问我？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 481,
+        "text": "你上回搬家，问了你一句，你说房租没涨。谁问你房租了。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 482,
+        "text": "她摊开手。你把笔递给她。她摇摇头，把笔尖转回你这边。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 483,
+        "text": "你来写。这回写个收得到的。",
+        "role": "母亲",
+        "face": "m_listen"
+      }
+    ],
+    "music": "post",
+    "to": "write",
+    "options": [],
+    "hint": "",
+    "routes": [
+      [
+        "!letter",
+        "sun"
+      ]
+    ],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "write": {
+    "bg": "art/bg/desk.png",
+    "lines": [],
+    "music": "post",
+    "to": "",
+    "options": [
+      {
+        "id": "envelope",
+        "label": "在信封上写下现在的地址",
+        "to": "envelope",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "address": 1
+        }
+      },
+      {
+        "id": "contacts",
+        "label": "把地址写在通讯录里",
+        "to": "contacts",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "address": 2
+        }
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "envelope": {
+    "bg": "art/bg/desk.png",
+    "lines": [
+      {
+        "n": 485,
+        "text": "楼号放前面。邮编我也给你写上。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 486,
+        "text": "你还记得邮编？",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 487,
+        "text": "我查呀。妈，以后搬家，我头一个告诉你。",
+        "role": "你",
+        "face": "d_home"
+      },
+      {
+        "n": 488,
+        "text": "这回我拿铅笔记。",
+        "role": "母亲",
+        "face": "m_smile"
+      }
+    ],
+    "music": "post",
+    "to": "",
+    "options": [
+      {
+        "id": "keepLetter",
+        "label": "和她约好，等写完一起念",
+        "to": "keepLetter",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "promise": 1
+        }
+      },
+      {
+        "id": "sun",
+        "label": "把铅笔放回针线盒",
+        "to": "sun",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "promise": 2
+        }
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "选一选是否和妈妈约好一起念这封信"
+  },
+  "contacts": {
+    "bg": "art/bg/desk.png",
+    "lines": [
+      {
+        "n": 491,
+        "text": "写这儿吧，信封给你留干净点。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 492,
+        "text": "行。萝卜干这回给你装包里。哎，那张报纸呢？",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 493,
+        "text": "压在盒子最底下。说好了，明早给我看。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 494,
+        "text": "我都没催，你倒等不及了。",
+        "role": "母亲",
+        "face": "m_listen"
+      }
+    ],
+    "music": "post",
+    "to": "sun",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "sun": {
+    "bg": "art/bg/breakfast.png",
+    "lines": [
+      {
+        "role": "",
+        "text": "周一早晨，回家第四天。",
+        "face": ""
+      },
+      {
+        "n": 497,
+        "text": "母亲戴着老花镜，正端详那个小太阳。她把药盒转了半圈，又转回来。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "morning",
+    "to": "",
+    "options": [
+      {
+        "id": "taste",
+        "label": "看看药盒上的小太阳",
+        "to": "taste",
+        "x": 60,
+        "y": 45,
+        "sfx": "pencil",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [
+      [
+        "props/pillbox",
+        50,
+        51,
+        42
+      ]
+    ],
+    "end": "",
+    "skip": "",
+    "guide": "看看药盒上的小太阳"
+  },
+  "taste": {
+    "bg": "art/bg/breakfast.png",
+    "lines": [
+      {
+        "n": 498,
+        "text": "你这太阳，怎么一边长一边短？",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 499,
+        "text": "昨天是哪个人，画到一半就催我吃饭？早上的药吃过了吗？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 500,
+        "text": "吃过了。你瞧，太阳底下那格空了。今天让它长齐了啊。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 501,
+        "text": "知道啦。等你吃完饭，我就给它补。",
+        "role": "你",
+        "face": "d_home"
+      },
+      {
+        "n": 503,
+        "text": "昨天买的。尝尝，咸不咸？",
+        "role": "母亲",
+        "face": "m_listen"
+      }
+    ],
+    "music": "morning",
+    "to": "",
+    "options": [
+      {
+        "id": "first",
+        "label": "先尝一口",
+        "to": "first",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "taste": 1
+        }
+      },
+      {
+        "id": "yesterday",
+        "label": "说起昨天",
+        "to": "yesterday",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "taste": 2
+        }
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "first": {
+    "bg": "art/bg/breakfast.png",
+    "lines": [
+      {
+        "n": 505,
+        "text": "正好。还脆呢，哪一家？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 506,
+        "text": "菜场拐进去，顶头那家。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 507,
+        "text": "以前门口养了只白猫的？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 508,
+        "text": "现在两只了。人家做生意，它们俩轮班睡觉。",
+        "role": "母亲",
+        "face": "m_laugh"
+      }
+    ],
+    "music": "morning",
+    "to": "bottom",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "yesterday": {
+    "bg": "art/bg/breakfast.png",
+    "lines": [
+      {
+        "n": 510,
+        "text": "咱们昨天下午不是一直在改裤子吗？你什么时候出去的？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 512,
+        "text": "也许是前天。哎，你先告诉我，到底咸不咸？",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 514,
+        "text": "不咸。我就是想着，你要是早上去的，我怎么没听见你出门。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 515,
+        "text": "你睡着了，楼下修马路你也听不见。",
+        "role": "母亲",
+        "face": "m_listen"
+      }
+    ],
+    "music": "morning",
+    "to": "bottom",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "bottom": {
+    "bg": "art/bg/tin.png",
+    "lines": [
+      {
+        "n": 517,
+        "text": "饭后你往太阳旁补了两笔，母亲拿远了看，满意地点点头。接着她把铁盒抱到茶几上，你伸手去接，",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 517,
+        "text": "她侧过身让了一下。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 518,
+        "text": "等一等。上头那层归你。底下这一点归我。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 519,
+        "text": "她用指甲挑起垫底的硬纸板。底下压着一叠报纸，四角都夹得平平整整。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 520,
+        "text": "连我小时候都没翻到过？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 521,
+        "text": "你倒是翻过。翻到奖状，气得非要我把第六名剪了。",
+        "role": "母亲",
+        "face": "m_listen"
+      }
+    ],
+    "music": "post",
+    "to": "news",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "news": {
+    "bg": "art/cg/news.png",
+    "lines": [
+      {
+        "n": 524,
+        "text": "报纸最上头一行粗黑字，《纺织厂青年技术标兵光荣榜》。三排人，全穿着一样的浅色工作服，",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 524,
+        "text": "领口扣得严严实实。三十几个姑娘里，只有一个人没看镜头，眼睛悄悄往旁边瞟。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "post",
+    "to": "",
+    "options": [
+      {
+        "id": "foundmom",
+        "label": "林秀兰",
+        "to": "foundmom",
+        "x": 28.5,
+        "y": 41,
+        "w": 8.5,
+        "h": 22,
+        "sfx": "find",
+        "icon": "hidden",
+        "if": "",
+        "set": {}
+      },
+      {
+        "id": "news_xiaofang",
+        "label": "身旁的女工",
+        "to": "news_xiaofang",
+        "x": 36.2,
+        "y": 41,
+        "w": 7.5,
+        "h": 22,
+        "sfx": "tap",
+        "icon": "hidden",
+        "if": "",
+        "set": {}
+      },
+      {
+        "id": "news_row1",
+        "label": "后排女工",
+        "to": "news_other",
+        "x": 51,
+        "y": 21,
+        "w": 84,
+        "h": 18,
+        "sfx": "tap",
+        "icon": "hidden",
+        "if": "",
+        "set": {}
+      },
+      {
+        "id": "news_row2_left",
+        "label": "中排左侧女工",
+        "to": "news_other",
+        "x": 16,
+        "y": 41,
+        "w": 16,
+        "h": 22,
+        "sfx": "tap",
+        "icon": "hidden",
+        "if": "",
+        "set": {}
+      },
+      {
+        "id": "news_row2_right",
+        "label": "中排右侧女工",
+        "to": "news_other",
+        "x": 65.5,
+        "y": 41,
+        "w": 51,
+        "h": 22,
+        "sfx": "tap",
+        "icon": "hidden",
+        "if": "",
+        "set": {}
+      },
+      {
+        "id": "news_row3",
+        "label": "前排女工",
+        "to": "news_other",
+        "x": 51,
+        "y": 68,
+        "w": 84,
+        "h": 26,
+        "sfx": "tap",
+        "icon": "hidden",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "在合照里找出年轻时的妈妈",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "找找谁没看镜头、正悄悄往旁边瞟（找不到可再点右上角提示）"
+  },
+  "foundmom": {
+    "bg": "art/cg/news.png",
+    "lines": [
+      {
+        "n": 525,
+        "text": "你指了指第二排左边第三个姑娘。她头朝着镜头，眼睛却悄悄往旁边瞟。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 526,
+        "text": "林秀兰。",
+        "role": "你",
+        "face": "d_home"
+      },
+      {
+        "n": 527,
+        "text": "没大没小。叫我干吗？",
+        "role": "母亲",
+        "face": "m_laugh"
+      },
+      {
+        "n": 528,
+        "text": "找着你了。你那会儿看谁呢？",
+        "role": "你",
+        "face": "d_home"
+      },
+      {
+        "n": 530,
+        "text": "这个，小芳。拍照前她跟我说，肚子饿得快把厂长认成馒头了。",
+        "role": "母亲",
+        "face": "m_laugh"
+      },
+      {
+        "n": 532,
+        "text": "怪不得。你看你，腮帮子都鼓起来了。",
+        "role": "你",
+        "face": "d_home"
+      },
+      {
+        "n": 534,
+        "text": "底下还有字呢。给我念念。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 535,
+        "text": "「林秀兰，接了三百二十个断头，全车间第一。」妈，你这么厉害，怎么从来没跟我讲过？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 536,
+        "text": "讲过呀。你一听「断头」，吓得饭都不肯吃了。",
+        "role": "母亲",
+        "face": "m_laugh"
+      },
+      {
+        "n": 537,
+        "text": "你倒是说清楚，什么断了呀？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 538,
+        "text": "线！等着，我给你看。",
+        "role": "母亲",
+        "face": "m_listen"
+      }
+    ],
+    "music": "post",
+    "to": "thread",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "thread": {
+    "bg": "art/cg/thread.png",
+    "lines": [
+      {
+        "n": 540,
+        "text": "她从针线篮里摸出两截棉线。食指和拇指捻了两下，再摊开手，线已经接在一起。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 541,
+        "text": "你照着搓了一遍。手一提，两截线各留在一只手里。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "sewing",
+    "to": "",
+    "options": [
+      {
+        "id": "join",
+        "label": "试着把两截棉线接起来",
+        "to": "join",
+        "x": 49,
+        "y": 59,
+        "sfx": "sewing",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "试着把两截棉线接起来"
+  },
+  "join": {
+    "bg": "art/cg/thread.png",
+    "lines": [
+      {
+        "n": 542,
+        "text": "慢点儿。刚才你大拇指往哪边转的？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 543,
+        "text": "手给我。别绷这么紧。嗯，往这边。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 544,
+        "text": "她把你的拇指往回拨了一点。这回提起来，线颤了颤，没断。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 545,
+        "text": "接上了！",
+        "role": "你",
+        "face": "d_home"
+      },
+      {
+        "n": 546,
+        "text": "嗯。还差三百一十九个。",
+        "role": "母亲",
+        "face": "m_laugh"
+      }
+    ],
+    "music": "sewing",
+    "to": "treasures",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "treasures": {
+    "bg": "art/bg/treasures.png",
+    "lines": [],
+    "music": "post",
+    "to": "",
+    "options": [
+      {
+        "id": "badge",
+        "label": "出入证",
+        "to": "badge",
+        "x": 15,
+        "y": 60,
+        "sfx": "paper",
+        "icon": "inspect",
+        "if": "!badge",
+        "set": {
+          "badge": 1
+        }
+      },
+      {
+        "id": "braid",
+        "label": "辫子",
+        "to": "braid",
+        "x": 39,
+        "y": 43,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "!braid",
+        "set": {
+          "braid": 1
+        }
+      },
+      {
+        "id": "postcard",
+        "label": "明信片",
+        "to": "postcard",
+        "x": 77,
+        "y": 31,
+        "sfx": "paper",
+        "icon": "inspect",
+        "if": "!postcard",
+        "set": {
+          "postcard": 1
+        }
+      }
+    ],
+    "hint": "",
+    "routes": [
+      [
+        "badge,braid,postcard:2",
+        "card"
+      ]
+    ],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "看看铁盒底层的两样旧物"
+  },
+  "badge": {
+    "bg": "art/bg/treasures.png",
+    "lines": [
+      {
+        "n": 551,
+        "text": "进厂那年就这么厉害？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 552,
+        "text": "考试排第三。排第二的后来成了我师傅。",
+        "role": "母亲",
+        "face": "m_smile"
+      },
+      {
+        "n": 553,
+        "text": "那你后来超过她了？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 554,
+        "text": "早超过了。哎，别录这句，我师傅还住在街对面呢。",
+        "role": "母亲",
+        "face": "m_laugh"
+      }
+    ],
+    "music": "post",
+    "to": "treasures",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "braid": {
+    "bg": "art/bg/treasures.png",
+    "lines": [
+      {
+        "n": 556,
+        "text": "这是谁的辫子？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 557,
+        "text": "我的。上工留长辫子不方便，我自己剪的。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 558,
+        "text": "舍得啊？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 559,
+        "text": "舍不得。剪完倒轻快，半盆水就能洗个头。",
+        "role": "母亲",
+        "face": "m_listen"
+      }
+    ],
+    "music": "post",
+    "to": "treasures",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "postcard": {
+    "bg": "art/cg/postcard.png",
+    "lines": [
+      {
+        "n": 561,
+        "text": "「要来就来，我给你腾半张床。」是合照上那个小芳？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 562,
+        "text": "对，厂里跟我最要好的。后来嫁到南方，住得离海可近了。",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 563,
+        "text": "那你去她家住过吗？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 564,
+        "text": "没赶上。后来搬了家，我写的信也退回来了。",
+        "role": "母亲",
+        "face": "m_smile"
+      }
+    ],
+    "music": "post",
+    "to": "treasures",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "card": {
+    "bg": "art/cg/postcard.png",
+    "lines": [
+      {
+        "n": 566,
+        "text": "这张也看看。厂里的好朋友小芳从海边寄的，叫我去住几天。后来她搬家，信就断了。",
+        "role": "母亲",
+        "face": "m_listen"
+      }
+    ],
+    "music": "post",
+    "to": "sea",
+    "options": [],
+    "hint": "",
+    "routes": [
+      [
+        "postcard",
+        "sea"
+      ]
+    ],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "sea": {
+    "bg": "art/cg/postcard.png",
+    "lines": [
+      {
+        "n": 568,
+        "text": "那你后来去别的地方看过海吗？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 569,
+        "text": "没有。我长这么大，一回海都没见过。",
+        "role": "母亲",
+        "face": "m_sad"
+      },
+      {
+        "n": 570,
+        "text": "我一直以为那张戴草帽的照片是在海边拍的。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 571,
+        "text": "照相馆。后头那几只海鸥，拿线吊着的。",
+        "role": "母亲",
+        "face": "m_smile"
+      }
+    ],
+    "music": "post",
+    "to": "class",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "class": {
+    "bg": "art/bg/treasures.png",
+    "lines": [],
+    "music": "post",
+    "to": "",
+    "options": [
+      {
+        "id": "name",
+        "label": "翻开夜校简章",
+        "to": "name",
+        "x": 78,
+        "y": 74,
+        "sfx": "paper",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "翻开夜校简章"
+  },
+  "name": {
+    "bg": "art/bg/treasures.png",
+    "lines": [
+      {
+        "n": 572,
+        "text": "她翻开半张夜校招生简章。「林秀兰」被一道直线划掉。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 573,
+        "text": "谁划的？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 574,
+        "text": "我。你爸那阵身体不好，家里老人也得有人照顾。白天上班，晚上总得有人在。",
+        "role": "母亲",
+        "face": "m_worry"
+      },
+      {
+        "n": 575,
+        "text": "要是当时有人搭把手呢？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 576,
+        "text": "那我就去上课。你以为我不想去啊？",
+        "role": "母亲",
+        "face": "m_listen"
+      },
+      {
+        "n": 577,
+        "text": "我还以为……你一直就喜欢在厂里干。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 578,
+        "text": "我是喜欢。喜欢干活，也想上学。两样又不打架。",
+        "role": "母亲",
+        "face": "m_listen"
+      }
+    ],
+    "music": "post",
+    "to": "walk",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "walk": {
+    "bg": "art/bg/living.png",
+    "lines": [
+      {
+        "n": 582,
+        "text": "明信片蓝的一面朝上。你用指甲勾起一角。母亲靠在沙发上打盹。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 583,
+        "text": "妈，下午没事，出去走走？",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 584,
+        "text": "外面热。不去。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 585,
+        "text": "去江边。不远。",
+        "role": "你",
+        "face": "d_home"
+      },
+      {
+        "n": 586,
+        "text": "江边有什么好去的？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 587,
+        "text": "你不是没见过海嘛。今天先去江边看看水。",
+        "role": "你",
+        "face": "d_home_listen"
+      },
+      {
+        "n": 589,
+        "text": "你小时候要养猫，我给你买了只绒的。你记仇记到今天啊？",
+        "role": "母亲",
+        "face": "m_out_laugh"
+      },
+      {
+        "n": 590,
+        "text": "那只还掉毛呢。",
+        "role": "你",
+        "face": "d_home"
+      },
+      {
+        "n": 591,
+        "text": "……行。等我换鞋。",
+        "role": "母亲",
+        "face": "m_out"
+      }
+    ],
+    "music": "river",
+    "to": "bus",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "bus": {
+    "bg": "art/bg/bus.png",
+    "lines": [
+      {
+        "n": 593,
+        "text": "车拐过弯。母亲指向新商场门口的一排店铺。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 594,
+        "text": "这儿以前是麦地。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 595,
+        "text": "哪儿？卖运动鞋那家？",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 596,
+        "text": "再过去点。还没嫁给你爸的时候，我在这儿割过麦子。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 597,
+        "text": "这么大一片，就你一个人？",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 598,
+        "text": "还有小芳啊。她割一把，腰得直三回。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 599,
+        "text": "车内贴着「下车请按铃」。你们一齐扭头，站牌已经过去了。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 600,
+        "text": "过了。光顾着说话，忘按铃了。",
+        "role": "母亲",
+        "face": "m_out_sad"
+      }
+    ],
+    "music": "river",
+    "to": "",
+    "options": [
+      {
+        "id": "stop",
+        "label": "下车铃",
+        "to": "stop",
+        "x": 13,
+        "y": 60,
+        "sfx": "stop",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      },
+      {
+        "id": "sign",
+        "label": "线路图",
+        "to": "sign",
+        "x": 84,
+        "y": 16,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "按铃，或一起看看线路图"
+  },
+  "stop": {
+    "bg": "art/bg/bus.png",
+    "lines": [
+      {
+        "n": 602,
+        "text": "我也没看。下一站下，往回走吧。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 603,
+        "text": "你这双鞋磨脚，走得动吗？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 604,
+        "text": "走得动。真磨了，咱俩换着穿。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 605,
+        "text": "你想得倒美。",
+        "role": "母亲",
+        "face": "m_out"
+      }
+    ],
+    "music": "river",
+    "to": "river",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "sign": {
+    "bg": "art/bg/bus.png",
+    "lines": [
+      {
+        "n": 607,
+        "text": "你看，下一站也有个入口。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 608,
+        "text": "这小字是东门？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 609,
+        "text": "对，直接到步道。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 610,
+        "text": "还真是。省得过马路了。",
+        "role": "母亲",
+        "face": "m_out"
+      }
+    ],
+    "music": "river",
+    "to": "river",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "river": {
+    "bg": "art/bg/river.png",
+    "lines": [
+      {
+        "n": 611,
+        "text": "下车。你低头收好车票，母亲已经走到前头。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "river",
+    "to": "",
+    "options": [
+      {
+        "id": "turn",
+        "label": "喊一声妈",
+        "to": "turn",
+        "x": 27,
+        "y": 53,
+        "sfx": "river",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "喊一声妈"
+  },
+  "turn": {
+    "bg": "art/cg/turn.png",
+    "lines": [
+      {
+        "n": 614,
+        "text": "妈！",
+        "role": "你",
+        "face": "d_surprise"
+      },
+      {
+        "n": 615,
+        "text": "前头三个阿姨都回了头。你一时窘得不知道该朝谁笑。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "river",
+    "to": "",
+    "options": [
+      {
+        "id": "lin",
+        "label": "再叫她一声",
+        "to": "lin",
+        "x": 63,
+        "y": 40,
+        "sfx": "find",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "再叫她一声"
+  },
+  "lin": {
+    "bg": "art/cg/lin.png",
+    "lines": [
+      {
+        "n": 616,
+        "text": "林秀兰！",
+        "role": "你",
+        "face": "d_smile"
+      },
+      {
+        "n": 618,
+        "text": "叫妈，三个答应你。叫林秀兰，就我一个。下次喊响点。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 620,
+        "text": "看海也能看清对面的车吗？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 621,
+        "text": "我上次去那片海，望了半天也没望到边。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 622,
+        "text": "你倒真去过啊。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 623,
+        "text": "嗯。下次带你去看真海。",
+        "role": "你",
+        "face": "d_smile"
+      },
+      {
+        "n": 624,
+        "text": "你先别替我挑日子。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 625,
+        "text": "小芳有封信上说，她在海边卖贝壳。我那会儿可羡慕她了。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 626,
+        "text": "你喜欢贝壳？",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 627,
+        "text": "我是羡慕她说走就走。刚才车上那块地，我一眨眼就跟丢了。中间那几十年，怎么过得这么快啊。",
+        "role": "母亲",
+        "face": "m_out_sad"
+      },
+      {
+        "n": 628,
+        "text": "可我毕业那年说想留下来，你一口气替我寄出去十几份简历。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 629,
+        "text": "她转过脸看你。你没看她，拿指甲抠着栏杆上翘起来的一小片油漆。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 630,
+        "text": "我自己没出去，总觉得得把你送出去。",
+        "role": "母亲",
+        "face": "m_out_sad"
+      },
+      {
+        "n": 631,
+        "text": "我头一天上班，午休躲在厕所里给你打电话。你还记得你问我什么吗？",
+        "role": "你",
+        "face": "d_worry"
+      },
+      {
+        "n": 632,
+        "text": "问你……住得惯不惯？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 633,
+        "text": "你问我工资多少。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 635,
+        "text": "我怕你交完房租，手里就没钱了。",
+        "role": "母亲",
+        "face": "m_out_sad"
+      },
+      {
+        "n": 636,
+        "text": "可你后来每回都问这个。我也就只跟你讲工资了。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 638,
+        "text": "那天你打过来，是想跟我说什么？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 640,
+        "text": "我想回家。又怕你说，我连一天都撑不下来。",
+        "role": "你",
+        "face": "d_sad"
+      },
+      {
+        "n": 641,
+        "text": "我那时候……还真说得出这种话。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 642,
+        "text": "她把纸巾递给你。你接过来，先替她擦了擦栏杆上沾到手心的锈。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "river",
+    "to": "",
+    "options": [
+      {
+        "id": "food",
+        "label": "说说那顿午饭",
+        "to": "food",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "talk": 1
+        }
+      },
+      {
+        "id": "now",
+        "label": "问问现在",
+        "to": "now",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "talk": 2
+        }
+      },
+      {
+        "id": "laugh",
+        "label": "开个玩笑",
+        "to": "laugh",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "talk": 3
+        }
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "food": {
+    "bg": "art/cg/lin.png",
+    "lines": [
+      {
+        "n": 646,
+        "text": "我那天就想听你问一句，吃上饭了没。",
+        "role": "你",
+        "face": "d_sad"
+      },
+      {
+        "n": 648,
+        "text": "那你那天……吃上了没有？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 649,
+        "text": "买了两个菜包。掉了一个，剩下那个坐在台阶上吃了半天。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 650,
+        "text": "一个哪够啊。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 651,
+        "text": "嗯。下午开会，肚子叫得旁边的人都听见了。",
+        "role": "你",
+        "face": "d_listen"
+      }
+    ],
+    "music": "river",
+    "to": "record",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "now": {
+    "bg": "art/cg/lin.png",
+    "lines": [
+      {
+        "n": 654,
+        "text": "妈，要是现在有个晚上全归你，你想干什么？",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 655,
+        "text": "我想上课。最好上完还有人一起走回家，路上说说老师讲得好不好。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 656,
+        "text": "想学什么？",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 657,
+        "text": "先让我看看课表。这回我自己挑。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 658,
+        "text": "行。你挑完了，也让我听听你怎么评老师。",
+        "role": "你",
+        "face": "d_listen"
+      }
+    ],
+    "music": "river",
+    "to": "record",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "laugh": {
+    "bg": "art/cg/lin.png",
+    "lines": [
+      {
+        "n": 660,
+        "text": "你要真去了，说不定我放学就得帮你卖贝壳。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 661,
+        "text": "就你？挑三颗揣兜里，挑五颗送同学，我还卖不卖啦？",
+        "role": "母亲",
+        "face": "m_out_laugh"
+      },
+      {
+        "n": 662,
+        "text": "我也能收钱。算术比你强。",
+        "role": "你",
+        "face": "d_listen"
+      }
+    ],
+    "music": "river",
+    "to": "record",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "record": {
+    "bg": "art/cg/lin.png",
+    "lines": [
+      {
+        "n": 665,
+        "text": "嘘，船要响了。拿我的手机，快帮我录一段。",
+        "role": "母亲",
+        "face": "m_out"
+      }
+    ],
+    "music": "river",
+    "to": "",
+    "options": [
+      {
+        "id": "recording",
+        "label": "录汽笛",
+        "to": "recording",
+        "x": 78,
+        "y": 49,
+        "sfx": "ferry",
+        "icon": "record",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "录一段汽笛"
+  },
+  "recording": {
+    "bg": "art/cg/lin.png",
+    "lines": [
+      {
+        "n": 666,
+        "text": "你接过手机，拇指刚碰到那个红点，她就凑了过来。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 667,
+        "text": "开始了没？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 668,
+        "text": "开始了。",
+        "role": "你",
+        "face": "d_smile"
+      },
+      {
+        "n": 669,
+        "text": "她「哎呀」一声，自己先笑了。汽笛声正好从那阵笑声后面漫过来。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 670,
+        "text": "这段删了。我这把嗓子比船还响。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 671,
+        "text": "再录一段。两段都留着，回家你挑。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 672,
+        "text": "这一次她安静得连呼吸都放轻了。船走远了，你才发现她一直用手替手机挡着风。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "river",
+    "to": "back",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "back": {
+    "bg": "art/bg/entry.png",
+    "lines": [
+      {
+        "n": 675,
+        "text": "她在鞋凳上坐下，鞋带解到一半，想起了手机。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 676,
+        "text": "快，给我听听哪段好。",
+        "role": "母亲",
+        "face": "m_out"
+      }
+    ],
+    "music": "river",
+    "to": "",
+    "options": [
+      {
+        "id": "play",
+        "label": "播放",
+        "to": "play",
+        "x": 43,
+        "y": 69,
+        "sfx": "ferry",
+        "icon": "play",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "听听鞋凳上的手机"
+  },
+  "play": {
+    "bg": "art/bg/entry.png",
+    "lines": [
+      {
+        "n": 677,
+        "text": "她跟着第一段笑。听完第二段，按下「删除第二段」。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 678,
+        "text": "不是嫌自己嗓门大吗？怎么把第二段删了？",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 679,
+        "text": "第二段在哪儿听都一样。头一段里有你答应我的那一声。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 680,
+        "text": "那发我一份，行吗？",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 681,
+        "text": "喏。传过去了。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 683,
+        "text": "今天谢谢你，陪我去江边。还有你喊我林秀兰那一声……好久没人这么叫我了。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 684,
+        "text": "下回去海边，我再叫一遍。",
+        "role": "你",
+        "face": "d_smile"
+      },
+      {
+        "n": 685,
+        "text": "下回是哪回？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 686,
+        "text": "你挑日子。挑好了给我打电话。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 687,
+        "text": "那就周五商量。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 688,
+        "text": "明早也这么叫你起床？",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 689,
+        "text": "你先起得来再说吧。",
+        "role": "母亲",
+        "face": "m_out_laugh"
+      }
+    ],
+    "music": "river",
+    "to": "",
+    "options": [
+      {
+        "id": "course",
+        "label": "问问课程",
+        "to": "course",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "visit": 1
+        }
+      },
+      {
+        "id": "friend",
+        "label": "听小芳的事",
+        "to": "friend",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "visit": 2
+        }
+      },
+      {
+        "id": "rest",
+        "label": "陪她歇一歇",
+        "to": "rest",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "visit": 3
+        }
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "course": {
+    "bg": "art/cg/evening.png",
+    "lines": [
+      {
+        "n": 691,
+        "text": "明天去看看社区的课表，怎么样？",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 692,
+        "text": "看看可以。你别又一马当先，替我把名报了。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 693,
+        "text": "我就替你拿张纸。填不填，笔在你手里。",
+        "role": "你",
+        "face": "d_listen"
+      }
+    ],
+    "music": "lanes",
+    "to": "evening",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "friend": {
+    "bg": "art/cg/evening.png",
+    "lines": [
+      {
+        "n": 695,
+        "text": "后来还给小芳写过信吗？",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 696,
+        "text": "写过，退回来了。原来的街名都改了。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 697,
+        "text": "明天去问问陈姨，说不定她知道那条街现在叫什么。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 698,
+        "text": "好。退回来的信封我还留着呢。",
+        "role": "母亲",
+        "face": "m_out"
+      }
+    ],
+    "music": "lanes",
+    "to": "evening",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "rest": {
+    "bg": "art/cg/evening.png",
+    "lines": [
+      {
+        "n": 700,
+        "text": "你把鞋凳往墙边挪了挪。她靠上去，拍了拍旁边那一小块空地方。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 701,
+        "text": "还站着干吗？你也靠会儿。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 702,
+        "text": "就这么一小截，哪够我坐。",
+        "role": "你",
+        "face": "d_listen"
+      }
+    ],
+    "music": "lanes",
+    "to": "evening",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "evening": {
+    "bg": "art/cg/evening.png",
+    "lines": [],
+    "music": "lanes",
+    "to": "",
+    "options": [
+      {
+        "id": "chen",
+        "label": "给陈姐发语音",
+        "to": "chen",
+        "x": 51,
+        "y": 47,
+        "sfx": "buzz",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "给陈姐发语音"
+  },
+  "chen": {
+    "bg": "art/cg/evening.png",
+    "lines": [
+      {
+        "n": 705,
+        "text": "她按住语音键。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 706,
+        "text": "陈姐，明天我带闺女来拿袋子。那两回的事，我跟她讲，你替我补漏。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 709,
+        "text": "妈，哪两回？",
+        "role": "你",
+        "face": "d_worry"
+      },
+      {
+        "n": 711,
+        "text": "有两回出门，找不着回来的路了。第一回是修路。第二回……",
+        "role": "母亲",
+        "face": "m_out_sad"
+      },
+      {
+        "n": 713,
+        "text": "第二回路没修。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 714,
+        "text": "你一个人在外头待了多久？",
+        "role": "你",
+        "face": "d_worry"
+      },
+      {
+        "n": 715,
+        "text": "头一回没多会儿，碰见陈姐了。第二回我在药房里坐到天黑。店员帮我打的电话。",
+        "role": "母亲",
+        "face": "m_out_sad"
+      },
+      {
+        "n": 717,
+        "text": "那天你怕不怕？",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 718,
+        "text": "怕。还怕你知道了，第二天就赶回来，请一大堆假。",
+        "role": "母亲",
+        "face": "m_out_sad"
+      },
+      {
+        "n": 719,
+        "text": "妈，要是还有这种事，你先给我打。假怎么请，是我跟我们领导的事。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 720,
+        "text": "她抬头看了看你。屏幕上，陈姐回了一句「好，我在」。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 721,
+        "text": "那明天九点。你能起来吧？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 722,
+        "text": "能。你要是不信，现在就看着我定闹钟。",
+        "role": "你",
+        "face": "d_listen"
+      }
+    ],
+    "music": "lanes",
+    "to": "visit",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "visit": {
+    "bg": "art/bg/door.png",
+    "lines": [],
+    "music": "lanes",
+    "to": "",
+    "options": [],
+    "hint": "",
+    "routes": [
+      [
+        "visit=1",
+        "v1"
+      ],
+      [
+        "visit=2",
+        "v2"
+      ],
+      [
+        "",
+        "v3"
+      ]
+    ],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "v1": {
+    "bg": "art/bg/community.png",
+    "lines": [
+      {
+        "role": "",
+        "text": "周二上午，社区活动室。",
+        "face": ""
+      },
+      {
+        "n": 725,
+        "text": "母亲自己从架子上抽走最后一张课表，先看了看上课地点，才把纸折好。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 731,
+        "text": "陈姐把一个牛皮纸袋放到她手边。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 732,
+        "text": "秀兰，东西都在这儿。你自己来？",
+        "role": "陈姐",
+        "face": "chen"
+      },
+      {
+        "n": 733,
+        "text": "我来。闺女，你坐这边。图得朝这头看。",
+        "role": "母亲",
+        "face": "m_out"
+      }
+    ],
+    "music": "lanes",
+    "to": "bag",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "v2": {
+    "bg": "art/bg/community.png",
+    "lines": [
+      {
+        "role": "",
+        "text": "周二上午，社区活动室。",
+        "face": ""
+      },
+      {
+        "n": 727,
+        "text": "陈姐查过旧街名对照表，替她写下新名字。母亲沿着那几个字，慢慢描了一遍。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 731,
+        "text": "陈姐把一个牛皮纸袋放到她手边。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 732,
+        "text": "秀兰，东西都在这儿。你自己来？",
+        "role": "陈姐",
+        "face": "chen"
+      },
+      {
+        "n": 733,
+        "text": "我来。闺女，你坐这边。图得朝这头看。",
+        "role": "母亲",
+        "face": "m_out"
+      }
+    ],
+    "music": "lanes",
+    "to": "bag",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "v3": {
+    "bg": "art/bg/community.png",
+    "lines": [
+      {
+        "role": "",
+        "text": "周二上午，社区活动室。",
+        "face": ""
+      },
+      {
+        "n": 729,
+        "text": "你去倒水。回来时，母亲已经在长凳上替你留了个位子，比昨晚宽得多。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 731,
+        "text": "陈姐把一个牛皮纸袋放到她手边。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 732,
+        "text": "秀兰，东西都在这儿。你自己来？",
+        "role": "陈姐",
+        "face": "chen"
+      },
+      {
+        "n": 733,
+        "text": "我来。闺女，你坐这边。图得朝这头看。",
+        "role": "母亲",
+        "face": "m_out"
+      }
+    ],
+    "music": "lanes",
+    "to": "bag",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "bag": {
+    "bg": "art/bg/community.png",
+    "lines": [],
+    "music": "lanes",
+    "to": "",
+    "options": [
+      {
+        "id": "map",
+        "label": "打开牛皮纸袋",
+        "to": "map",
+        "x": 33,
+        "y": 85,
+        "sfx": "paper",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "打开牛皮纸袋"
+  },
+  "map": {
+    "bg": "art/cg/map.png",
+    "lines": [
+      {
+        "n": 736,
+        "text": "她从纸袋里抽出一张路线图，手指停在旧厂门旁边。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "lanes",
+    "to": "",
+    "options": [
+      {
+        "id": "route",
+        "label": "看旧厂门旁的岔路",
+        "to": "route",
+        "x": 46,
+        "y": 80,
+        "sfx": "paper",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "看旧厂门旁的岔路"
+  },
+  "route": {
+    "bg": "art/cg/map.png",
+    "lines": [
+      {
+        "n": 737,
+        "text": "第二回，我以为看见从前卖糖粥的那个人了。拐过去才发现认错了。再往回走，",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 737,
+        "text": "怎么都找不到来时那个路口。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 738,
+        "text": "后来就去了这家药房？",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 739,
+        "text": "嗯。想借把椅子坐坐，腿发软。那姑娘给我倒杯水，问我要找谁。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 740,
+        "text": "你跟她怎么说的？",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 741,
+        "text": "我说找陈姐。幸好上回她给我的名片还在包里。",
+        "role": "母亲",
+        "face": "m_out"
+      }
+    ],
+    "music": "lanes",
+    "to": "call",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "call": {
+    "bg": "art/cg/map.png",
+    "lines": [
+      {
+        "n": 742,
+        "text": "母亲倒出试印的联系卡。姓名占了半张。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 743,
+        "text": "陈姐，我上回让你把字放大，你光放大了我名字。这儿写到第五个数，就得拐弯了。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 744,
+        "text": "那你说，放哪儿？",
+        "role": "陈姐",
+        "face": "chen"
+      },
+      {
+        "n": 745,
+        "text": "名字往上挪一行。号码单独写一行。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 746,
+        "text": "我开会有时接不了。再留一个人，好不好？",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 747,
+        "text": "陈姐，你愿意吗？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 748,
+        "text": "愿意。先写上，等会儿咱们试一试。",
+        "role": "陈姐",
+        "face": "chen"
+      },
+      {
+        "n": 749,
+        "text": "陈姐照她说的重印。母亲写好两个号码，卡插进外套。外套一脱，她低头拍了拍空口袋。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 750,
+        "text": "那到了夏天呢？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 751,
+        "text": "你平时那个小布包呢？",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 752,
+        "text": "对啊。再给我一张，我自己往包里缝个小口袋。",
+        "role": "母亲",
+        "face": "m_out"
+      }
+    ],
+    "music": "lanes",
+    "to": "",
+    "options": [
+      {
+        "id": "pharmacy",
+        "label": "一起试走",
+        "to": "pharmacy",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "try": 1
+        }
+      },
+      {
+        "id": "phone",
+        "label": "试拨号码",
+        "to": "phone",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "try": 2
+        }
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "pharmacy": {
+    "bg": "art/bg/lane.png",
+    "lines": [
+      {
+        "n": 754,
+        "text": "你们陪她走到药房。新围挡遮住了大半块招牌。母亲指指对面亮着灯的便利店。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 755,
+        "text": "要是在这儿走散了，我就进去请人帮忙。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 756,
+        "text": "行。我也把店名记下来，免得说岔了。",
+        "role": "你",
+        "face": "d_listen"
+      }
+    ],
+    "music": "lanes",
+    "to": "lane",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "phone": {
+    "bg": "art/cg/map.png",
+    "lines": [
+      {
+        "n": 758,
+        "text": "你调成会议静音，母亲拨给你，屏幕亮了却没响。她改拨第二个号码。陈姐在对面接起。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 759,
+        "text": "您好。",
+        "role": "陈姐",
+        "face": "chen"
+      },
+      {
+        "n": 760,
+        "text": "喂，是我。没事，就想听听你能不能听见。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 761,
+        "text": "听得见。比你坐我对面说话还清楚。",
+        "role": "陈姐",
+        "face": "chen"
+      }
+    ],
+    "music": "lanes",
+    "to": "lane",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "lane": {
+    "bg": "art/bg/lane.png",
+    "lines": [
+      {
+        "n": 764,
+        "text": "你们一起记下两次迷路的经过，约好接下来几天谁来陪她出门。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "lanes",
+    "to": "pace",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "park": {
+    "bg": "art/bg/door.png",
+    "lines": [],
+    "music": "lanes",
+    "to": "",
+    "options": [],
+    "hint": "",
+    "routes": [
+      [
+        "visit=1",
+        "p1"
+      ],
+      [
+        "visit=2",
+        "p2"
+      ],
+      [
+        "",
+        "p3"
+      ]
+    ],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "p1": {
+    "bg": "art/bg/lane.png",
+    "lines": [
+      {
+        "n": 766,
+        "text": "她在课表背面写下「裁剪」，把笔帽咬在嘴里，抬手挡住你凑过来的脑袋。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 767,
+        "text": "先说好，我就去听一节。老师讲得不好，我可不去第二回。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 768,
+        "text": "行。听完回来告诉我，哪儿讲得还不如你。",
+        "role": "你",
+        "face": "d_smile"
+      },
+      {
+        "n": 780,
+        "text": "你明天几点回去？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 781,
+        "text": "下午。后天我再坐早班车来，赶得上陪你进诊室。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 782,
+        "text": "真赶不上，我跟陈姐也约好了。你可别一路跑。",
+        "role": "母亲",
+        "face": "m_out"
+      }
+    ],
+    "music": "lanes",
+    "to": "rent",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "p2": {
+    "bg": "art/bg/lane.png",
+    "lines": [
+      {
+        "n": 770,
+        "text": "母亲在新街名边画了只贝壳。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 771,
+        "text": "地址改回来也未必寄得到。她早搬家了。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 772,
+        "text": "那你还想写吗？",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 773,
+        "text": "想。今儿有话可写了。我闺女昨儿陪我去了江边。看海的日子，等着我挑呢。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 780,
+        "text": "你明天几点回去？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 781,
+        "text": "下午。后天我再坐早班车来，赶得上陪你进诊室。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 782,
+        "text": "真赶不上，我跟陈姐也约好了。你可别一路跑。",
+        "role": "母亲",
+        "face": "m_out"
+      }
+    ],
+    "music": "lanes",
+    "to": "rent",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "p3": {
+    "bg": "art/bg/lane.png",
+    "lines": [
+      {
+        "n": 775,
+        "text": "她把你的包从肩上提下来，放到你们中间。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 776,
+        "text": "今天怎么给我让这么大一块？",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 777,
+        "text": "昨儿你坐下去，半边屁股都悬着，还跟我说不累。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 778,
+        "text": "叫你看出来了啊。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 780,
+        "text": "你明天几点回去？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 781,
+        "text": "下午。后天我再坐早班车来，赶得上陪你进诊室。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 782,
+        "text": "真赶不上，我跟陈姐也约好了。你可别一路跑。",
+        "role": "母亲",
+        "face": "m_out"
+      }
+    ],
+    "music": "lanes",
+    "to": "rent",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "rent": {
+    "bg": "art/bg/lane.png",
+    "lines": [
+      {
+        "n": 785,
+        "text": "跟你合租的姑娘呢？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 786,
+        "text": "她搬走了。现在就我自己。",
+        "role": "你",
+        "face": "d_listen"
+      }
+    ],
+    "music": "lanes",
+    "to": "homeward",
+    "options": [],
+    "hint": "",
+    "routes": [
+      [
+        "ledger",
+        "homeward"
+      ]
+    ],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "homeward": {
+    "bg": "art/bg/lane.png",
+    "lines": [
+      {
+        "n": 788,
+        "text": "你现在一个人住，付完房租，每个月还够用吗？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 789,
+        "text": "够是够……就是有点贵。有时候加完班回去，连外卖都舍不得点。",
+        "role": "你",
+        "face": "d_sad"
+      },
+      {
+        "n": 790,
+        "text": "那你晚上吃什么？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 791,
+        "text": "下碗面。冰箱里有鸡蛋，还有小青菜。妈，我就是想跟你说说。先别给我打钱。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 792,
+        "text": "我哪有那么多钱。我是想问，给你装一小盒肉末，拌面要不要？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 793,
+        "text": "要。少搁点儿糖。",
+        "role": "你",
+        "face": "d_smile"
+      },
+      {
+        "n": 794,
+        "text": "这我得记下来。豆浆喝咸的，肉末少放糖。这三年，口味都变了。",
+        "role": "母亲",
+        "face": "m_out"
+      }
+    ],
+    "music": "lanes",
+    "to": "trains",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "trains": {
+    "bg": "art/bg/roster.png",
+    "lines": [
+      {
+        "n": 797,
+        "text": "手机里排着两班车。母亲拿一根筷子，点了点后一班。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 798,
+        "text": "九点半轮到我。你坐这班，九点到，够了。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 799,
+        "text": "万一路上堵呢？",
+        "role": "你",
+        "face": "d_worry"
+      },
+      {
+        "n": 800,
+        "text": "陈姐八点半来。她送我到候诊室，等你来了再走。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 801,
+        "text": "她不是还得去开门吗？",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 802,
+        "text": "问过了。星期四轮到别人开。",
+        "role": "母亲",
+        "face": "m_out"
+      }
+    ],
+    "music": "lanes",
+    "to": "",
+    "options": [
+      {
+        "id": "backup",
+        "label": "订头班车，再留一趟备用",
+        "to": "backup",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "train": 1
+        }
+      },
+      {
+        "id": "help",
+        "label": "订后一班，请陈姨陪到候诊室",
+        "to": "help",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "train": 2
+        }
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "backup": {
+    "bg": "art/bg/roster.png",
+    "lines": [
+      {
+        "n": 804,
+        "text": "我还是坐第一班。五点起来，来得及。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 805,
+        "text": "那一班到得早，我还没到医院呢。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 806,
+        "text": "我知道。要是临时停一趟，我还有下一班。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 807,
+        "text": "你这脑袋里一天要跑多少趟车啊。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 808,
+        "text": "得让我知道底下还有一趟。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 809,
+        "text": "行。你到了就在医院吃早饭，别往家赶。",
+        "role": "母亲",
+        "face": "m_out"
+      }
+    ],
+    "music": "lanes",
+    "to": "station",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "help": {
+    "bg": "art/bg/roster.png",
+    "lines": [
+      {
+        "n": 811,
+        "text": "我再跟陈姨对一下。你看，八点半在楼下碰头，对吧？",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 812,
+        "text": "对。你到了直接上楼。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 813,
+        "text": "那我能多睡四十分钟。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 814,
+        "text": "四十分钟，够你洗个头了。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 815,
+        "text": "妈，我昨天才洗的。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 816,
+        "text": "我说我。你不用一早打电话来催，我就能慢慢洗。",
+        "role": "母亲",
+        "face": "m_out"
+      }
+    ],
+    "music": "lanes",
+    "to": "station",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "station": {
+    "bg": "art/bg/station.png",
+    "lines": [
+      {
+        "role": "",
+        "text": "周三下午，车站。",
+        "face": ""
+      },
+      {
+        "n": 818,
+        "text": "车开前，母亲发来一张小布包的照片。里头新缝了一只口袋。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 819,
+        "text": "卡放进去了。肉末也给你装了，到了记得收好。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 820,
+        "text": "知道。明天医院见。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 821,
+        "text": "明儿还有明儿的电话。今天到了，先给我发个字。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 822,
+        "text": "好。到了就发。",
+        "role": "你",
+        "face": "d_smile"
+      }
+    ],
+    "music": "lanes",
+    "to": "flat",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "flat": {
+    "bg": "art/bg/flat.png",
+    "lines": [
+      {
+        "role": "",
+        "text": "晚上，回到出租屋。",
+        "face": ""
+      },
+      {
+        "n": 824,
+        "text": "到了。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 825,
+        "text": "好。明天见。",
+        "role": "母亲",
+        "face": "m_out"
+      }
+    ],
+    "music": "lanes",
+    "to": "pot2",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "pot2": {
+    "bg": "art/bg/flat.png",
+    "lines": [
+      {
+        "n": 827,
+        "text": "你把小锅里的刻度拍给她。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 828,
+        "text": "照片收到了。你这锅真小，就煮一人份吧？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 829,
+        "text": "嗯。下回你来，我添一杯米。",
+        "role": "你",
+        "face": "d_listen"
+      }
+    ],
+    "music": "lanes",
+    "to": "waiting",
+    "options": [],
+    "hint": "",
+    "routes": [
+      [
+        "!kitchen",
+        "waiting"
+      ]
+    ],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "waiting": {
+    "bg": "art/bg/waiting.png",
+    "lines": [
+      {
+        "role": "",
+        "text": "周四上午，记忆门诊。",
+        "face": ""
+      }
+    ],
+    "music": "clinic",
+    "to": "train",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "train": {
+    "bg": "art/bg/door.png",
+    "lines": [],
+    "music": "clinic",
+    "to": "",
+    "options": [],
+    "hint": "",
+    "routes": [
+      [
+        "train=1",
+        "lift"
+      ],
+      [
+        "",
+        "chair"
+      ]
+    ],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "lift": {
+    "bg": "art/bg/waiting.png",
+    "lines": [
+      {
+        "n": 833,
+        "text": "你拎着两份早饭等在电梯口。陈姨扶住电梯门，母亲朝你招招手。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 834,
+        "text": "我就知道。不是说了我在家吃过了吗？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 835,
+        "text": "另一份给陈姨的。你看，还热着呢。",
+        "role": "你",
+        "face": "d_smile"
+      },
+      {
+        "n": 836,
+        "text": "那我拿走了啊。你俩慢慢来。",
+        "role": "陈姐",
+        "face": "chen"
+      },
+      {
+        "n": 843,
+        "text": "鞋带散了。先系好。等会进去，你坐我旁边。",
+        "role": "母亲",
+        "face": "m_out"
+      }
+    ],
+    "music": "clinic",
+    "to": "clinic",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "chair": {
+    "bg": "art/bg/waiting.png",
+    "lines": [
+      {
+        "n": 838,
+        "text": "母亲已经坐在候诊区。陈姨朝你招手，把座位让出来。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 839,
+        "text": "人交给你了。秀兰，我先走啊。",
+        "role": "陈姐",
+        "face": "chen"
+      },
+      {
+        "n": 840,
+        "text": "让你别跑。你看看你这一头汗。",
+        "role": "母亲",
+        "face": "m_out_sad"
+      },
+      {
+        "n": 841,
+        "text": "没跑。最后那段楼梯走快了点。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 843,
+        "text": "鞋带散了。先系好。等会进去，你坐我旁边。",
+        "role": "母亲",
+        "face": "m_out"
+      }
+    ],
+    "music": "clinic",
+    "to": "clinic",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "clinic": {
+    "bg": "art/bg/consultation.png",
+    "lines": [
+      {
+        "n": 845,
+        "text": "林阿姨，今天您最想问什么？",
+        "role": "医生",
+        "face": "doctor"
+      }
+    ],
+    "music": "clinic",
+    "to": "",
+    "options": [
+      {
+        "id": "doctor",
+        "label": "摊开问题单",
+        "to": "doctor",
+        "x": 46,
+        "y": 61,
+        "sfx": "paper",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "摊开问题单"
+  },
+  "doctor": {
+    "bg": "art/cg/doctor.png",
+    "lines": [
+      {
+        "n": 846,
+        "text": "母亲把那张在家里总用手遮住的纸摊开。第一行的字写得很大。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 847,
+        "text": "我以后还能不能自己出门？我不想买把葱也得先问一圈，谁有空。",
+        "role": "母亲",
+        "face": "m_out_sad"
+      },
+      {
+        "n": 848,
+        "text": "咱们一起商量。您先说说，有哪段路让您犯难了？",
+        "role": "医生",
+        "face": "doctor"
+      },
+      {
+        "n": 849,
+        "text": "有两回找不着路。先说修路那回？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 850,
+        "text": "好。您愿意让女儿留下来，等会儿也说说她看到的情况吗？",
+        "role": "医生",
+        "face": "doctor"
+      },
+      {
+        "n": 851,
+        "text": "愿意。我先说，她再补。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 852,
+        "text": "她把路口、围挡、那张借来的椅子一件件讲给医生听。说完把纸推给你。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 853,
+        "text": "陈姨说有两回钥匙落在门外。我回来那天，妈隔了几分钟，又问了一遍我坐几点的车。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 854,
+        "text": "嗯。还有粥也糊过一次。这件算我的。她答应刷锅，这回倒是刷了。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 855,
+        "text": "平时做饭、买菜、管钱，最近哪样最费劲？",
+        "role": "医生",
+        "face": "doctor"
+      },
+      {
+        "n": 856,
+        "text": "买菜不难。买完了，怎么回来，我有时得想一想。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 857,
+        "text": "好。咱们对一下用药，再商量做哪些检查。等结果齐了，咱们再看看您说的那几条路。",
+        "role": "医生",
+        "face": "doctor"
+      }
+    ],
+    "music": "clinic",
+    "to": "doc_try",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "friday": {
+    "bg": "art/bg/door.png",
+    "lines": [],
+    "music": "evening",
+    "to": "",
+    "options": [],
+    "hint": "",
+    "routes": [
+      [
+        "note",
+        "alarm"
+      ],
+      [
+        "",
+        "eight"
+      ]
+    ],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "alarm": {
+    "bg": "art/bg/flat.png",
+    "lines": [
+      {
+        "n": 866,
+        "text": "闹钟震了两下。你关掉提醒，拨出号码。刚响一声，电话就通了。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 867,
+        "text": "妈，八点整。你看我这回准不准？",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 868,
+        "text": "准。你再晚一秒，我就要打过去了。",
+        "role": "母亲",
+        "face": "m_out"
+      }
+    ],
+    "music": "evening",
+    "to": "old",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "eight": {
+    "bg": "art/bg/flat.png",
+    "lines": [
+      {
+        "n": 870,
+        "text": "八点整。你擦干手，照周一的约定拨了过去。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 871,
+        "text": "咦，今天怎么是你先打过来了？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 872,
+        "text": "想听听你那边电视演到哪儿了。",
+        "role": "你",
+        "face": "d_listen"
+      }
+    ],
+    "music": "evening",
+    "to": "old",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "old": {
+    "bg": "art/bg/flat.png",
+    "lines": [
+      {
+        "n": 874,
+        "text": "你说的啊，我喊一声，你就应。",
+        "role": "你",
+        "face": "d_listen"
+      }
+    ],
+    "music": "evening",
+    "to": "noodle",
+    "options": [],
+    "hint": "",
+    "routes": [
+      [
+        "!ledger",
+        "noodle"
+      ]
+    ],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "noodle": {
+    "bg": "art/bg/flat.png",
+    "lines": [
+      {
+        "n": 876,
+        "text": "妈，我回来了。",
+        "role": "你",
+        "face": "d_smile"
+      },
+      {
+        "n": 877,
+        "text": "哎！今天吃了什么？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 878,
+        "text": "面条，拌的你给我炒的肉末。糖正好。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 879,
+        "text": "那就好。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 880,
+        "text": "照以前，这通电话到这儿也就该挂了。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "evening",
+    "to": "shift",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "shift": {
+    "bg": "art/bg/door.png",
+    "lines": [],
+    "music": "evening",
+    "to": "",
+    "options": [],
+    "hint": "",
+    "routes": [
+      [
+        "shift=1",
+        "duty"
+      ],
+      [
+        "",
+        "change"
+      ]
+    ],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "duty": {
+    "bg": "art/bg/flat.png",
+    "lines": [
+      {
+        "n": 882,
+        "text": "昨晚十一点的车，今早又上班，困不困？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 883,
+        "text": "困。中午趴了会儿，脸上还印着袖扣。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 888,
+        "text": "妈，今天买葱去了吗？",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 889,
+        "text": "买了。陈姐陪我去的。你猜怎么着，买一把送一把，她说正好，我俩一人一把。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 891,
+        "text": "说好了今天商量的。你把日历拿出来。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 892,
+        "text": "周六周日我都能调。你想哪天去？",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 893,
+        "text": "等天气凉一点。你上回说看不到对岸的那个地方，离车站远吗？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 894,
+        "text": "坐一站接驳车，下来就到。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 895,
+        "text": "那就九月。挑个礼拜三，我不跟周末那一车人挤。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 896,
+        "text": "好。我这回把空白的班表发给你，你先圈。",
+        "role": "你",
+        "face": "d_listen"
+      }
+    ],
+    "music": "evening",
+    "to": "return",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "change": {
+    "bg": "art/bg/flat.png",
+    "lines": [
+      {
+        "n": 885,
+        "text": "睡到几点？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 886,
+        "text": "十点。新袖口刚好，今天穿去上班了。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 888,
+        "text": "妈，今天买葱去了吗？",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 889,
+        "text": "买了。陈姐陪我去的。你猜怎么着，买一把送一把，她说正好，我俩一人一把。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 891,
+        "text": "说好了今天商量的。你把日历拿出来。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 892,
+        "text": "周六周日我都能调。你想哪天去？",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 893,
+        "text": "等天气凉一点。你上回说看不到对岸的那个地方，离车站远吗？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 894,
+        "text": "坐一站接驳车，下来就到。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 895,
+        "text": "那就九月。挑个礼拜三，我不跟周末那一车人挤。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 896,
+        "text": "好。我这回把空白的班表发给你，你先圈。",
+        "role": "你",
+        "face": "d_listen"
+      }
+    ],
+    "music": "evening",
+    "to": "return",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "return": {
+    "bg": "art/cg/doctor.png",
+    "lines": [
+      {
+        "role": "",
+        "text": "几个月后，复诊。",
+        "face": ""
+      },
+      {
+        "n": 899,
+        "text": "林阿姨，上回您说想先听结果。今天还是这样吗？",
+        "role": "医生",
+        "face": "doctor"
+      },
+      {
+        "n": 900,
+        "text": "嗯。你直接跟我讲。她也听着。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 901,
+        "text": "结合这几次的检查和您讲的生活变化，我们诊断是阿尔茨海默病。",
+        "role": "医生",
+        "face": "doctor"
+      },
+      {
+        "n": 903,
+        "text": "大夫，麻烦您替我写一下。还有，以后出门的事我找谁商量？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 904,
+        "text": "我把门诊的联系方式也写上。咱们一起看看，您最近最想走哪段路。",
+        "role": "医生",
+        "face": "doctor"
+      },
+      {
+        "n": 905,
+        "text": "这回有点远。我想去趟海边，跟我闺女一起。",
+        "role": "母亲",
+        "face": "m_out"
+      }
+    ],
+    "music": "clinic",
+    "to": "hall",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "hall": {
+    "bg": "art/bg/waiting.png",
+    "lines": [
+      {
+        "n": 907,
+        "text": "母亲朝你伸手。你去扶她，她把你的手翻了个面。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 908,
+        "text": "纸还我呀。我还没看完。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 909,
+        "text": "哦，给。妈，陈姨那边……",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 910,
+        "text": "我自己讲。要是说不下去，我给你拨一下。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 911,
+        "text": "好。我来应。",
+        "role": "你",
+        "face": "d_listen"
+      }
+    ],
+    "music": "clinic",
+    "to": "beach",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "beach": {
+    "bg": "art/bg/beach.png",
+    "lines": [
+      {
+        "role": "",
+        "text": "九月的一个星期三，海滨步道。",
+        "face": ""
+      },
+      {
+        "n": 913,
+        "text": "接驳车驶走。浪花退下去，湿沙上留了一排小孔。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 914,
+        "text": "那头白的，是不是对岸？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 915,
+        "text": "哪儿？……那个是船。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 916,
+        "text": "她把手搭在眉骨上。船挪开了。后面还是海。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 917,
+        "text": "还真望不到头。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 918,
+        "text": "林秀兰！",
+        "role": "你",
+        "face": "d_smile"
+      },
+      {
+        "n": 919,
+        "text": "哎！",
+        "role": "母亲",
+        "face": "m_out"
+      }
+    ],
+    "music": "sea",
+    "to": "",
+    "options": [
+      {
+        "id": "flight",
+        "label": "等海鸥起飞",
+        "to": "flight",
+        "x": 56,
+        "y": 75,
+        "sfx": "wind",
+        "icon": "camera",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "等海鸥起飞"
+  },
+  "flight": {
+    "bg": "art/bg/flight.png",
+    "lines": [
+      {
+        "n": 920,
+        "text": "我给你照一张？站那儿，后头有海鸥。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 921,
+        "text": "等会儿。它要飞了。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 922,
+        "text": "飞走就拍不到了。",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 923,
+        "text": "就是要它飞。要不回头人家也说是线吊的。",
+        "role": "母亲",
+        "face": "m_out_laugh"
+      }
+    ],
+    "music": "sea",
+    "to": "",
+    "options": [
+      {
+        "id": "gull",
+        "label": "按下快门",
+        "to": "gull",
+        "x": 52,
+        "y": 39,
+        "sfx": "camera",
+        "icon": "camera",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "按下快门"
+  },
+  "gull": {
+    "bg": "art/cg/gull.png",
+    "lines": [
+      {
+        "n": 924,
+        "text": "快门响。照片里海鸥只剩半截翅膀，母亲正指着它笑。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 925,
+        "text": "这张给我洗两份。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 926,
+        "text": "还有一份给小芳？",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 927,
+        "text": "给你呀。咦，你跑前跑后，哪张里头有你？",
+        "role": "母亲",
+        "face": "m_out_laugh"
+      },
+      {
+        "n": 928,
+        "text": "那还不如换个法子。妈，挨近点。",
+        "role": "你",
+        "face": "d_smile"
+      }
+    ],
+    "music": "sea",
+    "to": "",
+    "options": [
+      {
+        "id": "selfie",
+        "label": "切换到自拍",
+        "to": "selfie",
+        "x": 65,
+        "y": 51,
+        "sfx": "camera",
+        "icon": "camera",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "切换到自拍"
+  },
+  "selfie": {
+    "bg": "art/cg/selfie.png",
+    "lines": [
+      {
+        "n": 929,
+        "text": "你把镜头转向你们俩。她替你理好翻进去的领子。快门又响了一声。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "sea",
+    "to": "years",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "years": {
+    "bg": "art/bg/windowsill.png",
+    "lines": [
+      {
+        "role": "",
+        "text": "几年后的周五。",
+        "face": ""
+      },
+      {
+        "n": 932,
+        "text": "海边照片旁压着一张裁剪课表。离上课还有四十分钟，她已背好了布包。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 933,
+        "text": "上回你还说人家教穿针教了半节课，嫌慢呢。今天怎么去这么早？",
+        "role": "你",
+        "face": "d_older"
+      },
+      {
+        "n": 934,
+        "text": "我去给旁边那位大姐占个座。她眼神不好，坐后头看不清。",
+        "role": "母亲",
+        "face": "m_old"
+      },
+      {
+        "n": 935,
+        "text": "那她给你带什么好处了？",
+        "role": "你",
+        "face": "d_older"
+      },
+      {
+        "n": 936,
+        "text": "下课陪我走回来呀。她知道一条路，树荫从头连到尾。",
+        "role": "母亲",
+        "face": "m_old"
+      },
+      {
+        "n": 937,
+        "text": "那我几点去接？",
+        "role": "你",
+        "face": "d_older"
+      },
+      {
+        "n": 938,
+        "text": "你在楼下等我就行。我还想跟人家说两句。",
+        "role": "母亲",
+        "face": "m_old"
+      },
+      {
+        "n": 939,
+        "text": "两个钟头后，她把一摞日历抱到窗边。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "evening",
+    "to": "diary",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "diary": {
+    "bg": "art/bg/roster.png",
+    "lines": [],
+    "music": "evening",
+    "to": "",
+    "options": [
+      {
+        "id": "both",
+        "label": "周五",
+        "to": "both",
+        "x": 51,
+        "y": 47,
+        "sfx": "paper",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [
+      [
+        "print/diary",
+        51,
+        47,
+        44
+      ]
+    ],
+    "end": "",
+    "skip": "",
+    "guide": "翻开日历上的周五"
+  },
+  "both": {
+    "bg": "art/bg/windowsill.png",
+    "lines": [
+      {
+        "n": 941,
+        "text": "你翻开一本旧日历。周五旁边两栏小字，「她讲」「我讲」。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 942,
+        "text": "这天怎么全画在「她讲」底下？",
+        "role": "你",
+        "face": "d_older"
+      },
+      {
+        "n": 943,
+        "text": "你跟同事拌嘴那天。我削了三个苹果，没插上一句话。",
+        "role": "母亲",
+        "face": "m_old_smile"
+      },
+      {
+        "n": 944,
+        "text": "我哪有说那么久？",
+        "role": "你",
+        "face": "d_older"
+      },
+      {
+        "n": 945,
+        "text": "我还记得我说了什么呢。",
+        "role": "母亲",
+        "face": "m_old"
+      },
+      {
+        "n": 946,
+        "text": "什么？",
+        "role": "你",
+        "face": "d_older"
+      },
+      {
+        "n": 947,
+        "text": "「所以后来吵赢了没有？」",
+        "role": "母亲",
+        "face": "m_old_smile"
+      },
+      {
+        "n": 948,
+        "text": "没吵赢。回家路上才想起一句顶好用的话。",
+        "role": "你",
+        "face": "d_older_smile"
+      },
+      {
+        "n": 949,
+        "text": "快说给我听听。",
+        "role": "母亲",
+        "face": "m_old"
+      },
+      {
+        "n": 950,
+        "text": "「你这么会安排，麻烦把我下班也安排一下。」",
+        "role": "你",
+        "face": "d_older_smile"
+      },
+      {
+        "n": 952,
+        "text": "好了。我讲完了。今天轮到你讲什么？",
+        "role": "你",
+        "face": "d_older"
+      },
+      {
+        "n": 953,
+        "text": "你把那条裤子拿出来。上回你说要我教你怎么放裤脚。",
+        "role": "母亲",
+        "face": "m_old"
+      },
+      {
+        "n": 954,
+        "text": "拿来了。你慢点说。",
+        "role": "你",
+        "face": "d_older"
+      },
+      {
+        "n": 955,
+        "text": "先翻到里面。看见我给你留的那一截没有？",
+        "role": "母亲",
+        "face": "m_old"
+      },
+      {
+        "n": 957,
+        "text": "看见了。还在呢。",
+        "role": "你",
+        "face": "d_older"
+      }
+    ],
+    "music": "evening",
+    "to": "rice",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "rice": {
+    "bg": "art/bg/rice.png",
+    "lines": [
+      {
+        "role": "",
+        "text": "又过了几年。",
+        "face": ""
+      },
+      {
+        "n": 960,
+        "text": "上门照护员把本周安排摊开。母亲把饭后散步那一行圈了起来。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 961,
+        "text": "早上来帮您换衣服、备午饭。饭后那一圈，还是走到邮筒就回来？",
+        "role": "照护员",
+        "face": "aide"
+      },
+      {
+        "n": 962,
+        "text": "走到邮筒。我想自己把信投进去。",
+        "role": "母亲",
+        "face": "m_old"
+      },
+      {
+        "n": 963,
+        "text": "寄给谁啊？",
+        "role": "你",
+        "face": "d_older"
+      },
+      {
+        "n": 964,
+        "text": "给你。你不是想再洗一张合照放床头吗？我洗好了。",
+        "role": "母亲",
+        "face": "m_old_smile"
+      },
+      {
+        "n": 965,
+        "text": "我人都在这儿呢。",
+        "role": "你",
+        "face": "d_older_smile"
+      },
+      {
+        "n": 966,
+        "text": "你总得有一回，打开信箱是有东西的吧。",
+        "role": "母亲",
+        "face": "m_old"
+      }
+    ],
+    "music": "evening",
+    "to": "",
+    "options": [
+      {
+        "id": "reply",
+        "label": "读同事的交接消息",
+        "to": "reply",
+        "x": 79,
+        "y": 70,
+        "sfx": "buzz",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "读同事的交接消息"
+  },
+  "reply": {
+    "bg": "art/bg/rice.png",
+    "lines": [
+      {
+        "n": 967,
+        "text": "你的手机亮了。同事问周五的交接能否由她来做。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "evening",
+    "to": "",
+    "options": [
+      {
+        "id": "own",
+        "label": "照旧，把交接也留下",
+        "to": "own",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "work": 1
+        }
+      },
+      {
+        "id": "share",
+        "label": "把前半段交给搭班的人",
+        "to": "share",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "work": 2
+        }
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "own": {
+    "bg": "art/bg/rice.png",
+    "lines": [
+      {
+        "n": 969,
+        "text": "我这头快理好了。周五我自己交吧。",
+        "role": "你",
+        "face": "d_older"
+      },
+      {
+        "n": 970,
+        "text": "好。那我把改过的两页圈出来发你。",
+        "role": "同事",
+        "face": "colleague"
+      },
+      {
+        "n": 971,
+        "text": "你这碗饭热过两回了。",
+        "role": "母亲",
+        "face": "m_old"
+      },
+      {
+        "n": 972,
+        "text": "我知道。发完最后一条，就吃。",
+        "role": "你",
+        "face": "d_older"
+      }
+    ],
+    "music": "evening",
+    "to": "eat",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "share": {
+    "bg": "art/bg/rice.png",
+    "lines": [
+      {
+        "n": 975,
+        "text": "前半段麻烦你了。剩两页我明早对。",
+        "role": "你",
+        "face": "d_older"
+      },
+      {
+        "n": 976,
+        "text": "行。那两页我给你留着。今晚早点歇。",
+        "role": "同事",
+        "face": "colleague"
+      },
+      {
+        "n": 977,
+        "text": "你也早点歇啊。",
+        "role": "你",
+        "face": "d_older"
+      },
+      {
+        "n": 978,
+        "text": "我比你早。饭都吃过了。",
+        "role": "同事",
+        "face": "colleague"
+      }
+    ],
+    "music": "evening",
+    "to": "eat",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "eat": {
+    "bg": "art/bg/rice.png",
+    "lines": [],
+    "music": "evening",
+    "to": "",
+    "options": [
+      {
+        "id": "finish",
+        "label": "揭开碟子",
+        "to": "finish",
+        "x": 23,
+        "y": 53,
+        "sfx": "bowls",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "揭开碟子"
+  },
+  "finish": {
+    "bg": "art/bg/rice.png",
+    "lines": [
+      {
+        "n": 981,
+        "text": "闺女，你是来陪我吃饭，还是看着我吃饭？",
+        "role": "母亲",
+        "face": "m_old"
+      },
+      {
+        "n": 982,
+        "text": "来吃饭。妈，你把那个碟子翻过来。",
+        "role": "你",
+        "face": "d_older"
+      },
+      {
+        "n": 983,
+        "text": "你怎么知道底下有肉？",
+        "role": "母亲",
+        "face": "m_old_smile"
+      },
+      {
+        "n": 984,
+        "text": "你一拿小白碗，我就知道。",
+        "role": "你",
+        "face": "d_older_smile"
+      },
+      {
+        "n": 985,
+        "text": "她把筷子递过来。你夹起一块，放进她碗里。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "evening",
+    "to": "handover",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "windowsill": {
+    "bg": "art/bg/windowsill.png",
+    "lines": [
+      {
+        "n": 987,
+        "text": "厂门旧照压着一角窗纱。旁边的手机上有一段录音，叫「江边，第一遍」。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "evening",
+    "to": "",
+    "options": [
+      {
+        "id": "photoEcho",
+        "label": "旧照",
+        "to": "photoEcho",
+        "x": 32,
+        "y": 67,
+        "sfx": "paper",
+        "icon": "inspect",
+        "if": "",
+        "set": {}
+      },
+      {
+        "id": "soundEcho",
+        "label": "录音",
+        "to": "soundEcho",
+        "x": 57,
+        "y": 77,
+        "sfx": "ferry",
+        "icon": "play",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "看看窗台上的旧照或录音"
+  },
+  "A": {
+    "bg": "art/cg/letter.png",
+    "lines": [
+      {
+        "role": "",
+        "text": "多年后的一天。",
+        "face": ""
+      },
+      {
+        "n": 990,
+        "text": "老屋窗边。母亲从抽屉里取出信封。铅笔写的地址擦了又改，最后一行已经写到了背面。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 991,
+        "text": "妈，你写到哪一回啦？",
+        "role": "你",
+        "face": "d_older"
+      },
+      {
+        "n": 992,
+        "text": "……楼下，卖花的。",
+        "role": "母亲",
+        "face": "m_old"
+      },
+      {
+        "n": 993,
+        "text": "对。就是花店楼上。这回没搬。",
+        "role": "你",
+        "face": "d_older"
+      },
+      {
+        "n": 995,
+        "text": "那咱们今天一起念？你想停了，就碰我一下。",
+        "role": "你",
+        "face": "d_older"
+      }
+    ],
+    "music": "post",
+    "to": "",
+    "options": [
+      {
+        "id": "read",
+        "label": "展开妈妈递来的信",
+        "to": "read",
+        "x": 73,
+        "y": 54,
+        "sfx": "paper",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "轻触妈妈递来的信，展开信纸",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "点画面中信纸的位置，展开并细读这封信"
+  },
+  "read": {
+    "bg": "art/cg/letter.png",
+    "lines": [
+      {
+        "n": 996,
+        "text": "她点头，把信递给你。第一行的称呼，改了三次。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 998,
+        "text": "闺女，",
+        "face": "",
+        "role": "妈妈的信"
+      },
+      {
+        "n": 999,
+        "text": "你三岁那年，有一回我下夜班，你爸把你送到厂门口。你一直哭，说袜子里有东西。回家一摸，",
+        "face": "",
+        "role": "妈妈的信"
+      },
+      {
+        "n": 999,
+        "text": "是我缝袜子打的结。",
+        "face": "",
+        "role": "妈妈的信"
+      },
+      {
+        "n": 1000,
+        "text": "那天我困得厉害。蹲在路边给你穿鞋的时候，我真想自己一个人再往前走一段。",
+        "face": "",
+        "role": "妈妈的信"
+      },
+      {
+        "n": 1001,
+        "text": "你趴到我背上，说你帮我看路，叫我闭上眼睡。",
+        "face": "",
+        "role": "妈妈的信"
+      },
+      {
+        "n": 1002,
+        "text": "你长大以后有次说不想去外地，我气得两顿饭没吃。你还给我留了个菜包。其实我怕你留下来，",
+        "face": "",
+        "role": "妈妈的信"
+      },
+      {
+        "n": 1002,
+        "text": "过几年也蹲在路边，心里怪我。",
+        "face": "",
+        "role": "妈妈的信"
+      },
+      {
+        "n": 1003,
+        "text": "你有你的委屈。我以前听你一开口就想教你怎么办。有件事我现在才好意思问。你头一天上班，",
+        "face": "",
+        "role": "妈妈的信"
+      },
+      {
+        "n": 1003,
+        "text": "给我打电话，是不是哭了？",
+        "face": "",
+        "role": "妈妈的信"
+      },
+      {
+        "n": 1004,
+        "text": "要是哪天我问过又忘了，你肯讲就再讲一回。要是不想讲了，咱俩也能光坐一会儿。",
+        "face": "",
+        "role": "妈妈的信"
+      },
+      {
+        "n": 1005,
+        "text": "妈　林秀兰",
+        "face": "",
+        "role": "妈妈的信"
+      },
+      {
+        "n": 1007,
+        "text": "「妈」字底下，钢笔尖在纸上洇出一个小小的蓝点。你把手指盖上去，又从头看了一遍那句问话。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 1008,
+        "text": "哭了。我怕你听出来，水龙头一直开着。",
+        "role": "你",
+        "face": "d_older_sad"
+      },
+      {
+        "n": 1009,
+        "text": "……水。",
+        "role": "母亲",
+        "face": "m_old"
+      },
+      {
+        "n": 1010,
+        "text": "嗯，水声特别响。你那边听得见吗？",
+        "role": "你",
+        "face": "d_older_sad"
+      },
+      {
+        "n": 1012,
+        "text": "我先不收。",
+        "role": "你",
+        "face": "d_older"
+      },
+      {
+        "n": 1014,
+        "text": "夜里你进来掩窗，刚把窗扣搭上，身后有人轻轻叫了一声。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 1015,
+        "text": "小满。",
+        "role": "母亲",
+        "face": "m_old_smile"
+      },
+      {
+        "n": 1016,
+        "text": "哎，妈。",
+        "role": "你",
+        "face": "d_older_smile"
+      },
+      {
+        "n": 1018,
+        "text": "你从窗边搬来椅子，托着椅脚轻轻落地。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "post",
+    "to": "endA",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "endA": {
+    "bg": "art/cg/letter.png",
+    "lines": [],
+    "music": "post",
+    "to": "",
+    "options": [
+      {
+        "id": "@rewind",
+        "label": "回看关键选择",
+        "to": "",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "未寄出的信",
+    "routes": [],
+    "layer": [],
+    "end": "A",
+    "skip": "",
+    "guide": "未寄出的信"
+  },
+  "B": {
+    "bg": "art/bg/lounge.png",
+    "lines": [
+      {
+        "n": 1022,
+        "text": "接待桌旁。母亲坐了三把椅子。每坐下一回，自己撑着扶手站起来一回。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 1023,
+        "text": "第一把不好？",
+        "role": "你",
+        "face": "d_older"
+      },
+      {
+        "n": 1024,
+        "text": "软。坐下去，站起来还得喊个人。",
+        "role": "母亲",
+        "face": "m_old"
+      },
+      {
+        "n": 1025,
+        "text": "那这把？",
+        "role": "你",
+        "face": "d_older"
+      },
+      {
+        "n": 1026,
+        "text": "行。窗户底下有小孩放学，我能看一会儿。",
+        "role": "母亲",
+        "face": "m_old_smile"
+      },
+      {
+        "n": 1027,
+        "text": "您先住两周试试？不合适，咱们再商量。",
+        "role": "照护员",
+        "face": "aide"
+      },
+      {
+        "n": 1028,
+        "text": "行。记住啊，这把可别搬走了。",
+        "role": "母亲",
+        "face": "m_old"
+      },
+      {
+        "n": 1029,
+        "text": "我拿笔写下来。还要什么？",
+        "role": "你",
+        "face": "d_older"
+      },
+      {
+        "n": 1030,
+        "text": "你过来的时候，把你那双软底鞋带来。你一着急，就在屋里走得哒哒响。",
+        "role": "母亲",
+        "face": "m_old"
+      },
+      {
+        "n": 1031,
+        "text": "你停下脚。她伸手把另一把椅子拉出来。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 1032,
+        "text": "你也试试。坐着等，就没那么久了。",
+        "role": "母亲",
+        "face": "m_old_smile"
+      }
+    ],
+    "music": "evening",
+    "to": "lap",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "lap": {
+    "bg": "art/cg/lap.png",
+    "lines": [
+      {
+        "n": 1034,
+        "text": "椅脚擦地。窗外的小学翻建了，树梢高过了屋顶。窗下有人喊「妈」，你抬起头。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 1035,
+        "text": "今天这把还顺手吗？",
+        "role": "照护员",
+        "face": "aide"
+      },
+      {
+        "n": 1036,
+        "text": "顺手。麻烦你，别趁我去吃饭给搬走了。",
+        "role": "你",
+        "face": ""
+      },
+      {
+        "n": 1038,
+        "text": "这句话，我好像在哪儿听过。",
+        "role": "你",
+        "face": ""
+      },
+      {
+        "n": 1039,
+        "text": "您要的照片重新洗好了。我搁您膝盖上了。",
+        "role": "照护员",
+        "face": "aide"
+      }
+    ],
+    "music": "evening",
+    "to": "",
+    "options": [
+      {
+        "id": "resident",
+        "label": "低头看",
+        "to": "resident",
+        "x": 53,
+        "y": 51,
+        "sfx": "paper",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": "低头看"
+  },
+  "resident": {
+    "bg": "art/cg/resident.png",
+    "lines": [
+      {
+        "n": 1041,
+        "text": "你的手背布满细纹。照片底下压着一张卡，右上角是你现在的证件照。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 1042,
+        "text": "「海棠养老院　住户证」",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 1043,
+        "text": "「姓名　周小满」",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 1044,
+        "text": "照片里，年轻的你举着手机。林秀兰正替你翻衣领。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 1045,
+        "text": "周阿姨，照片挂哪儿？",
+        "role": "照护员",
+        "face": "aide"
+      },
+      {
+        "n": 1046,
+        "text": "挂低点儿。我坐着也看得见。",
+        "role": "你",
+        "face": "d_resident"
+      },
+      {
+        "n": 1047,
+        "text": "你把旁边的空椅子也往窗边拉了一点。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "evening",
+    "to": "endB",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [
+      [
+        "print/resident",
+        49.5,
+        61.9,
+        30.4
+      ]
+    ],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "endB": {
+    "bg": "art/bg/lounge.png",
+    "lines": [],
+    "music": "evening",
+    "to": "",
+    "options": [
+      {
+        "id": "@rewind",
+        "label": "回看关键选择",
+        "to": "",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "双生镜像",
+    "routes": [],
+    "layer": [],
+    "end": "B",
+    "skip": "",
+    "guide": "双生镜像"
+  },
+  "C": {
+    "bg": "art/bg/wintergate.png",
+    "lines": [
+      {
+        "role": "",
+        "text": "又一个冬天的傍晚。",
+        "face": ""
+      },
+      {
+        "n": 1050,
+        "text": "约好碰面的长凳空着。照护员从门卫室跑过来。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 1051,
+        "text": "刚才有人推车出来，人一散我就没看见她了。我沿着门口喊了几声，没应。",
+        "role": "照护员",
+        "face": "aide"
+      },
+      {
+        "n": 1052,
+        "text": "我马上报警。你请门卫帮忙，再联系社区。",
+        "role": "你",
+        "face": "d_older_sad"
+      },
+      {
+        "n": 1054,
+        "text": "您好，我妈妈走失了。林秀兰，有认知障碍。最后在纺织新村二单元楼下，五点十分左右，深蓝棉衣，",
+        "role": "你",
+        "face": "d_older_sad"
+      },
+      {
+        "n": 1054,
+        "text": "灰裤子。",
+        "role": "你",
+        "face": "d_older_sad"
+      },
+      {
+        "n": 1055,
+        "text": "您先留个电话。有近照吗？她平时常提哪些地方？",
+        "role": "民警",
+        "face": "officer"
+      },
+      {
+        "n": 1056,
+        "text": "有，我现在发。她最近老说要接孩子放学。",
+        "role": "你",
+        "face": "d_older_sad"
+      }
+    ],
+    "music": "winter",
+    "to": "memory",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "safety",
+    "guide": ""
+  },
+  "memory": {
+    "bg": "art/bg/door.png",
+    "lines": [],
+    "music": "winter",
+    "to": "",
+    "options": [],
+    "hint": "",
+    "routes": [
+      [
+        "album",
+        "stall"
+      ],
+      [
+        "",
+        "tellstall"
+      ]
+    ],
+    "layer": [],
+    "end": "",
+    "skip": "safety",
+    "guide": ""
+  },
+  "stall": {
+    "bg": "art/bg/wintergate.png",
+    "lines": [
+      {
+        "n": 1058,
+        "text": "老纺织厂门口！我小时候放学，在卖糖粥的摊子旁边等她。",
+        "role": "你",
+        "face": "d_older"
+      }
+    ],
+    "music": "winter",
+    "to": "ward",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "safety",
+    "guide": ""
+  },
+  "tellstall": {
+    "bg": "art/bg/wintergate.png",
+    "lines": [
+      {
+        "n": 1060,
+        "text": "她念叨过一个卖糖粥的地方。您知道在哪儿吗？",
+        "role": "照护员",
+        "face": "aide"
+      },
+      {
+        "n": 1061,
+        "text": "老纺织厂门口。我放学时在那儿等她。",
+        "role": "你",
+        "face": "d_older"
+      }
+    ],
+    "music": "winter",
+    "to": "ward",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "safety",
+    "guide": ""
+  },
+  "ward": {
+    "bg": "art/bg/ward.png",
+    "lines": [
+      {
+        "n": 1063,
+        "text": "你向民警报出路名。过了一阵，来电铃响。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 1064,
+        "text": "人找到了，在老厂门附近。救护车已经到了。我跟您说一下送到哪家医院。",
+        "role": "民警",
+        "face": "officer"
+      },
+      {
+        "n": 1065,
+        "text": "好，您慢点儿说。我拿笔了。",
+        "role": "你",
+        "face": "d_older_sad"
+      }
+    ],
+    "music": "winter",
+    "to": "found",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "safety",
+    "guide": ""
+  },
+  "found": {
+    "bg": "art/cg/found.png",
+    "lines": [
+      {
+        "n": 1067,
+        "text": "她怀里攥着一块花布。你把椅子拉到床边。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 1068,
+        "text": "妈，我到了。今天放学早。",
+        "role": "你",
+        "face": "d_older_sad"
+      },
+      {
+        "n": 1069,
+        "text": "……书包呢？",
+        "role": "母亲",
+        "face": "m_old_rest"
+      },
+      {
+        "n": 1070,
+        "text": "我来拿。你手酸不酸？",
+        "role": "你",
+        "face": "d_older"
+      },
+      {
+        "n": 1071,
+        "text": "她没松手。你摊开手掌，托住那块布。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "winter",
+    "to": "shoulder",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "safety",
+    "guide": ""
+  },
+  "shoulder": {
+    "bg": "art/cg/shoulder.png",
+    "lines": [
+      {
+        "role": "",
+        "text": "出院后的一天。",
+        "face": ""
+      },
+      {
+        "n": 1073,
+        "text": "你们又在那张长凳上坐下。她朝旁边挪了挪。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 1074,
+        "text": "坐近点儿。风大。",
+        "role": "母亲",
+        "face": "m_old"
+      },
+      {
+        "n": 1075,
+        "text": "再近就坐你腿上了。",
+        "role": "你",
+        "face": "d_older_smile"
+      },
+      {
+        "n": 1076,
+        "text": "那可不行。你书包还没卸呢。",
+        "role": "母亲",
+        "face": "m_old_smile"
+      },
+      {
+        "n": 1077,
+        "text": "你把挎包摘下来，搁到脚边。两个人的肩膀靠在了一起。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "winter",
+    "to": "safety",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "safety",
+    "guide": ""
+  },
+  "safety": {
+    "bg": "art/cg/shoulder.png",
+    "lines": [
+      {
+        "n": 1079,
+        "text": "在中国大陆，发现有认知障碍的老人走失，请立即拨打 110 求助，无需等待 24 小时。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 1079,
+        "text": "提供近照、衣着和最后出现的时间地点，配合寻找。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "winter",
+    "to": "endC",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "",
+    "guide": ""
+  },
+  "endC": {
+    "bg": "art/cg/shoulder.png",
+    "lines": [],
+    "music": "winter",
+    "to": "",
+    "options": [
+      {
+        "id": "@rewind",
+        "label": "回看关键选择",
+        "to": "",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "走失的黄昏",
+    "routes": [],
+    "layer": [],
+    "end": "C",
+    "skip": "",
+    "guide": "走失的黄昏"
+  },
+  "D": {
+    "bg": "art/bg/bedside.png",
+    "lines": [
+      {
+        "role": "",
+        "text": "多年以后。",
+        "face": ""
+      },
+      {
+        "n": 1082,
+        "text": "母亲侧着脸看窗帘。你走到床边，放下木梳。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 1083,
+        "text": "妈，我来坐一会儿。",
+        "role": "你",
+        "face": "d_older_sad"
+      }
+    ],
+    "music": "homecoming",
+    "to": "",
+    "options": [
+      {
+        "id": "comb",
+        "label": "木梳",
+        "to": "comb",
+        "x": 63,
+        "y": 50,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {}
+      },
+      {
+        "id": "curtain",
+        "label": "窗帘",
+        "to": "curtain",
+        "x": 22,
+        "y": 35,
+        "sfx": "wind",
+        "icon": "act",
+        "if": "",
+        "set": {}
+      },
+      {
+        "id": "listen",
+        "label": "手机",
+        "to": "listen",
+        "x": 76,
+        "y": 54,
+        "sfx": "tap",
+        "icon": "play",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "endD",
+    "guide": "看看她身边的东西"
+  },
+  "comb": {
+    "bg": "art/bg/bedside.png",
+    "lines": [
+      {
+        "n": 1086,
+        "text": "想梳梳头吗？",
+        "role": "你",
+        "face": "d_older"
+      },
+      {
+        "n": 1087,
+        "text": "她把脸偏开。你收回梳子，放在她伸手能碰到的地方。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 1088,
+        "text": "好，咱们今天不梳。",
+        "role": "你",
+        "face": "d_older"
+      },
+      {
+        "n": 1089,
+        "text": "过了一会儿，她用拇指慢慢蹭了两下梳背缺的那一小块。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 1095,
+        "text": "几天后，你又坐到那把椅子上。这回，她先伸手碰了碰你搁在膝上的手机。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "homecoming",
+    "to": "listen",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "endD",
+    "guide": ""
+  },
+  "curtain": {
+    "bg": "art/bg/bedside.png",
+    "lines": [
+      {
+        "n": 1091,
+        "text": "这儿亮不亮？我替你拉上一点，好吗？",
+        "role": "你",
+        "face": "d_older"
+      },
+      {
+        "n": 1092,
+        "text": "她抬手挡了一下。你把窗帘拢上几寸，阳光退到床脚。她把手放了下来。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 1093,
+        "text": "先这样。你要想看外头，我再给你拉开。",
+        "role": "你",
+        "face": "d_older"
+      },
+      {
+        "n": 1095,
+        "text": "几天后，你又坐到那把椅子上。这回，她先伸手碰了碰你搁在膝上的手机。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "homecoming",
+    "to": "listen",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "endD",
+    "guide": ""
+  },
+  "listen": {
+    "bg": "art/bg/bedside.png",
+    "lines": [
+      {
+        "n": 1097,
+        "text": "妈，听一小段江上的船声，好不好？",
+        "role": "你",
+        "face": "d_older"
+      },
+      {
+        "n": 1098,
+        "text": "你把手机给她看。她轻轻点头。你按下播放，把音量调低。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 1099,
+        "text": "开始了没？",
+        "role": "录音里的母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 1100,
+        "text": "开始了。",
+        "role": "录音里的你",
+        "face": "d_smile"
+      },
+      {
+        "n": 1101,
+        "text": "一声笑。很远的地方，渡轮拉响汽笛。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "homecoming",
+    "to": "cuff",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "endD",
+    "guide": ""
+  },
+  "cuff": {
+    "bg": "art/cg/cuff.png",
+    "lines": [
+      {
+        "n": 1102,
+        "text": "她捻住你的袖口。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 1103,
+        "text": "你……那个……织布的？",
+        "role": "母亲",
+        "face": "m_old_rest"
+      },
+      {
+        "n": 1104,
+        "text": "我跟你学过。头一回，一拽就散了。你把我的手这么一拨……",
+        "role": "你",
+        "face": "d_older"
+      },
+      {
+        "n": 1105,
+        "text": "你摊开手，把拇指往回拨了一点。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 1106,
+        "text": "第二回就接住了。",
+        "role": "你",
+        "face": "d_older"
+      },
+      {
+        "n": 1107,
+        "text": "她松开手。你把袖口留在她看得见的地方。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "homecoming",
+    "to": "last",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "endD",
+    "guide": ""
+  },
+  "last": {
+    "bg": "art/bg/bedside.png",
+    "lines": [
+      {
+        "role": "",
+        "text": "又过了几个月。",
+        "face": ""
+      },
+      {
+        "n": 1109,
+        "text": "那是你最后一次陪她坐到天黑。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 1110,
+        "text": "妈，我在。",
+        "role": "你",
+        "face": "d_older_sad"
+      }
+    ],
+    "music": "homecoming",
+    "to": "darkdoor",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "endD",
+    "guide": ""
+  },
+  "darkdoor": {
+    "bg": "art/bg/darkdoor.png",
+    "lines": [
+      {
+        "n": 1111,
+        "text": "葬礼结束后，你又回到602门前。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "homecoming",
+    "to": "",
+    "options": [
+      {
+        "id": "final",
+        "label": "录音",
+        "to": "final",
+        "x": 62,
+        "y": 29,
+        "sfx": "ferry",
+        "icon": "play",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "江边，第一遍",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "endD",
+    "guide": "江边，第一遍"
+  },
+  "final": {
+    "bg": "art/bg/darkdoor.png",
+    "lines": [
+      {
+        "n": 1112,
+        "text": "楼道灯灭了。你跺了一下脚，按下手机上的播放键。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 1113,
+        "text": "开始了没？",
+        "role": "录音里的母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 1114,
+        "text": "开始了。",
+        "role": "录音里的你",
+        "face": "d_smile"
+      },
+      {
+        "n": 1115,
+        "text": "远处一声汽笛。这一回，那声笑从头放到了尾。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "homecoming",
+    "to": "endD",
+    "options": [],
+    "hint": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": "endD",
+    "guide": ""
+  },
+  "endD": {
+    "bg": "art/bg/darkdoor.png",
+    "lines": [],
+    "music": "homecoming",
+    "to": "",
+    "options": [
+      {
+        "id": "@rewind",
+        "label": "回看关键选择",
+        "to": "",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "以陌生人的名义",
+    "routes": [],
+    "layer": [],
+    "end": "D",
+    "skip": "",
+    "guide": "以陌生人的名义"
+  },
+  "keydish": {
+    "bg": "art/bg/entry.png",
+    "lines": [
+      {
+        "role": "",
+        "face": "",
+        "text": "鞋柜上摆着一只蓝边小碟，里头躺着一串钥匙。你想起几天前陈姨发来的消息。"
+      },
+      {
+        "n": 22,
+        "role": "陈姐",
+        "face": "chen",
+        "text": "小满，我是你陈姨。隔壁又给你妈送钥匙了。她进了屋，钥匙还插在外头。"
+      },
+      {
+        "n": 23,
+        "role": "你",
+        "face": "d_worry",
+        "text": "又？这有几回了？"
+      },
+      {
+        "n": 24,
+        "role": "陈姐",
+        "face": "chen",
+        "text": "我知道的就两回。你妈说想自己跟你讲。你最近能回来一趟吗？"
+      },
+      {
+        "n": 25,
+        "role": "你",
+        "face": "d_listen",
+        "text": "能。陈姨，我先看看车票。"
+      },
+      {
+        "n": 26,
+        "role": "",
+        "face": "",
+        "text": "手机里，下周四上午的记忆门诊已经约好了。怎么跟她开口，还没想好。"
+      }
+    ],
+    "music": "supper",
+    "to": "entry",
+    "options": [],
+    "hint": "",
+    "guide": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": ""
+  },
+  "news_xiaofang": {
+    "bg": "art/cg/news.png",
+    "lines": [
+      {
+        "role": "",
+        "face": "",
+        "text": "这位姑娘也侧着头在笑，不过不是妈妈。妈妈就在她旁边，正朝她这边看。"
+      }
+    ],
+    "music": "post",
+    "to": "news_retry",
+    "options": [],
+    "hint": "",
+    "guide": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": ""
+  },
+  "news_other": {
+    "bg": "art/cg/news.png",
+    "lines": [
+      {
+        "role": "",
+        "face": "",
+        "text": "这位看得很端正，不是妈妈。再找找中间那一排，谁正悄悄往旁边瞟。"
+      }
+    ],
+    "music": "post",
+    "to": "news_retry",
+    "options": [],
+    "hint": "",
+    "guide": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": ""
+  },
+  "news_retry": {
+    "bg": "art/cg/news.png",
+    "lines": [],
+    "music": "post",
+    "to": "",
+    "options": [
+      {
+        "id": "foundmom",
+        "label": "林秀兰",
+        "to": "foundmom",
+        "x": 28.5,
+        "y": 41,
+        "w": 8.5,
+        "h": 22,
+        "sfx": "find",
+        "icon": "hidden",
+        "if": "",
+        "set": {}
+      },
+      {
+        "id": "news_xiaofang",
+        "label": "身旁的女工",
+        "to": "news_xiaofang",
+        "x": 36.2,
+        "y": 41,
+        "w": 7.5,
+        "h": 22,
+        "sfx": "tap",
+        "icon": "hidden",
+        "if": "",
+        "set": {}
+      },
+      {
+        "id": "news_row1",
+        "label": "后排女工",
+        "to": "news_other",
+        "x": 51,
+        "y": 21,
+        "w": 84,
+        "h": 18,
+        "sfx": "tap",
+        "icon": "hidden",
+        "if": "",
+        "set": {}
+      },
+      {
+        "id": "news_row2_left",
+        "label": "中排左侧女工",
+        "to": "news_other",
+        "x": 16,
+        "y": 41,
+        "w": 16,
+        "h": 22,
+        "sfx": "tap",
+        "icon": "hidden",
+        "if": "",
+        "set": {}
+      },
+      {
+        "id": "news_row2_right",
+        "label": "中排右侧女工",
+        "to": "news_other",
+        "x": 65.5,
+        "y": 41,
+        "w": 51,
+        "h": 22,
+        "sfx": "tap",
+        "icon": "hidden",
+        "if": "",
+        "set": {}
+      },
+      {
+        "id": "news_row3",
+        "label": "前排女工",
+        "to": "news_other",
+        "x": 51,
+        "y": 68,
+        "w": 84,
+        "h": 26,
+        "sfx": "tap",
+        "icon": "hidden",
+        "if": "",
+        "set": {}
+      }
+    ],
+    "hint": "在合照里找出年轻时的妈妈",
+    "guide": "找找谁没看镜头、正悄悄往旁边瞟（找不到可再点右上角提示）",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": ""
+  },
+  "doc_try": {
+    "bg": "art/cg/doctor.png",
+    "lines": [],
+    "music": "clinic",
+    "to": "",
+    "options": [],
+    "hint": "",
+    "guide": "",
+    "routes": [
+      [
+        "try=1",
+        "doc_try1"
+      ],
+      [
+        "try=2",
+        "doc_try2"
+      ],
+      [
+        "",
+        "doctor_tail"
+      ]
+    ],
+    "layer": [],
+    "end": "",
+    "skip": ""
+  },
+  "doc_try1": {
+    "bg": "art/cg/doctor.png",
+    "lines": [
+      {
+        "role": "母亲",
+        "face": "m_out",
+        "text": "药房对面有家亮着灯的便利店，我也认准了。真走岔了，我就进去找人。"
+      }
+    ],
+    "music": "clinic",
+    "to": "doctor_tail",
+    "options": [],
+    "hint": "",
+    "guide": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": ""
+  },
+  "doc_try2": {
+    "bg": "art/cg/doctor.png",
+    "lines": [
+      {
+        "role": "母亲",
+        "face": "m_out",
+        "text": "联系卡上的两个号我也试拨过了。她开会接不着，还有陈姐能接。"
+      }
+    ],
+    "music": "clinic",
+    "to": "doctor_tail",
+    "options": [],
+    "hint": "",
+    "guide": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": ""
+  },
+  "doctor_tail": {
+    "bg": "art/cg/doctor.png",
+    "lines": [
+      {
+        "n": 858,
+        "text": "那这几天我先约个人一块儿走，行吗？",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 859,
+        "text": "行。找个您走得惯、也有人能陪的时间。",
+        "role": "医生",
+        "face": "doctor"
+      },
+      {
+        "n": 860,
+        "text": "妈，你最想问的那句，问明白了吗？",
+        "role": "你",
+        "face": "d_listen"
+      },
+      {
+        "n": 861,
+        "text": "先找人陪着走，具体哪条路，咱们拿图来再商量。你可别回去就把我那只小布包收了。",
+        "role": "母亲",
+        "face": "m_out"
+      },
+      {
+        "n": 862,
+        "text": "不收。新缝的那个口袋，照片里看不清，等你拿给我看呢。",
+        "role": "你",
+        "face": "d_listen"
+      }
+    ],
+    "music": "clinic",
+    "to": "friday",
+    "options": [],
+    "hint": "",
+    "guide": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": ""
+  },
+  "read_after": {
+    "bg": "art/cg/letter.png",
+    "lines": [
+      {
+        "n": 1007,
+        "text": "「妈」字底下，钢笔尖在纸上洇出一个小小的蓝点。你把手指盖上去，又从头看了一遍那句问话。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 1008,
+        "text": "哭了。我怕你听出来，水龙头一直开着。",
+        "role": "你",
+        "face": "d_older_sad"
+      },
+      {
+        "n": 1009,
+        "text": "……水。",
+        "role": "母亲",
+        "face": "m_old"
+      },
+      {
+        "n": 1010,
+        "text": "嗯，水声特别响。你那边听得见吗？",
+        "role": "你",
+        "face": "d_older_sad"
+      },
+      {
+        "n": 1012,
+        "text": "我先不收。",
+        "role": "你",
+        "face": "d_older"
+      },
+      {
+        "n": 1014,
+        "text": "夜里你进来掩窗，刚把窗扣搭上，身后有人轻轻叫了一声。",
+        "face": "",
+        "role": ""
+      },
+      {
+        "n": 1015,
+        "text": "小满。",
+        "role": "母亲",
+        "face": "m_old_smile"
+      },
+      {
+        "n": 1016,
+        "text": "哎，妈。",
+        "role": "你",
+        "face": "d_older_smile"
+      },
+      {
+        "n": 1018,
+        "text": "你从窗边搬来椅子，托着椅脚轻轻落地。",
+        "face": "",
+        "role": ""
+      }
+    ],
+    "music": "post",
+    "to": "endA",
+    "options": [],
+    "hint": "",
+    "guide": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": ""
+  },
+  "keepLetter": {
+    "bg": "art/bg/desk.png",
+    "lines": [
+      {
+        "role": "母亲",
+        "face": "m_smile",
+        "text": "那说好了，到时候一人念一段。"
+      },
+      {
+        "role": "",
+        "face": "",
+        "text": "她拿笔在信封背面画了两条短短的横线。"
+      },
+      {
+        "role": "母亲",
+        "face": "m_listen",
+        "text": "一人一行，签个字。"
+      }
+    ],
+    "music": "sewing",
+    "to": "sun",
+    "options": [],
+    "hint": "",
+    "guide": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": ""
+  },
+  "pace": {
+    "bg": "art/bg/lane.png",
+    "lines": [
+      {
+        "role": "",
+        "face": "",
+        "text": "快到路口，手机又响了。妈拉了拉你的袖子。"
+      },
+      {
+        "role": "母亲",
+        "face": "m_out",
+        "text": "上次走错的地方，我带你看看？"
+      }
+    ],
+    "music": "lanes",
+    "to": "",
+    "options": [
+      {
+        "id": "rush",
+        "label": "看一眼时间，催她先往前走",
+        "to": "rush",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "pace": 1
+        }
+      },
+      {
+        "id": "pauseLane",
+        "label": "把手机收起来，跟着她走",
+        "to": "pauseLane",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "pace": 2
+        }
+      }
+    ],
+    "hint": "",
+    "guide": "选一选怎么回应母亲",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": ""
+  },
+  "rush": {
+    "bg": "art/bg/lane.png",
+    "lines": [
+      {
+        "role": "",
+        "face": "",
+        "text": "你走了几步，才发现她停在原地。你折回来，她把刚才没说完的那句话收了回去。"
+      }
+    ],
+    "music": "lanes",
+    "to": "park",
+    "options": [],
+    "hint": "",
+    "guide": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": ""
+  },
+  "pauseLane": {
+    "bg": "art/bg/lane.png",
+    "lines": [
+      {
+        "role": "",
+        "face": "",
+        "text": "她指着围墙上的半块旧招牌。"
+      },
+      {
+        "role": "母亲",
+        "face": "m_out",
+        "text": "从这边看，那个字就缺了一半。"
+      },
+      {
+        "role": "",
+        "face": "",
+        "text": "你站到她那边，果然。"
+      }
+    ],
+    "music": "lanes",
+    "to": "park",
+    "options": [],
+    "hint": "",
+    "guide": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": ""
+  },
+  "handover": {
+    "bg": "art/bg/rice.png",
+    "lines": [
+      {
+        "role": "",
+        "face": "",
+        "text": "照护员发来消息。明天换人照看，碰头的地方要再说一遍。"
+      },
+      {
+        "role": "",
+        "face": "",
+        "text": "你放下碗，屏幕上已经压了好几条没回的消息。"
+      }
+    ],
+    "music": "evening",
+    "to": "",
+    "options": [
+      {
+        "id": "laterPlan",
+        "label": "先回一句，明早再定",
+        "to": "laterPlan",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "plan": 1
+        }
+      },
+      {
+        "id": "confirmPlan",
+        "label": "放慢语气，和大家对好碰头地点",
+        "to": "confirmPlan",
+        "x": 0,
+        "y": 0,
+        "sfx": "tap",
+        "icon": "inspect",
+        "if": "",
+        "set": {
+          "plan": 2
+        }
+      }
+    ],
+    "hint": "",
+    "guide": "选一选怎么回复照护员的换班消息",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": ""
+  },
+  "laterPlan": {
+    "bg": "art/bg/rice.png",
+    "lines": [
+      {
+        "role": "你",
+        "face": "d_older",
+        "text": "明早再说。"
+      },
+      {
+        "role": "",
+        "face": "",
+        "text": "消息发出去，你才觉得自己一直咬着后槽牙。妈给你添了半碗汤。"
+      }
+    ],
+    "music": "evening",
+    "to": "windowsill",
+    "options": [],
+    "hint": "",
+    "guide": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": ""
+  },
+  "confirmPlan": {
+    "bg": "art/bg/rice.png",
+    "lines": [
+      {
+        "role": "",
+        "face": "",
+        "text": "你歇了口气，拨通电话。妈凑过来补了一句。"
+      },
+      {
+        "role": "母亲",
+        "face": "m_old",
+        "text": "长凳有两条，是靠门卫室那条。"
+      }
+    ],
+    "music": "evening",
+    "to": "windowsill",
+    "options": [],
+    "hint": "",
+    "guide": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": ""
+  },
+  "photoEcho": {
+    "bg": "art/bg/windowsill.png",
+    "lines": [
+      {
+        "role": "",
+        "face": "",
+        "text": "照片的一角已经磨白了。你把它翻过来，背面写着她进厂那年的日期。"
+      }
+    ],
+    "music": "evening",
+    "to": "outcome",
+    "options": [],
+    "hint": "",
+    "guide": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": ""
+  },
+  "soundEcho": {
+    "bg": "art/bg/windowsill.png",
+    "lines": [
+      {
+        "role": "",
+        "face": "",
+        "text": "录音开头是一阵风。接着你听见自己说：「妈，挨近点。」"
+      }
+    ],
+    "music": "evening",
+    "to": "outcome",
+    "options": [],
+    "hint": "",
+    "guide": "",
+    "routes": [],
+    "layer": [],
+    "end": "",
+    "skip": ""
+  }
+}

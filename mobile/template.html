@@ -1,0 +1,1215 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><title>余忆</title>
+<style>
+@font-face{font-family:song;src:url(FONT_URL)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+body{margin:0;background:#f9eddf;overflow:hidden;color:#44332a;font:28px song,"Songti SC","SimSun","Noto Serif CJK SC",serif}
+#game{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden}
+#pic,#stage,.fill{position:absolute;left:0;top:0;width:100%;height:100%}
+#pic{pointer-events:none;object-fit:cover}
+button{display:block;font:inherit;color:inherit;cursor:pointer;border:1.8px solid #675243;background:rgba(255,245,234,.96);border-radius:18px;height:56px;padding:0 22px}
+button:active{background-color:#e9d7c5}button:disabled{opacity:.46}img{pointer-events:none}
+#stage>*{position:absolute}
+.title{font-size:106px;left:11%;top:72px;letter-spacing:.18em}
+.sub{left:11.4%;top:222px;font-size:24px;letter-spacing:2px}
+.hook{left:11.4%;top:262px;font-size:20px;color:#6b5344}
+.stack{display:flex;flex-direction:column;gap:10px}
+.start{left:11.4%;top:308px;width:270px}
+.credit{font-size:18px;top:13px;left:24px;padding:2px 11px;background:#fff6e9d9;border-radius:10px}
+.menu{right:22px;top:14px;font-size:21px;height:48px;padding:0 16px}
+.medbtn{right:108px;top:14px;font-size:21px;height:48px;padding:0 16px}
+.help{right:234px;top:14px;font-size:21px;height:48px;padding:0 16px}
+.badge{position:absolute;right:5px;top:5px;width:9px;height:9px;border-radius:50%;background:#965b44;box-shadow:0 0 0 1.5px #fff5ea;pointer-events:none}
+#toast-layer{position:absolute;top:68px;right:22px;padding:6px 14px;border-radius:14px;background:rgba(255,246,235,.94);border:1.3px solid #967b66;color:#5c4536;font-size:17px;font-family:"Songti SC","SimSun",song,serif;box-shadow:0 3px 10px rgba(70,50,35,.10);cursor:pointer;z-index:15;opacity:0;transform:translateY(-5px);transition:opacity .38s ease,transform .38s ease;pointer-events:none}
+#toast-layer.show{opacity:1;transform:translateY(0);pointer-events:auto}
+#echo-layer{position:absolute;top:54px;left:24px;padding:5px 13px;border-radius:12px;background:rgba(255,247,238,.90);border:1.2px solid #a88f7a;color:#6a4c39;font-size:15px;font-family:"Songti SC","SimSun",song,serif;z-index:14;opacity:0;transform:translateY(-4px);transition:opacity .35s ease,transform .35s ease;pointer-events:none}
+#echo-layer.show{opacity:1;transform:translateY(0)}
+.say{bottom:20px;left:8.75%;width:82.5%;height:142px;padding:10px 70px 10px 42px;border-radius:32px;border:2px solid #473a30;text-align:left;background:#fdf2e8fa;display:flex;flex-direction:column;justify-content:center;line-height:1.32;font-size:29px}
+.say.big{font-size:33px;height:150px}
+.say.face{padding-left:195px}
+.say img{position:absolute;left:15px;bottom:7px;width:154px;height:154px}
+.say b{font-size:24px;color:#8c5037;margin-bottom:4px}.say.big b{font-size:26px}.say:after{content:"▼";position:absolute;right:27px;bottom:23px;font-size:19px}
+/* 对白框右上外沿轻量阅读胶囊栏（探索/选项页自动隐退，不挡画面） */
+.readbar{right:8.8%;bottom:168px;display:flex;gap:6px;z-index:8}
+.readbar.big{bottom:176px}
+.rpill{height:30px;padding:0 11px;font-size:15px;border-radius:12px;border:1.2px solid #8a725f;background:rgba(255,247,238,.86);color:#5c4536;font-family:"Songti SC","SimSun",song,serif}
+.rpill.on{background:#604737;color:#fff8ee;border-color:#4b3629}
+.hint{top:14px;left:50%;transform:translateX(-50%);max-width:60%;text-align:center;border-radius:18px;background:#fff6ecf2;border:1.4px solid #7c6453;font-size:21px;padding:7px 18px;line-height:1.35}
+.hint.big{font-size:24px}
+.opt{width:546px;left:50%;top:59%;transform:translate(-50%,-50%)}
+.opt.mixed{top:90%;width:390px}.opt.voice{left:71%}
+.obj{transform:translate(-50%,-50%);width:94px;height:94px;background:transparent;border:none;padding:0;border-radius:14px}
+.obj img{width:78px;height:78px;vertical-align:middle}.obj:active img{transform:scale(.90)}
+.envspot{transform:translate(-50%,-50%);width:154px;height:112px;border-radius:14px;border:2px dashed rgba(130,82,52,.72);background:rgba(255,246,232,.46);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:19px;color:#5a3e2e;animation:pulseEnv 2s infinite}
+@keyframes pulseEnv{0%,100%{box-shadow:0 0 0 0 rgba(144,86,60,.32)}50%{box-shadow:0 0 0 10px rgba(144,86,60,0)}}
+.tint{background:#fff4e7e2;display:flex;justify-content:center;align-items:center;flex-direction:column;font-size:25px;gap:12px;padding:24px}
+.tint b{font-size:52px;margin-bottom:4px}.tint small{font-size:20px;color:#6e5341;max-width:740px;text-align:center}.tint button{width:410px;height:50px}
+.dialog{background:#2c211966;display:flex;justify-content:center;align-items:center;z-index:20}
+.dialog>div{width:810px;max-width:92%;max-height:92%;background:#fff4e9;padding:18px 34px;border-radius:26px;text-align:center;font-size:21px;overflow-y:auto}
+.dialog button{height:44px;font-size:20px;padding:0 14px}
+.row{display:flex;gap:10px;justify-content:center;align-items:center;width:100%}
+.vol{display:flex;align-items:center;gap:8px;flex:1.25;justify-content:flex-start}
+.vol span.lbl{width:98px;text-align:left;font-size:20px}
+.vol span.val{width:70px;text-align:center;font-size:20px}
+.vol button{width:52px;padding:0}
+.colbtn{flex:1}
+.fullbtn{width:100%}
+.danger{color:#9a3c2f;border-color:#b56b5e}
+.logbox{text-align:left;max-height:420px;overflow-y:auto;padding:8px 12px;margin:6px 0;border-radius:14px;background:#faefe2;display:flex;flex-direction:column;gap:10px;font-size:22px;line-height:1.38}
+.logbox.big{font-size:25px}
+.logbox b{color:#8c5037;margin-right:6px}
+.layer{transform:translate(-50%,-50%)}
+
+:root{--fs-title:22px;--fs-sub:18px;--fs-body:17px;--fs-btn:16px;--btn-h:42px}
+body.compact-ui{--fs-title:26px;--fs-sub:22px;--fs-body:21px;--fs-btn:20px;--btn-h:50px}
+/* 顶层独立覆盖层（放在 #game 内部，随手机横屏旋转自动保持横屏双栏排版，统一四级字号与安全区避让） */
+#overlay{position:absolute;inset:0;z-index:99;display:none;background:rgba(38,26,18,.62);justify-content:center;align-items:center;padding:18px max(24px,env(safe-area-inset-right)) 18px max(24px,env(safe-area-inset-left));font-family:"Songti SC","SimSun","NSimSun","Noto Serif CJK SC",song,serif;user-select:text;-webkit-user-select:text}
+#overlay.open{display:flex}
+.sheet{width:min(1080px,94%);height:min(660px,92%);background:#fff7ee;border:2px solid #6b5343;border-radius:22px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.28)}
+.sheet-hd{display:flex;align-items:center;justify-content:space-between;padding:11px 18px;background:#f4e6d6;border-bottom:1.5px solid #d9c4ae;gap:10px;flex-wrap:wrap}
+.sheet-hd b{font-size:var(--fs-title);color:#463226}
+.sheet-hd .tabs{display:flex;gap:8px;flex-wrap:wrap}
+.smbtn{height:var(--btn-h);padding:0 15px;font-size:var(--fs-btn);border-radius:12px;border:1.4px solid #785f4e;background:#fff9f2;display:inline-flex;align-items:center;justify-content:center}
+.smbtn.active{background:#5d4435;color:#fff8ee}
+.med-body{flex:1;display:flex;overflow:hidden}
+.med-list{width:265px;border-right:1.5px solid #e2d0bd;overflow-y:auto;padding:10px;background:#fbf0e3;display:flex;flex-direction:column;gap:8px;flex-shrink:0}
+body.compact-ui .med-list{width:295px}
+.card-tab{text-align:left;height:auto;padding:10px 12px;border-radius:12px;font-size:var(--fs-btn);line-height:1.38;background:#fff9f1;border:1.3px solid #cbb59f;position:relative}
+.card-tab.sel{background:#604737;color:#fff8ee;border-color:#4b3629}
+.card-tab.locked{opacity:.58;border-style:dashed}
+.card-tab .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#965b44;margin-right:6px}
+.med-main{flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:14px;font-size:var(--fs-body);line-height:1.65;color:#3d2d23}
+.sec{background:#fffdf9;border:1.2px solid #e5d4c2;border-radius:14px;padding:12px 15px;font-size:var(--fs-body)}
+.sec h4{margin:0 0 6px 0;font-size:var(--fs-sub);color:#8c4b32}
+.sec ul{margin:4px 0 0 18px;padding:0}
+.sec li{margin-bottom:4px}
+.warnbox{background:#fdf0ea;border-color:#d8a392}
+.qchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.qchip{height:auto;padding:8px 13px;font-size:var(--fs-btn);border-radius:14px;background:#f7eadb;border:1.2px solid #b89f88;text-align:left;line-height:1.38}
+.chatlog{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.msg{padding:10px 13px;border-radius:13px;font-size:var(--fs-body);line-height:1.6;white-space:pre-wrap}
+.msg.u{align-self:flex-end;background:#604737;color:#fff8ef;max-width:86%}
+.msg.a{align-self:flex-start;background:#f5e9da;border:1px solid #d7c2ac;color:#3b2c22;max-width:96%}
+.askbar{display:flex;gap:8px;margin-top:8px}
+.askbar input,.cfggrid input{flex:1;height:var(--btn-h);padding:0 12px;border-radius:11px;border:1.4px solid #8c7360;background:#fff;font-size:var(--fs-body);font-family:inherit;color:#33251d;user-select:text;-webkit-user-select:text}
+.cfggrid{display:grid;grid-template-columns:120px 1fr;gap:8px 10px;align-items:center;font-size:var(--fs-body);margin-top:8px}
+
+/* 回忆档案：结局收藏拍立得网格 + 《底特律》式抉择树流程图 + 多槽位存读档 */
+.end-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.end-card{background:#fffdf8;border:1.5px solid #cbb49a;border-radius:12px;padding:10px;cursor:pointer;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 12px rgba(85,60,40,.08);transition:transform .2s}
+.end-card:hover{transform:translateY(-2px)}
+.end-pic{position:relative;width:100%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#dfd2c2}
+.end-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.end-card.locked .end-pic img{filter:blur(16px) grayscale(.75);opacity:.38;transform:scale(1.08)}
+.end-mask{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#4f3b2e;gap:4px;font-size:18px;letter-spacing:2px;background:rgba(247,237,224,.32)}
+.end-detail-img{width:min(700px,100%);aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:6px solid #fffdf7;box-shadow:0 6px 20px rgba(60,40,25,.16);align-self:center}
+.meter-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.meter{background:#fbf2e7;border:1.2px solid #dfcbb6;border-radius:12px;padding:10px 12px}
+.meter-hd{display:flex;justify-content:space-between;font-size:15px;color:#5a4132;margin-bottom:6px}
+.meter-bar{height:8px;border-radius:5px;background:#e8d7c5;overflow:hidden}
+.meter-fill{height:100%;background:#8c5840;border-radius:5px;transition:width .35s ease}
+.flow-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.flow-node{background:#fffdf9;border:1.4px solid #c9b098;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:5px;text-align:left;height:auto}
+.flow-node.reach{border-color:#7d553f;background:#fff8ee}
+.flow-node.miss{opacity:.52;border-style:dashed;cursor:default}
+.flow-node small{font-size:13px;color:#8c5b40}
+.save-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.save-tile{background:#fffdf9;border:1.4px solid #d4bea8;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.save-prev{width:100%;aspect-ratio:16/9;border-radius:8px;object-fit:cover;background:#e5d8c8}
+/* 信封开启、信纸抽拉展开与关闭动画专用样式（锁定 V0.7 原版，使用百分比适配 #game 逻辑横屏画布） */
+.env-stage{width:min(760px,92%);max-height:92%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.envelope-box{width:min(470px,84%);height:280px;background:linear-gradient(165deg,#edd6b8,#e1c39d);border:2px solid #856548;border-radius:10px;position:relative;box-shadow:0 16px 36px rgba(0,0,0,.32);cursor:pointer;perspective:900px;transition:transform .45s ease,opacity .4s ease}
+.envelope-box:hover{transform:translateY(-3px)}
+.env-flap{position:absolute;left:-2px;top:-2px;right:-2px;height:142px;background:linear-gradient(180deg,#d8b78e,#e6cba8);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform .52s cubic-bezier(.4,0,.2,1);z-index:4;border-top:2px solid #856548}
+.envelope-box.opening .env-flap{transform:rotateX(180deg);z-index:1}
+.env-pocket{position:absolute;inset:0;border-radius:8px;z-index:3;pointer-events:none;background:linear-gradient(15deg,rgba(133,101,72,.14) 0%,transparent 48%),linear-gradient(345deg,rgba(133,101,72,.14) 0%,transparent 48%)}
+.env-stamp{position:absolute;right:24px;top:24px;width:54px;height:64px;background:#f8efe2;border:2px dotted #9b7d61;transform:rotate(5deg);display:flex;align-items:center;justify-content:center;font-size:13px;color:#7c5b43;z-index:3;box-shadow:2px 3px 6px rgba(0,0,0,.12)}
+.env-addr{position:absolute;left:32px;top:92px;z-index:3;color:#4b382b;text-align:left}
+.env-addr .to{font-size:30px;letter-spacing:4px;font-family:song,serif;margin-bottom:10px}
+.env-addr .pencil{font-size:15px;color:#6e6258;font-style:italic;border-bottom:1px dashed #9e8872;padding-bottom:3px}
+.env-tip{margin-top:16px;padding:7px 18px;border-radius:16px;background:#fff6eadb;color:#493629;font-size:17px}
+.rising-sheet{position:absolute;left:7%;width:86%;height:230px;top:26px;background:#fffaf0;border:1px solid #c9b298;z-index:2;transition:transform .58s cubic-bezier(.22,1,.36,1);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.envelope-box.opening .rising-sheet{transform:translateY(-135px)}
+.letter-paper{width:min(700px,92%);max-height:88%;background:#fffbf2;background-image:repeating-linear-gradient(transparent,transparent 35px,#eadbc8 35px,#eadbc8 36px);border:2px solid #8a6d53;border-radius:14px;padding:26px 32px 22px;box-shadow:0 18px 46px rgba(0,0,0,.35);overflow-y:auto;color:#3c2d23;font-size:19px;line-height:36px;animation:unfoldPaper .48s cubic-bezier(.22,1,.36,1) forwards;transform-origin:top center}
+.letter-paper.big{font-size:22px}
+.letter-paper.closing{animation:foldPaper .34s ease forwards}
+@keyframes unfoldPaper{0%{opacity:0;transform:scaleY(.35) translateY(40px)}100%{opacity:1;transform:scaleY(1) translateY(0)}}
+@keyframes foldPaper{0%{opacity:1;transform:scaleY(1)}100%{opacity:0;transform:scaleY(.28) translateY(45px)}}
+.strike{text-decoration:line-through;color:#9b8877;margin-right:10px;font-size:.9em}
+.letter-p{text-indent:2em;margin:0 0 8px 0}
+.letter-sign{text-align:right;margin-top:18px;padding-right:18px;position:relative}
+.ink-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,#264e86 35%,rgba(38,78,134,.35) 80%,transparent 100%);margin-left:4px;vertical-align:sub;box-shadow:0 0 4px rgba(38,78,134,.45)}
+.letter-ft{display:flex;justify-content:center;gap:14px;margin-top:18px;line-height:normal}
+</style>
+<div id="game"><img id="pic" alt=""><main id="stage"></main><div id="toast-layer"></div><div id="echo-layer"></div><div id="overlay"></div></div>
+<script>
+/* ============================================================================
+ * 《余忆》V0.7+ 完整 Demo 手机/浏览器离线单文件版核心脚本
+ * 严格锁定 V0.7 原版主菜单（5 按钮）、医学知识与照护助手（MK01-MK08 + 双模 AI）、3D 信封动画；
+ * 增量合入：多维度综合结局判定、回忆档案三页签（结局收藏 / 《底特律》式抉择回溯 / 旧物）、
+ * 多槽位存读档（含导出/导入与二次确认）、跳过已读/快进/自动播放。
+ * ============================================================================ */
+const book=BOOK_JSON,medKB=MED_KB_JSON,files=MEDIA_JSON,meta=META_JSON,MAX_LOG=18;
+const ENDINGS_META=meta.endings;
+const CP_ORDER=meta.checkpoints;
+const CP_MAP=Object.fromEntries(CP_ORDER.map(x=>[x[0],x[2]]));
+const CHOICE_ECHO=meta.choice_echo;
+const ARCHIVES_META=meta.archives;
+const LETTER_DATA={
+ to:'小满　收',addr:'（铅笔字擦改了三回）……花店楼上',crossed:['小满','周小满'],salutation:'闺女，',
+ paras:[
+  '你三岁那年，有一回我下夜班，你爸把你送到厂门口。你一直哭，说袜子里有东西。回家一摸，是我缝袜子打的结。',
+  '那天我困得厉害。蹲在路边给你穿鞋的时候，我真想自己一个人再往前走一段。',
+  '你趴到我背上，说你帮我看路，叫我闭上眼睡。',
+  '你长大以后有次说不想去外地，我气得两顿饭没吃。你还给我留了个菜包。其实我怕你留下来，过几年也蹲在路边，心里怪我。',
+  '你有你的委屈。我以前听你一开口就想教你怎么办。有件事我现在才好意思问。你头一天上班，给我打电话，是不是哭了？',
+  '要是哪天我问过又忘了，你肯讲就再讲一回。要是不想讲了，咱俩也能光坐一会儿。'
+ ],
+ signMom:'妈',signName:'林秀兰'
+};
+const NO_FAST=new Set(meta.no_fast);
+
+const game=document.getElementById('game'),stage=document.getElementById('stage'),pic=document.getElementById('pic'),toastEl=document.getElementById('toast-layer'),echoEl=document.getElementById('echo-layer'),overlay=document.getElementById('overlay')
+toastEl.onclick=()=>{hideToast();openMedSheet()}
+
+let s=null,saved=null,autoTime=0,slots=[null,null,null],quiet=false,bgmVol=35,sfxVol=55,largeText=false,alwaysHint=false,modal=false,showLog=false,helpStep=0,lastLineTs=0,track='',old='',bgm=new Audio(),effect=new Audio()
+let profile={unlocked_cards:[],read_cards:[],archives:[],collection:[],seen:[]},toastMsg='',toastTimer=null,echoTimer=null
+let activeSheet=null,selCardId='MK01',medTab='cards',arcTab='endings',arcDetail='',chatHistory=[],aiBusy=false,scrollChatBottom=false
+let savePending=null,saveMsg='',fastMsg='',fullTip='',confirmReset=false,autoPlay=false,autoTimer=null
+let apiCfg={online:false,apiUrl:'https://api.openai.com/v1/chat/completions',model:'gpt-4o-mini',apiKey:'',remember:false}
+let letterMode=null
+bgm.loop=true
+
+function applyVol(){
+ bgm.muted=quiet||bgmVol<=0
+ effect.muted=quiet||sfxVol<=0
+ bgm.volume=quiet?0:Math.max(0,Math.min(1,bgmVol/100))
+ effect.volume=quiet?0:Math.max(0,Math.min(1,sfxVol/100))
+}
+applyVol()
+
+function resize(){
+ const x=innerWidth,y=innerHeight,w=Math.max(x,y),h=Math.min(x,y)
+ const scale=Math.min(w/1280,h/720)
+ document.body.classList.toggle('compact-ui',scale<0.72)
+ game.style.width=w/scale+'px';game.style.height=h/scale+'px'
+ game.style.transform=(x<y?'translateX('+x+'px) rotate(90deg) ':'')+'scale('+scale+')';if(old)draw()
+}
+resize();window.addEventListener('resize',resize)
+
+/* ---------- 一、 多维结局判定、状态机与 V0.6/V0.7/V0.8 存档兼容 ---------- */
+function assess(f){
+ f=f||{}
+ const rush=(f.reply===1?1:0)+(f.taste===2?1:0)
+ const pD=f.pace===1?2:(f.pace===2?-1:0)
+ const plD=f.plan===1?1:(f.plan===2?-1:0)
+ const tension=Math.min(5,Math.max(0,Math.max(0,rush+pD)+plD))
+ const burden=['shift','train','work','pace'].filter(k=>f[k]===1).length
+ const listen=(f.reply===2||f.reply===3?1:0)+(f.taste===1?1:0)+(f.visit===2||f.visit===3?1:0)+(f.pace===2?1:0)
+ const end=(f.plan===1&&tension>=3)?'C':(f.letter&&f.address===1&&f.promise===1&&listen>=2)?'A':(burden>=3?'B':'D')
+ return {tension,burden,listen,end}
+}
+
+function recordCheckpoint(st){
+ if(!st||!CP_MAP[st.at]||st.idx!==0)return
+ if(!st.cp||typeof st.cp!=='object')st.cp={}
+ const {cp:omit,...snap}=st
+ st.cp[st.at]=JSON.parse(JSON.stringify(snap))
+}
+
+function ok(r,fl){
+ if(!r)return true
+ let f=fl||(s&&s.flags)||{}
+ if(r==='full')return ['shift','train','work'].every(k=>f[k]===1)
+ if(r[0]==='!')return !ok(r.slice(1),f)
+ if(r.includes(':')){let [a,b]=r.split(':');return a.split(',').filter(k=>f[k]).length>=+b}
+ let [k,v]=r.split('=');return v!==undefined?f[k]===+v:!!f[k]
+}
+
+function resolveState(st){
+ for(let i=0;i<100;i++){
+  let node=book[st.at]
+  if(!node)return null
+  let r=(node.routes||[]).find(x=>ok(x[0],st.flags))
+  if(!r){recordCheckpoint(st);return st}
+  st.at=r[1]==='outcome'?assess(st.flags).end:r[1];st.idx=0
+ }
+ throw Error('场景存在自动跳转')
+}
+
+function migrate(raw){
+ if(!raw||typeof raw!=='object'||!raw.flags||typeof raw.flags!=='object')return null
+ if(raw.version!==6&&raw.version!==7&&raw.version!==8)return null
+ let st=JSON.parse(JSON.stringify(raw))
+ if(st.at==='contact'){st.at='call';st.idx=0}
+ if(!book[st.at])return null
+ st.version=8
+ if(!Array.isArray(st.log))st.log=[]
+ if(!st.cp||typeof st.cp!=='object')st.cp={}
+ let len=book[st.at].lines.length
+ if(typeof st.idx!=='number'||st.idx<0)st.idx=0
+ if(st.idx>len)st.idx=len
+ if(st.idx===len&&!(book[st.at].options&&book[st.at].options.length)&&!book[st.at].end){
+  if(book[st.at].to){st.at=book[st.at].to==='outcome'?assess(st.flags).end:book[st.at].to;st.idx=0}
+  else if(len>0)st.idx=len-1
+ }
+ st=resolveState(st)
+ if(!st)return null
+ let v=book[st.at]
+ let hasOpt=(v.options||[]).some(o=>ok(o.if,st.flags))
+ return (v.lines[st.idx]||hasOpt||v.end)?st:null
+}
+
+try{
+ let data=JSON.parse(localStorage.getItem('yuyi8')||localStorage.getItem('yuyi7')||localStorage.getItem('yuyi6')||'null')
+ if(data){
+  quiet=!!data.quiet;alwaysHint=!!data.alwaysHint;largeText=!!data.largeText
+  if(typeof data.bgmVol==='number')bgmVol=Math.max(0,Math.min(100,data.bgmVol))
+  if(typeof data.sfxVol==='number')sfxVol=Math.max(0,Math.min(100,data.sfxVol))
+  autoTime=Number(data.autoTime)||0
+  if(data.profile&&typeof data.profile==='object'){
+   profile.unlocked_cards=Array.isArray(data.profile.unlocked_cards)?data.profile.unlocked_cards:[]
+   profile.read_cards=Array.isArray(data.profile.read_cards)?data.profile.read_cards:[]
+   profile.archives=Array.isArray(data.profile.archives)?data.profile.archives:[]
+   profile.collection=Array.isArray(data.profile.collection)?data.profile.collection:[]
+   profile.seen=Array.isArray(data.profile.seen)?data.profile.seen:[]
+  }
+  if(Array.isArray(data.slots))slots=[0,1,2].map(i=>{
+   const e=data.slots[i],ms=migrate(e&&e.state)
+   return ms?{state:ms,time:Number(e.time)||0}:null
+  })
+  applyVol()
+  let m=migrate(data.s)
+  if(m)saved=m
+ }
+ let savedApi=JSON.parse(sessionStorage.getItem('yuyi_api')||localStorage.getItem('yuyi_api_local')||'null')
+ if(savedApi){
+  apiCfg.online=!!savedApi.online
+  if(savedApi.apiUrl)apiCfg.apiUrl=savedApi.apiUrl
+  if(savedApi.model)apiCfg.model=savedApi.model
+  if(savedApi.apiKey)apiCfg.apiKey=savedApi.apiKey
+  apiCfg.remember=!!localStorage.getItem('yuyi_api_local')
+ }
+}catch(e){}
+
+function persist(syncCurrent=true){
+ if(syncCurrent&&s){
+  if(book[s.at]&&book[s.at].end&&!profile.collection.includes(book[s.at].end))profile.collection.push(book[s.at].end)
+  saved=JSON.parse(JSON.stringify(s));autoTime=Date.now()
+ }
+ try{
+  const payload=JSON.stringify({s:saved,autoTime,slots,quiet,bgmVol,sfxVol,largeText,alwaysHint,profile})
+  localStorage.setItem('yuyi8',payload)
+  return true
+ }catch(e){return false}
+}
+
+function saveApiCfg(){
+ try{
+  const raw=JSON.stringify({online:apiCfg.online,apiUrl:apiCfg.apiUrl,model:apiCfg.model,apiKey:apiCfg.apiKey})
+  if(apiCfg.remember)localStorage.setItem('yuyi_api_local',raw)
+  else localStorage.removeItem('yuyi_api_local')
+  sessionStorage.removeItem('yuyi_api')
+ }catch(e){}
+}
+
+function unreadMedCount(){
+ return profile.unlocked_cards.filter(id=>!profile.read_cards.includes(id)).length
+}
+
+function hideToast(){
+ toastMsg=''
+ if(toastTimer){clearTimeout(toastTimer);toastTimer=null}
+ toastEl.classList.remove('show')
+}
+function showToastOnce(title){
+ toastMsg='新增医学手记 · '+title
+ toastEl.textContent=toastMsg
+ toastEl.classList.add('show')
+ if(toastTimer)clearTimeout(toastTimer)
+ toastTimer=setTimeout(()=>hideToast(),2800)
+}
+function showChoiceEcho(txt){
+ if(!txt)return
+ echoEl.textContent='✦ '+txt
+ echoEl.classList.add('show')
+ if(echoTimer)clearTimeout(echoTimer)
+ echoTimer=setTimeout(()=>echoEl.classList.remove('show'),2400)
+}
+
+function checkUnlocks(nodeId){
+ if(!nodeId)return
+ let latestTitle=''
+ for(let c of medKB.cards){
+  if((c.triggers||[]).includes(nodeId)&&!profile.unlocked_cards.includes(c.id)){
+   profile.unlocked_cards.push(c.id)
+   selCardId=c.id;latestTitle=c.title
+  }
+ }
+ for(let a of ARCHIVES_META){
+  if(a.triggers.includes(nodeId)&&!profile.archives.includes(a.id))profile.archives.push(a.id)
+ }
+ if(book[nodeId]&&book[nodeId].end&&!profile.collection.includes(book[nodeId].end)){
+  profile.collection.push(book[nodeId].end)
+ }
+ if(latestTitle)showToastOnce(latestTitle)
+}
+
+function sound(fx){
+ applyVol()
+ const m=s?book[s.at].music:'arrival'
+ if(track!==m){track=m;bgm.src=files['music/'+m+'.mp3']}
+ if(!quiet&&bgmVol>0&&bgm.paused)bgm.play().catch(()=>{})
+ if(!quiet&&sfxVol>0&&fx){effect.src=files['sfx/'+fx+'.mp3'];effect.play().catch(()=>{})}
+}
+
+/* ---------- 二、 自动播放与安全快进（遇到选项/探索/信件/结局强制刹车） ---------- */
+function lineKey(st){return st.at+':'+st.idx}
+function isSeen(st){return !!st&&profile.seen.includes(lineKey(st))}
+function canFast(st){
+ if(!st||!book[st.at])return false
+ let n=book[st.at]
+ return !!n.lines[st.idx]&&!n.end&&!NO_FAST.has(st.at)
+}
+function stopAuto(){
+ autoPlay=false
+ if(autoTimer){clearTimeout(autoTimer);autoTimer=null}
+}
+function scheduleAuto(){
+ if(autoTimer){clearTimeout(autoTimer);autoTimer=null}
+ if(!autoPlay||!s||modal||showLog||activeSheet||!canFast(s)){stopAuto();return}
+ const q=book[s.at].lines[s.idx]
+ const ms=Math.max(1400,Math.min(3400,1100+(q.text||'').length*55))
+ autoTimer=setTimeout(()=>{
+  if(!autoPlay||!s||modal||showLog||activeSheet||!canFast(s)){stopAuto();draw();return}
+  act('@next')
+ },ms)
+}
+function fastRun(mode){
+ stopAuto()
+ let count=0,fx=null
+ while(count<200&&canFast(s)&&(mode==='all'||isSeen(s))){
+  let v=book[s.at],q=v.lines[s.idx],prev={at:s.at,flags:JSON.parse(JSON.stringify(s.flags))}
+  if(mode==='read'&&!profile.seen.includes(lineKey(s)))profile.seen.push(lineKey(s))
+  recordLine(s,q);s.idx++
+  if(s.idx>=v.lines.length){
+   lastLineTs=performance.now()
+   if(!v.options.length){go(s,v.to);checkUnlocks(s.at);fx=stepSfx(prev,s,null)||fx}
+  }
+  count++
+ }
+ helpStep=0
+ fastMsg=count?('已快进 '+count+' 句，自动停在'+(canFast(s)?'未读对白处':'下一个互动或抉择节点')+'。'):'当前没有可跳过的已读对白。'
+ persist();sound(fx)
+}
+
+/* ---------- 三、 锁定 V0.7 原版医学知识检索与在线双模 AI ---------- */
+const STOP_PHRASES=['怎么办','怎么样','怎么','如何','为什么','为啥','什么情况','什么','老人','老年人','妈妈','母亲','爸爸','父母','家人','家属','患者','应该','可以','能否','需要','请问','一下','是不是','有没有','怎么处理','学习']
+function bigrams(t){
+ const c=(t||'').toLowerCase().replace(/[\s，。？！、：；“”‘’「」『』（）()【】《》·\-—,.?!:;]/g,'')
+ if(c.length<=1)return c?new Set([c]):new Set()
+ const out=new Set();for(let i=0;i<c.length-1;i++)out.add(c.slice(i,i+2));return out
+}
+function contentBigrams(t){
+ let low=(t||'').toLowerCase()
+ for(let p of STOP_PHRASES)low=low.split(p).join(' ')
+ return bigrams(low)
+}
+function expandQuery(q){
+ let low=(q||'').toLowerCase(),extra=[],syn=medKB.synonyms||{}
+ for(let k in syn){const arr=syn[k];if(low.includes(k)||arr.some(w=>low.includes(w)))extra.push(k,...arr)}
+ return low+' '+extra.join(' ')
+}
+function searchOfflineKB(query,curId){
+ const raw=(query||'').trim()
+ if(!raw)return {mode:'offline',answer:'请输入你想了解的阿尔茨海默病科普或日常照护问题，或直接点击上方的推荐问题。',sources:[]}
+ for(let c of medKB.cards)for(let item of (c.qa||[]))if(item.q.trim()===raw)return {mode:'offline',answer:item.a,sources:[c.id+'《'+c.title+'》']}
+ const exp=expandQuery(raw),qbi=contentBigrams(raw);let scored=[]
+ for(let c of medKB.cards){
+  let kwHits=(c.keywords||[]).reduce((acc,kw)=>acc+(exp.includes(kw.toLowerCase())?2.8:0),0)
+  for(let item of (c.qa||[])){
+   let qaBi=contentBigrams(item.q+item.a),qOnly=contentBigrams(item.q),overlap=0,exact=0
+   qbi.forEach(b=>{if(qaBi.has(b))overlap++;if(qOnly.has(b))exact++})
+   if(kwHits<=0&&exact<=0&&overlap<2)continue
+   let bonus=(c.id===curId&&(kwHits>0||overlap>=2))?0.6:0
+   let sc=kwHits+exact*2.2+overlap*0.55+bonus
+   if(sc>=2.6)scored.push({sc,c,item})
+  }
+ }
+ scored.sort((a,b)=>b.sc-a.sc)
+ if(scored.length&&scored[0].sc>=2.8){
+  const top=scored[0];let ans=top.item.a,srcs=[top.c.id+'《'+top.c.title+'》']
+  if(scored.length>1&&scored[1].c.id!==top.c.id&&scored[1].sc>=top.sc*0.72){
+   ans+='\n\n—— 补充参考（'+scored[1].c.title+'）——\n'+scored[1].item.a;srcs.push(scored[1].c.id+'《'+scored[1].c.title+'》')
+  }
+  return {mode:'offline',answer:ans,sources:srcs}
+ }
+ let cScored=[]
+ for(let c of medKB.cards){
+  let kwHits=(c.keywords||[]).reduce((acc,kw)=>acc+(exp.includes(kw.toLowerCase())?2.8:0),0)
+  let fbi=contentBigrams(c.title+c.explanation+(c.care_tips||[]).join('')+(c.misconceptions||[]).join('')),ov=0
+  qbi.forEach(b=>{if(fbi.has(b))ov++})
+  if(kwHits<=0&&ov<2)continue
+  let bonus=(c.id===curId&&(kwHits>0||ov>=2))?0.5:0
+  let sc=kwHits+ov*0.45+bonus;if(sc>=2.4)cScored.push({sc,c})
+ }
+ cScored.sort((a,b)=>b.sc-a.sc)
+ if(cScored.length){
+  let parts=['【离线知识库检索结果】'],srcs=[]
+  for(let x of cScored.slice(0,2)){
+   srcs.push(x.c.id+'《'+x.c.title+'》')
+   parts.push('● '+x.c.title+'：\n  医学解释：'+x.c.explanation+'\n  照护建议：'+(x.c.care_tips||[]).slice(0,2).join('；')+'\n  常见误区：'+(x.c.misconceptions||[''])[0])
+  }
+  parts.push('（注：游戏剧情中的单一行为不能等同于临床诊断；如有现实就医需求请前往医院记忆门诊或神经内科。）')
+  return {mode:'offline',answer:parts.join('\n\n'),sources:srcs}
+ }
+ return {mode:'offline',answer:'【离线知识库提示】未在本地医学知识库中检索到与该问题直接匹配的条目。\n你可以尝试询问：反复问同一个问题、贴便签与钥匙碟、做饭忘关火、迷路与联系卡、记忆门诊就诊准备、遗传风险、走失打 110 或晚期陪伴等话题；也可以在「接口设置」中填写个人兼容 API 开启在线对话。',sources:[]}
+}
+
+async function askMedAI(query){
+ const q=(query||'').trim();if(!q||aiBusy)return
+ chatHistory.push({role:'user',text:q});scrollChatBottom=true
+ if(!apiCfg.online||!apiCfg.apiKey.trim()){
+  const res=searchOfflineKB(q,selCardId);chatHistory.push({role:'assistant',text:res.answer,sources:res.sources});renderOverlay();return
+ }
+ aiBusy=true;renderOverlay()
+ const exp=expandQuery(q),qbi=contentBigrams(q)
+ let ranked=medKB.cards.map(c=>{
+  let kw=(c.keywords||[]).reduce((a,k)=>a+(exp.includes(k.toLowerCase())?2.8:0),0),fbi=contentBigrams(c.title+c.explanation+(c.care_tips||[]).join('')),ov=0
+  qbi.forEach(b=>{if(fbi.has(b))ov++});return {sc:kw+ov*0.5+(c.id===selCardId?1.5:0),c}
+ }).sort((a,b)=>b.sc-a.sc).slice(0,3).map(x=>x.c)
+ const ctx=ranked.map(c=>`[${c.id} ${c.title}]\n- 剧情：${c.story}\n- 医学解释：${c.explanation}\n- 照护注意：${c.care_tips.join(' ')}\n- 误区：${c.misconceptions.join(' ')}\n- 参考：${c.references.join('; ')}`).join('\n\n')
+ const sysPrompt='你是互动叙事游戏《余忆》内置的阿尔茨海默病医学科普与照护助手。必须优先依据附带的【本地权威医学知识库】（源自 WHO、NIA、CDC、Alzheimer\'s Association、NICE NG97）作答，语气温暖、克制、客观。严禁给虚构角色划定临床分期，严禁对玩家或其家属下达医学诊断或开具处方药剂量。\n\n【本地权威医学知识库】\n'+ctx
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000)
+ try{
+  let u=apiCfg.apiUrl.trim().replace(/\/+$/,'')
+  if(!/^https?:\/\//i.test(u))throw Error('接口地址需以 http:// 或 https:// 开头')
+  if(u.endsWith('/v1'))u+='/chat/completions'
+  else if(!u.endsWith('/chat/completions')&&!u.split('://')[1].includes('/'))u+='/v1/chat/completions'
+  const resp=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+apiCfg.apiKey.trim()},body:JSON.stringify({model:apiCfg.model.trim()||'gpt-4o-mini',messages:[{role:'system',content:sysPrompt},{role:'user',content:q}],temperature:0.3,max_tokens:600}),signal:ctrl.signal})
+  if(!resp.ok){
+   const hints={401:'HTTP 401：API Key 无效、未激活或余额不足',404:'HTTP 404：接口地址或模型名称不正确（如 DeepSeek 应填 deepseek-chat）',429:'HTTP 429：请求过于频繁或额度不足'}
+   throw Error(hints[resp.status]||('HTTP '+resp.status))
+  }
+  const data=await resp.json(),txt=(data&&data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content||'').trim()
+  if(!txt)throw Error('接口返回空内容')
+  chatHistory.push({role:'assistant',text:txt,sources:['在线 AI 助手 · 参考 '+ranked.map(c=>c.id+'《'+c.title+'》').join('、')]})
+ }catch(err){
+  const fb=searchOfflineKB(q,selCardId)
+  chatHistory.push({role:'assistant',text:'（在线接口连接失败 ['+(err.message||'网络或跨域受限')+']，已自动回退至本地离线医学知识库）\n\n'+fb.answer,sources:fb.sources})
+ }finally{clearTimeout(timer);aiBusy=false;scrollChatBottom=true;renderOverlay()}
+}
+
+/* ---------- 四、 顶层弹窗打开与渲染（医学知识 / 回忆档案3页签 / 存读档 / 快进 / 信封3D动画） ---------- */
+function openMedSheet(cardId){
+ stopAuto();modal=false;showLog=false;activeSheet='med'
+ if(cardId)selCardId=cardId
+ else if(profile.unlocked_cards.length){
+  const unread=profile.unlocked_cards.find(id=>!profile.read_cards.includes(id))
+  selCardId=unread||profile.unlocked_cards[profile.unlocked_cards.length-1]
+ }
+ if(profile.unlocked_cards.includes(selCardId)&&!profile.read_cards.includes(selCardId)){profile.read_cards.push(selCardId);persist()}
+ hideToast();draw();renderOverlay()
+}
+function openArchivesSheet(tabName){
+ stopAuto();modal=false;showLog=false;activeSheet='archives'
+ arcTab=tabName||'endings';arcDetail=''
+ draw();renderOverlay()
+}
+function openSavesSheet(){
+ stopAuto();modal=false;showLog=false;activeSheet='saves';savePending=null;saveMsg=''
+ draw();renderOverlay()
+}
+function openFastSheet(){
+ stopAuto();modal=false;showLog=false;activeSheet='fast';fastMsg=''
+ draw();renderOverlay()
+}
+function openResetConfirm(){
+ stopAuto();modal=false;showLog=false;activeSheet='reset'
+ draw();renderOverlay()
+}
+function openLetterCeremony(fromStory){
+ stopAuto();modal=false;showLog=false;activeSheet='letter'
+ letterMode={fromStory:!!fromStory,phase:'sealed'}
+ if(!profile.archives.includes('letter_full')){profile.archives.push('letter_full');persist()}
+ draw();renderOverlay()
+}
+function closeOverlay(){
+ activeSheet=null;letterMode=null;savePending=null
+ overlay.className='';overlay.textContent='';draw()
+}
+function oel(tag,cl,t,p){
+ let e=document.createElement(tag);if(cl)e.className=cl
+ if(t!==undefined&&t!=='')e.textContent=t
+ if(p)p.appendChild(e);return e
+}
+
+function exportSavesJson(){
+ const blob=new Blob([JSON.stringify({version:8,exportedAt:new Date().toISOString(),s:saved,autoTime,slots,profile},null,2)],{type:'application/json'})
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='余忆-进度备份.json';a.click()
+ saveMsg='已导出进度备份文件（不含个人 API Key）。';renderOverlay()
+}
+function validateBackupObj(obj){
+ if(!obj||typeof obj!=='object'||Array.isArray(obj))return {ok:false,err:'备份文件不是有效的 JSON 对象。'}
+ if(obj.version!==undefined&&![6,7,8].includes(obj.version))return {ok:false,err:'不支持的备份版本号。'}
+ const nextAuto=obj.s?migrate(obj.s):null
+ if(obj.s&&!nextAuto)return {ok:false,err:'备份中的自动存档节点无效或已损坏。'}
+ let nextSlots=null,validSlotCount=0
+ if(obj.slots!==undefined){
+  if(!Array.isArray(obj.slots)||obj.slots.length>3)return {ok:false,err:'备份中的手动存档槽位格式无效。'}
+  nextSlots=[0,1,2].map(i=>{
+   const e=obj.slots[i];if(!e)return null
+   const ms=migrate(e.state);if(!ms)throw Error('手动存档 '+(i+1)+' 节点无效')
+   validSlotCount++;return {state:ms,time:Number(e.time)||Date.now()}
+  })
+ }
+ const validCardIds=new Set(medKB.cards.map(c=>c.id)),validArcIds=new Set(ARCHIVES_META.map(a=>a.id)),validEnds=new Set(ENDINGS_META.map(e=>e.id))
+ let nextProf=null
+ if(obj.profile!==undefined){
+  if(!obj.profile||typeof obj.profile!=='object'||Array.isArray(obj.profile))return {ok:false,err:'备份中的档案记录格式无效。'}
+  nextProf={
+   unlocked_cards:(Array.isArray(obj.profile.unlocked_cards)?obj.profile.unlocked_cards:[]).filter(id=>validCardIds.has(id)),
+   read_cards:(Array.isArray(obj.profile.read_cards)?obj.profile.read_cards:[]).filter(id=>validCardIds.has(id)),
+   archives:(Array.isArray(obj.profile.archives)?obj.profile.archives:[]).filter(id=>validArcIds.has(id)),
+   collection:(Array.isArray(obj.profile.collection)?obj.profile.collection:[]).filter(id=>validEnds.has(id)),
+   seen:(Array.isArray(obj.profile.seen)?obj.profile.seen:[]).filter(x=>typeof x==='string')
+  }
+ }
+ if(!nextAuto&&validSlotCount===0&&(!nextProf||(!nextProf.collection.length&&!nextProf.unlocked_cards.length&&!nextProf.archives.length&&!nextProf.seen.length))){
+  return {ok:false,err:'备份文件为空或不含可恢复的《余忆》有效进度。'}
+ }
+ return {ok:true,nextAuto,autoTime:Number(obj.autoTime)||Date.now(),nextSlots,validSlotCount,nextProf}
+}
+function importSavesJson(file){
+ const reader=new FileReader()
+ reader.onload=()=>{
+  try{
+   const obj=JSON.parse(reader.result)
+   const parsed=validateBackupObj(obj)
+   if(!parsed.ok){saveMsg='导入失败：'+parsed.err+'（本地原存档未受影响）';renderOverlay();return}
+   savePending={type:'import',parsed}
+  }catch(err){saveMsg='导入失败：'+(err.message||'JSON 格式不正确')+'（本地原存档未受影响）'}
+  renderOverlay()
+ }
+ reader.readAsText(file)
+}
+
+function renderOverlay(){
+ if(!activeSheet){overlay.className='';overlay.textContent='';return}
+ overlay.className='open';overlay.textContent=''
+
+ /* 1. 锁定 V0.7 信封 3D 开合与手写信纸动画 */
+ if(activeSheet==='letter'&&letterMode){
+  let wrap=oel('div','env-stage','',overlay)
+  if(letterMode.phase==='sealed'||letterMode.phase==='opening'){
+   let box=oel('div','envelope-box'+(letterMode.phase==='opening'?' opening':''),'',wrap)
+   oel('div','env-flap','',box);oel('div','rising-sheet','',box);oel('div','env-pocket','',box)
+   oel('div','env-stamp','旧邮票',box)
+   let ad=oel('div','env-addr','',box);oel('div','to',LETTER_DATA.to,ad);oel('div','pencil',LETTER_DATA.addr,ad)
+   oel('div','env-tip',letterMode.phase==='opening'?'正在抽出信纸……':'轻触信封封口，展开妈妈写的信',wrap)
+   box.onclick=()=>{
+    if(letterMode.phase!=='sealed')return
+    sound('paper');letterMode.phase='opening';renderOverlay()
+    setTimeout(()=>{if(letterMode){letterMode.phase='paper';renderOverlay()}},620)
+   }
+   if(!letterMode.fromStory){let cb=oel('button','smbtn','返回档案',wrap);cb.style.marginTop='14px';cb.onclick=()=>{activeSheet='archives';arcTab='items';letterMode=null;renderOverlay()}}
+   return
+  }
+  let paper=oel('div','letter-paper'+(largeText?' big':'')+(letterMode.phase==='closing'?' closing':''),'',wrap)
+  let firstLine=oel('div','','',paper)
+  for(let cx of LETTER_DATA.crossed)oel('span','strike',cx,firstLine)
+  oel('b','',LETTER_DATA.salutation,firstLine)
+  for(let p of LETTER_DATA.paras)oel('p','letter-p',p,paper)
+  let sg=oel('div','letter-sign','',paper)
+  oel('span','',LETTER_DATA.signMom,sg);let dot=oel('span','ink-dot','',sg);dot.title='钢笔尖在纸上洇出的小蓝点';oel('span','','　'+LETTER_DATA.signName,sg)
+  let ft=oel('div','letter-ft','',paper)
+  let doneBtn=oel('button','smbtn active',letterMode.fromStory?'把信轻轻铺平（继续剧情）':'折好收起',ft)
+  doneBtn.onclick=()=>{
+   if(letterMode.phase==='closing')return
+   sound('paper');letterMode.phase='closing';renderOverlay()
+   const isStory=letterMode.fromStory
+   setTimeout(()=>{
+    if(isStory&&s){closeOverlay();go(s,'read_after');checkUnlocks(s.at);persist();draw()}
+    else{activeSheet='archives';arcTab='items';letterMode=null;renderOverlay()}
+   },330)
+  }
+  return
+ }
+
+ /* 2. 清空所有进度二次确认 */
+ if(activeSheet==='reset'){
+  let sh=oel('div','sheet','',overlay);sh.style.height='auto';sh.style.width='min(560px,88%)'
+  let hd=oel('div','sheet-hd','',sh);oel('b','','确定清空所有进度吗？',hd)
+  let m=oel('div','med-main','',sh)
+  oel('div','sec warnbox','自动存档、三个手动存档、已读对白记录、医学手记解锁状态、回忆旧物和已解锁的结局收藏都会全部清空且无法恢复。音量、字号和个人 API 接口设置会保留。',m)
+  let rw=oel('div','row','',m)
+  let b1=oel('button','smbtn colbtn','取消',rw);b1.onclick=closeOverlay
+  let b2=oel('button','smbtn colbtn danger','确认全部清空',rw)
+  b2.onclick=()=>{
+   s=saved=null;autoTime=0;slots=[null,null,null]
+   profile={unlocked_cards:[],read_cards:[],archives:[],collection:[],seen:[]}
+   chatHistory=[];bgm.pause();effect.pause();track=''
+   try{localStorage.removeItem('yuyi8');localStorage.removeItem('yuyi7');localStorage.removeItem('yuyi6')}catch(e){}
+   closeOverlay()
+  }
+  return
+ }
+
+ /* 3. 对白快进与自动播放弹窗 */
+ if(activeSheet==='fast'){
+  let sh=oel('div','sheet','',overlay);sh.style.height='auto';sh.style.width='min(560px,88%)'
+  let hd=oel('div','sheet-hd','',sh);oel('b','','对白快进与自动播放',hd)
+  let cls=oel('button','smbtn','返回游戏',hd);cls.onclick=closeOverlay
+  let m=oel('div','med-main','',sh)
+  oel('div','sec',fastMsg||'快进与自动播放遇到选项、客厅探索、合照、信件或关键互动时都会自动停止，绝不替你做决定，也不会遗漏医学手记解锁与变量记录。',m)
+  let bRead=oel('button','smbtn fullbtn','跳过已读对白（遇到未读或互动立即停下）',m)
+  bRead.disabled=!canFast(s)||!isSeen(s);bRead.onclick=()=>{fastRun('read');closeOverlay()}
+  let bAll=oel('button','smbtn fullbtn','快进至下一互动节点（含未读对白）',m)
+  bAll.disabled=!canFast(s);bAll.onclick=()=>{fastRun('all');closeOverlay()}
+  let bAuto=oel('button','smbtn fullbtn'+(autoPlay?' active':''),autoPlay?'停止自动播放':'开启自动播放对白（按字数节奏自动翻页）',m)
+  bAuto.disabled=!canFast(s);bAuto.onclick=()=>{autoPlay=!autoPlay;closeOverlay();if(autoPlay)scheduleAuto()}
+  return
+ }
+
+ /* 4. 多槽位存读档系统（自动档 + 3 个手动档 + 导出/导入 + 二次确认） */
+ if(activeSheet==='saves'){
+  let sh=oel('div','sheet','',overlay)
+  let hd=oel('div','sheet-hd','',sh)
+  oel('b','','存档与读档（结局收藏独立于单个存档永久保留）',hd)
+  let tbar=oel('div','tabs','',hd)
+  let expB=oel('button','smbtn','导出备份',tbar);expB.onclick=exportSavesJson
+  let impB=oel('button','smbtn','导入备份',tbar)
+  impB.onclick=()=>{let fi=document.createElement('input');fi.type='file';fi.accept='.json';fi.onchange=e=>{if(e.target.files[0])importSavesJson(e.target.files[0])};fi.click()}
+  let cls=oel('button','smbtn','返回游戏',tbar);cls.onclick=closeOverlay
+  let m=oel('div','med-main','',sh)
+
+  if(savePending){
+   let box=oel('div','sec warnbox','',m)
+   const tips={
+    save:'确定覆盖「手动存档 '+(savePending.slot+1)+'」吗？',
+    load:'确定读取该存档吗？当前未手动保存的自动进度将被替换，已解锁的结局收藏保留。',
+    del:'确定删除「手动存档 '+(savePending.slot+1)+'」吗？删除后无法恢复。',
+    import:'确定导入这份备份吗？'
+   }
+   oel('h4','',tips[savePending.type],box)
+   if(savePending.type==='import'){
+    const p=savePending.parsed
+    const loc=p.nextAuto?(CP_MAP[p.nextAuto.at]||book[p.nextAuto.at].hint||p.nextAuto.at):'无'
+    oel('div','','备份预览：自动存档（'+loc+'）｜ 有效手动档 '+p.validSlotCount+' 个 ｜ 结局收藏与医学手记将与本机记录合并去重，不误删已有收藏。',box)
+   }
+   let rw=oel('div','row','',box)
+   let bc=oel('button','smbtn colbtn','取消',rw);bc.onclick=()=>{savePending=null;renderOverlay()}
+   let bo=oel('button','smbtn colbtn '+(savePending.type==='del'?'danger':'active'),'确认',rw)
+   bo.onclick=()=>{
+    const cur=savePending;savePending=null
+    const {type,slot}=cur
+    if(type==='save'&&s){
+     slots[slot]={state:JSON.parse(JSON.stringify(s)),time:Date.now()}
+     saveMsg=persist()?'已保存到手动存档 '+(slot+1)+'。':'已暂存到当前页，但浏览器存储失败（空间不足或禁写），请及时「导出备份」。'
+    }else if(type==='del'){
+     slots[slot]=null
+     saveMsg=persist(false)?'已删除手动存档 '+(slot+1)+'。':'当前页已移除，但浏览器存储写入失败。'
+    }else if(type==='load'){
+     const src=slot===-1?saved:(slots[slot]&&slots[slot].state)
+     const ms=migrate(src)
+     if(ms){s=ms;helpStep=0;lastLineTs=0;persist();sound();closeOverlay();return}
+     saveMsg='该存档损坏或无法读取。'
+    }else if(type==='import'){
+     const p=cur.parsed
+     if(p.nextProf){
+      const merge=(a,b)=>Array.from(new Set([...(a||[]),...(b||[])]))
+      profile.unlocked_cards=merge(profile.unlocked_cards,p.nextProf.unlocked_cards)
+      profile.read_cards=merge(profile.read_cards,p.nextProf.read_cards)
+      profile.archives=merge(profile.archives,p.nextProf.archives)
+      profile.collection=merge(profile.collection,p.nextProf.collection)
+      profile.seen=merge(profile.seen,p.nextProf.seen)
+     }
+     if(p.nextSlots)for(let i=0;i<3;i++)if(p.nextSlots[i])slots[i]=p.nextSlots[i]
+     if(p.nextAuto){saved=p.nextAuto;autoTime=p.autoTime;if(s){s=JSON.parse(JSON.stringify(p.nextAuto));helpStep=0;lastLineTs=0}}
+     const okWrite=persist(false)
+     saveMsg=okWrite?'已成功导入备份并合并结局收藏！':'已恢复到当前页，但浏览器存储写入失败，刷新后可能丢失，请检查存储权限。'
+     sound()
+    }
+    renderOverlay()
+   }
+   return
+  }
+
+  if(saveMsg)oel('div','sec',saveMsg,m)
+  let grid=oel('div','save-grid','',m)
+  const renderTile=(title,slotIdx,entry)=>{
+   let tile=oel('div','save-tile','',grid)
+   oel('b','',title,tile)
+   if(entry&&entry.state&&book[entry.state.at]){
+    const st=entry.state,v=book[st.at]
+    let img=oel('img','save-prev','',tile);img.src=files[v.bg];img.alt=''
+    const loc=CP_MAP[st.at]||v.hint||(v.end?'结局：'+v.hint:'剧情进行中')
+    const tm=entry.time?new Date(entry.time).toLocaleString('zh-CN'):'上次自动保存'
+    oel('div','',loc+' ｜ '+tm,tile)
+   }else{
+    oel('div','','空存档位',tile)
+   }
+   let rw=oel('div','row','',tile)
+   if(slotIdx>=0){
+    let bs=oel('button','smbtn colbtn',entry?'覆盖保存':'保存到此位',rw)
+    bs.disabled=!s
+    bs.onclick=()=>{if(!s)return;if(entry){savePending={type:'save',slot:slotIdx};renderOverlay()}else{slots[slotIdx]={state:JSON.parse(JSON.stringify(s)),time:Date.now()};saveMsg=persist()?'已保存到手动存档 '+(slotIdx+1)+'。':'已暂存到当前页，但浏览器存储失败（空间不足或禁写），请及时「导出备份」。';renderOverlay()}}
+   }
+   let bl=oel('button','smbtn colbtn','读取',rw)
+   bl.disabled=!(entry&&entry.state)
+   bl.onclick=()=>{savePending={type:'load',slot:slotIdx};renderOverlay()}
+   if(slotIdx>=0&&entry){
+    let bd=oel('button','smbtn danger','删除',rw)
+    bd.onclick=()=>{savePending={type:'del',slot:slotIdx};renderOverlay()}
+   }
+  }
+  renderTile('自动存档（每步自动更新）',-1,saved?{state:saved,time:autoTime}:null)
+  for(let i=0;i<3;i++)renderTile('手动存档 '+(i+1),i,slots[i])
+  return
+ }
+
+ /* 5. 回忆档案（锁定为唯一结局收藏入口 + 《底特律》式抉择回溯流程图 + 旧物原件） */
+ if(activeSheet==='archives'){
+  let sh=oel('div','sheet','',overlay)
+  let hd=oel('div','sheet-hd','',sh)
+  oel('b','','回忆档案（已发现结局 '+profile.collection.length+'/4）',hd)
+  let tabs=oel('div','tabs','',hd)
+  const addTab=(id,lbl)=>{let b=oel('button','smbtn'+(arcTab===id?' active':''),lbl,tabs);b.onclick=()=>{arcTab=id;arcDetail='';renderOverlay()}}
+  addTab('endings','结局收藏 '+profile.collection.length+'/4')
+  addTab('flow','抉择流程图与回溯')
+  addTab('items','旧物与信件原件')
+  let cls=oel('button','smbtn','返回游戏',hd);cls.onclick=closeOverlay
+  let main=oel('div','med-main','',sh)
+
+  if(arcTab==='endings'){
+   if(arcDetail){
+    const meta=ENDINGS_META.find(x=>x.id===arcDetail),open=profile.collection.includes(arcDetail)
+    let box=oel('div','sec','',main);box.style.display='flex';box.style.flexDirection='column';box.style.gap='12px'
+    oel('h4','',open?('结局 '+meta.id+' · 《'+meta.title+'》'):'未解锁结局 · 探索提示',box)
+    if(open){
+     let im=oel('img','end-detail-img','',box);im.src=files[meta.bg];im.alt=''
+     oel('div','',meta.epilogue,box)
+    }else{
+     oel('div','',meta.clue,box)
+    }
+    let bk=oel('button','smbtn','返回结局收藏',box);bk.onclick=()=>{arcDetail='';renderOverlay()}
+    return
+   }
+   oel('div','sec','所有收藏画作均取自《余忆》游戏原画。点击未解锁卡片可查看探索提示；重开游戏、读档或回溯均保留已解锁的结局收藏。',main)
+   let grid=oel('div','end-grid','',main)
+   const cnNum=['一','二','三','四']
+   ENDINGS_META.forEach((meta,idx)=>{
+    const open=profile.collection.includes(meta.id)
+    let c=oel('div','end-card'+(open?'':' locked'),'',grid)
+    let pw=oel('div','end-pic','',c),im=oel('img','','',pw);im.src=files[meta.bg];im.alt=''
+    if(!open)oel('div','end-mask','未解锁 · 点击查看探索提示',pw)
+    let ft=oel('div','','',c);ft.style.display='flex';ft.style.justifyContent='space-between';ft.style.alignItems='center'
+    oel('b','',open?('结局'+cnNum[idx]+' ·《'+meta.title+'》'):('结局'+cnNum[idx]+' · ？？？'),ft)
+    oel('span','',open?'查看结局回忆 ›':'探索提示 ›',ft)
+    c.onclick=()=>{arcDetail=meta.id;renderOverlay()}
+   })
+   return
+  }
+
+  if(arcTab==='flow'){
+   const curState=s||saved
+   const m=assess(curState?curState.flags:{})
+   let note=oel('div','sec','',main)
+   oel('h4','','故事倾向记录（源自组员 A 姚诗语「焦躁值」构想 · 仅用于多结局叙事分支，绝非道德或医学风险评分）',note)
+   if(!curState)oel('div','','尚未开始本轮游玩，下面预览 9 个关键抉择节点；推进剧情经过后会自动点亮并支持随时回溯重选。',note)
+   let mr=oel('div','meter-row','',note)
+   const addMeter=(lbl,val,max)=>{
+    let box=oel('div','meter','',mr)
+    let mh=oel('div','meter-hd','',box);oel('span','',lbl,mh);oel('b','',val+' / '+max,mh)
+    let bar=oel('div','meter-bar','',box),fl=oel('div','meter-fill','',bar);fl.style.width=(Math.min(100,val/max*100))+'%'
+   }
+   addMeter('小满的焦躁',m.tension,5);addMeter('独自承担',m.burden,4);addMeter('停下倾听',m.listen,4)
+
+   let sec2=oel('div','sec','',main)
+   oel('h4','','9 个关键剧情回溯点（点击已到达节点可还原当时完整状态与数值，绝不重复叠加；结局收藏保留）',sec2)
+   let fg=oel('div','flow-grid','',sec2)
+   for(let [k,ch,title] of CP_ORDER){
+    const has=!!(curState&&curState.cp&&curState.cp[k])
+    let nb=oel('button','flow-node '+(has?'reach':'miss'),'',fg)
+    oel('small','',ch+(has?' · 已到达（点击回溯）':' · 未到达'),nb)
+    oel('b','',title,nb)
+    if(has){
+     nb.onclick=()=>{
+      let kept={};for(let [ck] of CP_ORDER){if(curState.cp[ck])kept[ck]=curState.cp[ck];if(ck===k)break}
+      s=JSON.parse(JSON.stringify(curState.cp[k]));s.cp=kept;helpStep=0;lastLineTs=0
+      persist();sound();closeOverlay()
+     }
+    }
+   }
+   return
+  }
+
+  // arcTab === 'items'
+  for(let item of ARCHIVES_META){
+   const unlocked=profile.archives.includes(item.id)
+   let sec=oel('div','sec','',main)
+   oel('h4','',(unlocked?'【已收录】':'【尚未在剧情中遇到】')+item.title+'（'+item.when+'）',sec)
+   oel('div','',unlocked?item.summary:'推进对应章节或支线后自动收录。',sec)
+   if(unlocked&&item.kind==='letter'){let b=oel('button','smbtn active','重温开信动画与手写信纸原件',sec);b.style.marginTop='10px';b.onclick=()=>openLetterCeremony(false)}
+   if(unlocked&&item.kind==='audio'){let b=oel('button','smbtn','试听渡轮汽笛声',sec);b.style.marginTop='10px';b.onclick=()=>sound('ferry')}
+  }
+  return
+ }
+
+ /* 6. 严格锁定 V0.7 原版「医学知识与照护助手（MK01-MK08 + 左右分栏 + 接口设置 + 推荐问题）」 */
+ let sh=oel('div','sheet','',overlay)
+ let hd=oel('div','sheet-hd','',sh)
+ oel('b','','医学知识与照护助手（'+profile.unlocked_cards.length+'/'+medKB.cards.length+' 已解锁）',hd)
+ let tabs=oel('div','tabs','',hd)
+ let t1=oel('button','smbtn'+(medTab==='cards'?' active':''),'知识卡片与问答',tabs);t1.onclick=()=>{medTab='cards';renderOverlay()}
+ let t2=oel('button','smbtn'+(medTab==='cfg'?' active':''),apiCfg.online&&apiCfg.apiKey?'接口设置（在线已启用）':'接口设置（当前离线模式）',tabs);t2.onclick=()=>{medTab='cfg';renderOverlay()}
+ let cls=oel('button','smbtn','返回游戏',hd);cls.onclick=closeOverlay
+
+ if(medTab==='cfg'){
+  let main=oel('div','med-main','',sh)
+  let s1=oel('div','sec','',main)
+  oel('h4','','离线知识库 vs 在线 AI 双模式说明',s1)
+  oel('div','','1. 离线模式（默认推荐）：100% 使用内置的权威医学知识库（WHO / NIA / CDC / Alzheimer\'s Association / NICE NG97）与本地检索算法，无需联网、无需任何密钥。',s1)
+  oel('div','','2. 在线模式（可选）：你可自行填入兼容 OpenAI 格式的个人接口与密钥。在线提问时，系统会把你的问题、相关科普卡片和接口凭据直接发往你填写的服务地址（请勿输入个人病历或隐私信息）；断网或失败时自动无缝回退到离线知识库。默认仅保存在内存，关闭页面即销毁。',s1)
+  let s2=oel('div','sec','',main)
+  oel('h4','','接口参数配置（支持 DeepSeek / 通义千问 / 智谱 / Kimi / OpenAI 等兼容接口）',s2)
+  let pRow=oel('div','qchips','',s2)
+  const PRESETS=[
+   ['一键填 DeepSeek','https://api.deepseek.com/v1/chat/completions','deepseek-chat'],
+   ['一键填 通义千问','https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions','qwen-plus'],
+   ['一键填 智谱 GLM','https://open.bigmodel.cn/api/paas/v4/chat/completions','glm-4-flash'],
+   ['一键填 Kimi','https://api.moonshot.cn/v1/chat/completions','moonshot-v1-8k'],
+   ['一键填 OpenAI','https://api.openai.com/v1/chat/completions','gpt-4o-mini']
+  ]
+  for(let [lbl,u,m] of PRESETS){
+   let pb=oel('button','qchip',lbl,pRow)
+   pb.onclick=()=>{apiCfg.apiUrl=u;apiCfg.model=m;apiCfg.online=true;saveApiCfg();renderOverlay()}
+  }
+  let g=oel('div','cfggrid','',s2)
+  oel('span','','当前模式',g)
+  let mBtn=oel('button','smbtn'+(apiCfg.online?' active':''),apiCfg.online?'在线 AI 模式（点击切回离线）':'离线知识库模式（点击开启在线）',g)
+  mBtn.onclick=()=>{apiCfg.online=!apiCfg.online;saveApiCfg();renderOverlay()}
+  oel('span','','接口地址',g)
+  let inpUrl=oel('input','','',g);inpUrl.value=apiCfg.apiUrl;inpUrl.placeholder='如 https://api.deepseek.com/v1/chat/completions（填根域名会自动补全）';inpUrl.onchange=e=>{apiCfg.apiUrl=e.target.value;saveApiCfg()}
+  oel('span','','模型名称',g)
+  let inpModel=oel('input','','',g);inpModel.value=apiCfg.model;inpModel.placeholder='如 deepseek-chat / gpt-4o-mini / qwen-plus';inpModel.onchange=e=>{apiCfg.model=e.target.value;saveApiCfg()}
+  oel('span','','API Key',g)
+  let inpKey=oel('input','','',g);inpKey.type='password';inpKey.value=apiCfg.apiKey;inpKey.placeholder='填写你自己的 API Key（绝不明文显示）';inpKey.onchange=e=>{apiCfg.apiKey=e.target.value;saveApiCfg()}
+  oel('span','','本机保存',g)
+  let remWrap=oel('div','','',g)
+  let remBtn=oel('button','smbtn',apiCfg.remember?'已勾选：仅在本机浏览器记住配置':'默认：仅本次打开有效（关页面即销毁）',remWrap)
+  remBtn.onclick=()=>{apiCfg.remember=!apiCfg.remember;saveApiCfg();renderOverlay()}
+  let clrBtn=oel('button','smbtn','一键清除本机 Key',remWrap);clrBtn.style.marginLeft='8px'
+  clrBtn.onclick=()=>{apiCfg.apiKey='';apiCfg.online=false;apiCfg.remember=false;saveApiCfg();renderOverlay()}
+  return
+ }
+
+ let body=oel('div','med-body','',sh),list=oel('div','med-list','',body)
+ for(let c of medKB.cards){
+  const isUn=profile.unlocked_cards.includes(c.id),isUnread=isUn&&!profile.read_cards.includes(c.id)
+  let b=oel('button','card-tab'+(selCardId===c.id?' sel':'')+(!isUn?' locked':''),'',list)
+  if(isUnread)oel('span','dot','',b)
+  oel('span','',c.id+' · '+(isUn?c.title:'待剧情解锁（可提前查阅）'),b)
+  b.onclick=()=>{selCardId=c.id;if(isUn&&!profile.read_cards.includes(c.id)){profile.read_cards.push(c.id);persist();draw()}renderOverlay()}
+ }
+ let main=oel('div','med-main','',body)
+ const card=medKB.cards.find(x=>x.id===selCardId)||medKB.cards[0],isUn=profile.unlocked_cards.includes(card.id)
+ oel('div','',medKB.meta.disclaimer,oel('div','sec warnbox','',main))
+ let sStory=oel('div','sec','',main)
+ oel('h4','',card.id+' · '+card.title+(isUn?'':'（尚未在当前剧情触发，你正在提前浏览科普）'),sStory)
+ oel('div','','【对应剧情】'+card.story,sStory)
+ oel('div','','【医学解释】'+card.explanation,sStory)
+ let sMan=oel('div','sec','',main)
+ oel('h4','','现实中可能出现的表现 & 日常照护注意事项',sMan)
+ let ul1=oel('ul','','',sMan);for(let m of card.manifestations)oel('li','','表现：'+m,ul1);for(let t of card.care_tips)oel('li','','照护：'+t,ul1)
+ let sMis=oel('div','sec warnbox','',main)
+ oel('h4','','需要注意的误区 & 权威参考资料',sMis)
+ let ul2=oel('ul','','',sMis);for(let m of card.misconceptions)oel('li','',m,ul2)
+ oel('div','','参考来源：'+card.references.join(' ｜ '),sMis)
+ let sAI=oel('div','sec','',main)
+ oel('h4','','医学科普问答（当前：'+(apiCfg.online&&apiCfg.apiKey?'在线 AI + 本地知识库护栏':'离线权威知识库检索')+'）',sAI)
+ oel('div','','点击推荐问题或输入你的疑问：',sAI)
+ let chips=oel('div','qchips','',sAI);for(let item of (card.qa||[])){let qb=oel('button','qchip',item.q,chips);qb.onclick=()=>askMedAI(item.q)}
+ let bar=oel('div','askbar','',sAI)
+ let inp=oel('input','','',bar);inp.placeholder='输入问题，例如：什么情况下需要去记忆门诊？母亲患病一定会遗传吗？'
+ inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')askMedAI(inp.value)}
+ let send=oel('button','smbtn active',aiBusy?'检索中…':'提问',bar);send.disabled=aiBusy;send.onclick=()=>askMedAI(inp.value)
+ if(chatHistory.length){
+  let clog=oel('div','chatlog','',sAI)
+  for(let m of chatHistory.slice(-8)){
+   let row=oel('div','msg '+(m.role==='user'?'u':'a'),m.text,clog)
+   if(m.sources&&m.sources.length){let sr=oel('div','','依据卡片：'+m.sources.join('、'),row);sr.style.fontSize='13px';sr.style.marginTop='6px';sr.style.color='#7a5c47'}
+  }
+ }
+ if(scrollChatBottom){scrollChatBottom=false;setTimeout(()=>{main.scrollTop=main.scrollHeight},0)}
+}
+
+function helpText(st,step){
+ const at=st.at,node=book[at],f=st.flags
+ if(at==='look'){
+  const items=[['cup','茶几上的水杯'],['kitchen','厨房电饭煲'],['note','卧室门边'],['shirt','阳台旧衬衣']]
+  const rem=items.filter(x=>!f[x[0]]).map(x=>x[1]),done=4-rem.length
+  if(done<3)return '等饭时看看屋里，还差'+('一二三'[2-done])+'处：'+rem.join('、')+'。'
+  if(rem.length)return '已经可以点下方「回去吃饭」，也可以再看看'+rem[0]+'。'
+  return '点下方的「回去吃饭」，去餐桌开饭。'
+ }
+ if(at==='news'||at==='news_retry'){
+  if(step<=1)return '在合照里找妈妈：找找谁没看镜头，正悄悄往旁边瞟。'
+  if(step===2)return '她在中间那一排靠左，正侧过头朝右边笑。'
+  return '第二排左起第三位就是年轻时的林秀兰（已为你标出）。'
+ }
+ if(at==='outside')return !f.voice?'可以点门右边的门铃进屋，也可以先看陈姨前几天的消息或看看走廊。':'点门右边的门铃进屋，也可以再看看信箱、门牌。'
+ if(at==='entry')return !f.voice?'可以先看看鞋柜上的蓝边钥匙碟，或直接打开鞋柜换鞋。':'点右下角的鞋柜换鞋进屋。'
+ if(at==='treasures'){
+  const items=[['badge','出入证'],['braid','辫子'],['postcard','明信片']],rem=items.filter(x=>!f[x[0]]).map(x=>x[1]),need=2-(3-rem.length)
+  if(need>0)return '在铁盒底层再挑'+(need===1?'一':'两')+'样看看：'+rem.join('、')+'。'
+ }
+ if(at==='desk')return '趁妈妈穿针，可以从线抽屉、账本、旧相册里选一样细看（只能选一样）。'
+ if(node.guide)return node.guide
+ if(node.hint)return node.hint
+ const opts=(node.options||[]).filter(o=>ok(o.if,f)).map(o=>o.label)
+ return opts.length?'当前可点：'+opts.join('、'):'点对话框继续往下读。'
+}
+
+function recordLine(st,q){
+ if(!Array.isArray(st.log))st.log=[]
+ const entry={role:q.role||'',text:q.text||''},last=st.log[st.log.length-1]
+ if(!last||last.role!==entry.role||last.text!==entry.text){st.log.push(entry);if(st.log.length>MAX_LOG)st.log.splice(0,st.log.length-MAX_LOG)}
+}
+
+function stepSfx(prev,next,chosen){
+ if(chosen)return chosen
+ if(prev.at!==next.at){
+  if(next.at==='look'){
+   const cnt=['cup','kitchen','note','shirt'].filter(k=>next.flags[k]).length
+   if(cnt===3&&!next.flags.look_bell){next.flags.look_bell=1;return 'bowls'}
+  }
+  if(book[next.at].sfx)return book[next.at].sfx
+ }
+ return null
+}
+
+function go(st,to){
+ st.at=to==='outcome'?assess(st.flags).end:to;st.idx=0
+ resolveState(st)
+}
+
+/* ---------- 五、 主舞台交互分发 act() 与 16:9 响应式绘制 draw() ---------- */
+function act(id){
+ if(activeSheet)return
+ let fx=null
+ if(id==='@menu'){stopAuto();if(showLog)showLog=false;else modal=!modal}
+ else if(id==='@med'){openMedSheet();return}
+ else if(id==='@archives'){openArchivesSheet('endings');return}
+ else if(id==='@rewind'){openArchivesSheet('flow');return}
+ else if(id==='@saves'){openSavesSheet();return}
+ else if(id==='@fast'){openFastSheet();return}
+ else if(id==='@reset'){openResetConfirm();return}
+ else if(id==='@auto'){autoPlay=!autoPlay;draw();if(autoPlay)scheduleAuto();else stopAuto();return}
+ else if(id==='@log'){stopAuto();showLog=true}
+ else if(id==='@log_close'){showLog=false}
+ else if(id==='@hint_mode'){alwaysHint=!alwaysHint}
+ else if(id==='@font'){largeText=!largeText}
+ else if(id==='@bgm-'){quiet=false;bgmVol=Math.max(0,bgmVol-10)}
+ else if(id==='@bgm+'){quiet=false;bgmVol=Math.min(100,bgmVol+10)}
+ else if(id==='@sfx-'){quiet=false;sfxVol=Math.max(0,sfxVol-10);fx='tap'}
+ else if(id==='@sfx+'){quiet=false;sfxVol=Math.min(100,sfxVol+10);fx='tap'}
+ else if(id==='@help'){stopAuto();helpStep++}
+ else if(id==='@sound'){quiet=!quiet;if(!quiet&&bgmVol<=0&&sfxVol<=0){bgmVol=35;sfxVol=55}}
+ else if(id==='@start'){stopAuto();s={version:8,at:'door',idx:0,flags:{},log:[],cp:{}};helpStep=0;modal=showLog=false;checkUnlocks('door')}
+ else if(id==='@resume'&&saved){stopAuto();s=JSON.parse(JSON.stringify(saved));helpStep=0;modal=showLog=false;checkUnlocks(s.at)}
+ else if(id==='@home'){stopAuto();s=null;modal=showLog=false;helpStep=0}
+ else if(id==='@full'){
+  const elDoc=document.documentElement
+  const req=elDoc.requestFullscreen||elDoc.webkitRequestFullscreen
+  const ex=document.exitFullscreen||document.webkitExitFullscreen
+  if(document.fullscreenElement||document.webkitFullscreenElement){
+   fullTip='';if(ex)ex.call(document)
+  }else if(req){
+   fullTip=''
+   Promise.resolve(req.call(elDoc)).then(()=>{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}).catch(()=>{fullTip='当前浏览器限制网页全屏：建议点右上角用 Safari / 系统浏览器打开，并横屏握持或「添加到主屏幕」即可全屏体验。';draw()})
+  }else{
+   fullTip='当前手机预览 / iOS 浏览器不支持网页按钮全屏：请点右上角「在 Safari / 浏览器中打开」并横屏握持，或点底部分享「添加到主屏幕」即可全屏运行。'
+  }
+ }else if(s){
+  let v=book[s.at]
+  if(s.at==='A'&&id==='read'){sound('paper');openLetterCeremony(true);return}
+  if(id==='@skip'&&v.skip){
+   stopAuto();let prev=JSON.parse(JSON.stringify(s));modal=showLog=false;go(s,v.skip);helpStep=0;checkUnlocks(s.at);fx=stepSfx(prev,s,null)
+  }else if(modal||showLog)return
+  else if(v.lines[s.idx]){
+   if(id!=='@next')return
+   hideToast()
+   let prev=JSON.parse(JSON.stringify(s))
+   if(!profile.seen.includes(lineKey(s)))profile.seen.push(lineKey(s))
+   recordLine(s,v.lines[s.idx]);s.idx++
+   if(s.idx>=v.lines.length){
+    lastLineTs=performance.now()
+    if(!v.options.length){go(s,v.to);checkUnlocks(s.at);fx=stepSfx(prev,s,null)}
+    if(!canFast(s))stopAuto()
+   }
+   helpStep=0
+  }else{
+   stopAuto()
+   if(performance.now()-lastLineTs<220)return
+   let o=v.options.find(a=>a.id===id&&ok(a.if,s.flags))
+   if(!o)return
+   let prev=JSON.parse(JSON.stringify(s))
+   Object.assign(s.flags,o.set||{})
+   if(CHOICE_ECHO[o.id])showChoiceEcho(CHOICE_ECHO[o.id])
+   if(o.to){go(s,o.to);checkUnlocks(s.at)}
+   fx=stepSfx(prev,s,o.sfx);helpStep=0
+  }
+ }
+ persist();sound(fx);draw()
+ if(autoPlay)scheduleAuto()
+}
+
+function el(tag,cl,t,parent=stage){let e=document.createElement(tag);e.className=cl;if(t)e.textContent=t;parent.appendChild(e);return e}
+function btn(t,id,p=stage,cl=''){let b=el('button',cl,t,p);b.onclick=()=>act(id);return b}
+function art(path,parent){let img=el('img','','',parent);img.src=files['art/'+path+'.png'];img.alt='';return img}
+
+function draw(){
+ let v=s&&book[s.at],src=v?v.bg:'art/bg/cover.png'
+ if(src!==old){pic.src=files[src];old=src}
+ stage.textContent=''
+ const W=game.offsetWidth,H=game.offsetHeight
+ const focus=v&&(v.options.some(o=>o.y>=78)||src.includes('resident')||src.includes('community')) ? .72 : .50
+ pic.style.objectPosition='50% '+focus*100+'%'
+ const z=Math.max(W/1280,H/720)
+ const rawX=x=>W/2+(x-50)*12.8*z,rawY=y=>(H-720*z)*focus+y*7.2*z
+ const px=x=>Math.max(46,Math.min(W-46,rawX(x)))+'px',py=y=>Math.max(56,Math.min(H-56,rawY(y)))+'px'
+ const unread=unreadMedCount()
+
+ if(!v){
+  /* 严格锁定 V0.7 主菜单五个按钮及原有布局 */
+  el('div','title','余忆');el('div','sub','六楼  ·  二单元  ·  602')
+  el('div','hook','三年没回家，门上的钥匙与她想亲口说的话')
+  let st=el('div','stack start')
+  btn('开始游戏','@start',st);btn('继续游戏','@resume',st).disabled=!saved
+  let mb=btn('医学知识','@med',st);mb.style.position='relative'
+  if(unread>0)el('span','badge','',mb)
+  btn(profile.collection.length?'回忆档案　'+profile.collection.length+'/4':'回忆档案','@archives',st)
+  btn('设置与说明','@menu',st)
+ }else{
+  for(let [k,x,y,w] of v.layer){
+   let im=art(k,stage);im.className='layer';Object.assign(im.style,{left:rawX(x)+'px',top:rawY(y)+'px',width:(w*12.8*z)+'px'})
+  }
+  let q=v.lines[s.idx]
+  if(q){
+   if(canFast(s)){
+    let rb=el('div','readbar'+(largeText?' big':''))
+    btn(autoPlay?'自动中':'自动','@auto',rb,'rpill'+(autoPlay?' on':''))
+    btn('快进','@fast',rb,'rpill')
+    btn('存读档','@saves',rb,'rpill')
+   }
+   let b=btn('','@next',stage,'say'+(q.face?' face':'')+(largeText?' big':''))
+   if(q.face)art('faces/'+q.face,b)
+   if(q.role)el('b','',q.role,b)
+   el('span','',q.text,b)
+  }else if(v.end){
+   const em=ENDINGS_META.find(x=>x.id===v.end)
+   let end=el('div','tint fill')
+   el('b','',v.hint,end)
+   if(em)el('small','',em.epilogue,end)
+   el('span','','余 忆　·　完',end)
+   btn('回看关键选择','@rewind',end)
+   btn('回忆档案（结局收藏 '+profile.collection.length+'/4）','@archives',end)
+   btn('查看医学知识','@med',end)
+   btn('回到标题','@home',end)
+  }else{
+   let banner=v.hint||''
+   if(helpStep>0)banner=helpText(s,helpStep)
+   else if(alwaysHint&&!banner)banner=helpText(s,1)
+   if(banner)el('div','hint'+(largeText?' big':''),banner)
+   let all=v.options.filter(o=>ok(o.if,s.flags)),mix=all.some(o=>o.x),st=null
+   for(let o of all){
+    if(o.x){
+     if(s.at==='A'&&o.id==='read'){let eb=btn('展开信纸',o.id,stage,'envspot');eb.style.left=px(o.x);eb.style.top=py(o.y);continue}
+     let icon=((s.at==='news'||s.at==='news_retry')&&o.id==='foundmom'&&helpStep>=3)?'inspect':o.icon
+     let b=btn('',o.id,stage,'obj');b.setAttribute('aria-label',o.label)
+     if(o.w&&o.h){b.style.left=rawX(o.x)+'px';b.style.top=rawY(o.y)+'px';b.style.width=(o.w*12.8*z)+'px';b.style.height=(o.h*7.2*z)+'px'}
+     else{b.style.left=px(o.x);b.style.top=py(o.y)}
+     if(icon!=='hidden')art('ui/'+icon,b)
+    }else{
+     if(!st)st=el('div','opt stack'+(mix?' mixed':'')+(s.at==='outside'?' voice':''))
+     btn(o.label,o.id,st)
+    }
+   }
+   btn('提示','@help',stage,'help')
+  }
+  let mbtn=btn('医学知识','@med',stage,'medbtn')
+  if(unread>0)el('span','badge','',mbtn)
+  btn('菜单','@menu',stage,'menu')
+ }
+ el('span','credit','部分 AI 生成')
+ if(showLog){
+  let card=el('div','stack','',el('div','dialog fill'))
+  el('b','','最近对白',card)
+  let box=el('div','logbox'+(largeText?' big':''),'',card)
+  let list=(s&&Array.isArray(s.log))?s.log.slice(-12):[]
+  if(!list.length)el('div','','暂无已读对白。',box)
+  else for(let item of list){let row=el('div','','',box);if(item.role)el('b','',item.role+'：',row);el('span','',item.text,row)}
+  btn('返回','@log_close',card,'fullbtn')
+  setTimeout(()=>{box.scrollTop=box.scrollHeight},0)
+ }else if(modal){
+  let bv=quiet?0:bgmVol,sv=quiet?0:sfxVol
+  let card=el('div','stack','',el('div','dialog fill'))
+  el('b','','设置与说明',card)
+  el('div','','组长/程序与交互：占德龄 ｜ 原创剧本与焦躁值构想：姚诗语 ｜ 美术制作：杜紫云（部分 AI 辅助，故事虚构，不能用于诊断）',card)
+
+  let r1=el('div','row','',card),v1=el('div','vol','',r1)
+  el('span','lbl','配乐音量',v1);btn('－','@bgm-',v1);el('span','val',bv>0?bv+'%':'关',v1);btn('＋','@bgm+',v1)
+  btn(quiet?'全部静音：开':'全部静音：关','@sound',r1,'colbtn')
+
+  let r2=el('div','row','',card),v2=el('div','vol','',r2)
+  el('span','lbl','动作声音',v2);btn('－','@sfx-',v2);el('span','val',sv>0?sv+'%':'关',v2);btn('＋','@sfx+',v2)
+  btn(largeText?'对白字号：大字':'对白字号：标准','@font',r2,'colbtn')
+
+  let r3=el('div','row','',card)
+  btn(alwaysHint?'探索提示：一直打开':'探索提示：按需查看','@hint_mode',r3,'colbtn')
+  btn('存档与读档','@saves',r3,'colbtn')
+  btn((document.fullscreenElement||document.webkitFullscreenElement)?'退出全屏':'切换全屏','@full',r3,'colbtn')
+  if(fullTip){let ft=el('div','',fullTip,card);ft.style.fontSize='16px';ft.style.color='#8c4b32'}
+
+  let r4=el('div','row','',card)
+  btn('回忆档案 '+profile.collection.length+'/4','@archives',r4,'colbtn')
+  btn('抉择回溯','@rewind',r4,'colbtn')
+  btn('清空所有进度','@reset',r4,'colbtn danger')
+
+  if(s){
+   let r5=el('div','row','',card)
+   btn('最近对白','@log',r5,'colbtn')
+   if(canFast(s))btn('对白快进','@fast',r5,'colbtn')
+   if(v&&v.skip)btn('略过这段','@skip',r5,'colbtn')
+   let r6=el('div','row','',card)
+   btn('从头开始','@start',r6,'colbtn')
+   btn('回到标题','@home',r6,'colbtn')
+  }
+  el('div','','快捷键：空格/回车 下一句 ｜ A 自动播放 ｜ F 快进 ｜ S 存读档 ｜ L 最近对白 ｜ M 医学知识 ｜ H 回忆档案 ｜ Esc 菜单',card)
+  btn('返回游戏','@menu',card,'fullbtn')
+ }
+}
+window.onkeydown=e=>{
+ if(e.repeat)return
+ const tag=(document.activeElement&&document.activeElement.tagName||'').toUpperCase()
+ if(tag==='INPUT'||tag==='TEXTAREA')return
+ const k=e.key.toLowerCase()
+ if(activeSheet){if(e.key==='Escape')closeOverlay();return}
+ if(e.key==='Escape'){if(showLog)act('@log_close');else act('@menu');return}
+ if(e.key===' '||e.key==='Enter'){
+  e.preventDefault()
+  if(!modal&&!showLog&&s&&book[s.at].lines[s.idx])act('@next')
+  return
+ }
+ if(modal||showLog)return
+ if(k==='m'){act('@med');return}
+ if(k==='h'){act('@archives');return}
+ if(k==='s'){act('@saves');return}
+ if(s&&k==='l'){act('@log');return}
+ if(s&&k==='a'&&canFast(s)){act('@auto');return}
+ if(s&&k==='f'&&canFast(s)){act('@fast');return}
+}
+draw()
+</script></html>
