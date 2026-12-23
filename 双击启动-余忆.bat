@@ -1,16 +1,20 @@
 @echo off
-chcp 65001 >nul
 cd /d "%~dp0"
-echo 正在启动《余忆》V0.7（自动适配本机环境）...
 where python >nul 2>&1
 if %errorlevel%==0 (
-    python main.py
+    python -u main.py
+    if errorlevel 1 pause
+    goto :eof
+)
+where py >nul 2>&1
+if %errorlevel%==0 (
+    py -3 -u main.py
+    if errorlevel 1 pause
     goto :eof
 )
 if exist "mobile\余忆-手机横屏版.html" (
-    echo 未检测到 Python，直接用系统浏览器启动离线单文件版...
     start "" "mobile\余忆-手机横屏版.html"
-) else (
-    echo 未找到 Python 或离线页面，请用 PyCharm 运行 main.py。
-    pause
+    goto :eof
 )
+echo Python not found. Please install Python 3 or run main.py in PyCharm.
+pause

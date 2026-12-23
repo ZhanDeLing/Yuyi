@@ -20,9 +20,11 @@ def _launch_browser_fallback():
     import webbrowser
     import phone as phone_srv
 
-    html = ROOT / 'mobile' / '余忆-手机横屏版.html'
+    html = ROOT / 'index.html'
     if not html.is_file():
-        print('正在从本地模板生成离线游戏页面，请稍候……')
+        html = ROOT / 'mobile' / '余忆-手机横屏版.html'
+    if not html.is_file():
+        print('正在从本地模板生成离线游戏页面，请稍候……', flush=True)
         import subprocess
         subprocess.run([sys.executable, str(ROOT / 'mobile' / 'rebuild.py')], check=True)
 
@@ -30,14 +32,17 @@ def _launch_browser_fallback():
     server = phone_srv.create_server('127.0.0.1', preferred_port, html_path=html, quiet=True)
     port = server.server_address[1]
     url = f'http://127.0.0.1:{port}/'
-    print('检测到当前 Python 未安装 PyQt5，已自动切换为【零依赖本地浏览器桌面模式】。')
+    print('==================================================', flush=True)
+    print('  《余忆》已启动（零依赖本地浏览器桌面模式）', flush=True)
+    print('==================================================', flush=True)
     if port != preferred_port:
-        print(f'提示：固定端口 {preferred_port} 已被占用，已临时切换至端口 {port}（浏览器本地存档按端口隔离）。')
+        print(f'提示：固定端口 {preferred_port} 已被占用，已临时切换至端口 {port}（浏览器本地存档按端口隔离）。', flush=True)
     opened = webbrowser.open(url)
     if opened:
-        print(f'已尝试打开浏览器：{url}（按 F11 可全屏；如未自动弹出请手动复制地址到浏览器；按 Ctrl+C 结束运行）')
+        print(f'已自动打开浏览器：{url}', flush=True)
+        print('按 F11 可全屏；如未弹出请手动复制上方网址到浏览器。关闭本窗口即可退出游戏。', flush=True)
     else:
-        print(f'未能自动拉起系统浏览器，请手动在浏览器地址栏打开：{url}（按 Ctrl+C 结束运行）')
+        print(f'未能自动拉起浏览器，请手动在浏览器地址栏打开：{url}', flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
