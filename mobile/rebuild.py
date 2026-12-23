@@ -19,7 +19,9 @@ import sys
 
 here = Path(__file__).resolve().parent
 game = here.parent / 'game'
+sys.path.insert(0, str(here))
 sys.path.insert(0, str(game / 'python-packages'))
+from assemble import assemble_template
 import yuyi_core as core
 
 book = json.loads((game / 'book.json').read_text(encoding='utf8'))
@@ -76,8 +78,8 @@ for scene in book.values():
 for key in paths - assets.keys():
     assets[key] = url(game / key, 'audio/mpeg' if key.endswith('.mp3') else 'image/png')
 
-# 4. 将字体、剧情 JSON、医学知识库 JSON 和媒体字典注入 template.html 占位符
-template = (here / 'template.html').read_text(encoding='utf8')
+# 4. 从 mobile/src/ 拼装最新模板，再注入字体、剧情 JSON、医学知识库 JSON 和媒体字典
+template = assemble_template(write_cache=True)
 text = (
     template
     .replace('FONT_URL', url(game / 'song.otf', 'font/otf'))

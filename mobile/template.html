@@ -2,6 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><title>余忆</title>
 <style>
+/* 《余忆》网页/手机版样式层（View - CSS）：纸张色调、4 档响应式字号与 3D 拆信动画 */
 @font-face{font-family:song;src:url(FONT_URL)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 body{margin:0;background:#f9eddf;overflow:hidden;color:#44332a;font:28px song,"Songti SC","SimSun","Noto Serif CJK SC",serif}
@@ -144,6 +145,7 @@ body.compact-ui .med-list{width:295px}
 </style>
 <div id="game"><img id="pic" alt=""><main id="stage"></main><div id="toast-layer"></div><div id="echo-layer"></div><div id="overlay"></div></div>
 <script>
+/* 《余忆》网页/手机版状态层（Model & ViewModel）：剧情数据、存读档、多结局判定、音频与快进 */
 /* ============================================================================
  * 《余忆》V0.7+ 完整 Demo 手机/浏览器离线单文件版核心脚本
  * 严格锁定 V0.7 原版主菜单（5 按钮）、医学知识与照护助手（MK01-MK08 + 双模 AI）、3D 信封动画；
@@ -406,6 +408,7 @@ function fastRun(mode){
 
 /* ---------- 三、 锁定 V0.7 原版医学知识检索与在线双模 AI ---------- */
 const STOP_PHRASES=['怎么办','怎么样','怎么','如何','为什么','为啥','什么情况','什么','老人','老年人','妈妈','母亲','爸爸','父母','家人','家属','患者','应该','可以','能否','需要','请问','一下','是不是','有没有','怎么处理','学习']
+/* 《余忆》网页/手机版医学检索与 AI 服务层（Service）：离线双字检索 + 可选在线兼容 API */
 function bigrams(t){
  const c=(t||'').toLowerCase().replace(/[\s，。？！、：；“”‘’「」『』（）()【】《》·\-—,.?!:;]/g,'')
  if(c.length<=1)return c?new Set([c]):new Set()
@@ -502,6 +505,7 @@ async function askMedAI(query){
 }
 
 /* ---------- 四、 顶层弹窗打开与渲染（医学知识 / 回忆档案3页签 / 存读档 / 快进 / 信封3D动画） ---------- */
+/* 《余忆》网页/手机版弹窗视图层（View - Overlays）：医学知识、回忆档案、多槽位存档、3D 拆信 */
 function openMedSheet(cardId){
  stopAuto();modal=false;showLog=false;activeSheet='med'
  if(cardId)selCardId=cardId
@@ -944,7 +948,7 @@ function renderOverlay(){
  }
  if(scrollChatBottom){scrollChatBottom=false;setTimeout(()=>{main.scrollTop=main.scrollHeight},0)}
 }
-
+/* 《余忆》网页/手机版主舞台与交互层（View - Stage）：标题页、对白、探索热点、快捷键与启动 */
 function helpText(st,step){
  const at=st.at,node=book[at],f=st.flags
  if(at==='look'){
