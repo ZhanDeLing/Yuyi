@@ -800,8 +800,15 @@ class StudioHandler(BaseHTTPRequestHandler):
         if parsed.path == "/api/sync":
             logs = []
             try:
+                bp = ROOT / "mobile" / "build_pages.py"
+                if bp.is_file():
+                    r0 = subprocess.run([sys.executable, str(bp)], capture_output=True, text=True)
+                    logs.append("[更新在线入口 index.html] " + (r0.stdout.strip() or r0.stderr.strip()))
+                    if r0.returncode != 0:
+                        self._json({"ok": False, "log": "\n".join(logs)})
+                        return
                 r1 = subprocess.run([sys.executable, str(ROOT / "mobile" / "rebuild.py")], capture_output=True, text=True)
-                logs.append("[打包网页版] " + (r1.stdout.strip() or r1.stderr.strip()))
+                logs.append("[打包离线单文件] " + (r1.stdout.strip() or r1.stderr.strip()))
                 if r1.returncode != 0:
                     self._json({"ok": False, "log": "\n".join(logs)})
                     return
