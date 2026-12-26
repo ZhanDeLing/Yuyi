@@ -1,32 +1,38 @@
-《余忆》V0.7 完整 Demo — 本地运行与测试说明
+《余忆》V0.9.0 正式版 — 本地运行与测试说明
 ================================================================
 本作品为《数据科学与人工智能》课程结课实践项目（部分 AI 生成）。
-组长/程序与交互：占德龄（成员 B） ｜ 原创剧本与焦躁值构想：姚诗语（成员 A） ｜ 美术制作：杜紫云（成员 C）
+组长/程序与测试：占德龄（成员 B） ｜ 原创剧本与焦躁值构想：姚诗语（成员 A） ｜ 美术统筹：杜紫云（成员 C）
 角色及情节均为虚构，内置医学知识仅供健康科普与课堂交流，不能用于临床诊断。
 
+在线试玩：https://zhandeling.github.io/Yuyi/
+GitHub：https://github.com/ZhanDeLing/Yuyi
+Gitee ：https://gitee.com/zhandeling/yuyi
+
 一、最快运行方式（推荐机房/评审电脑）
-1. 完整解压本压缩包到短路径（如 D:\Yuyi），不要在压缩包内直接双击运行。
-2. 电脑运行 Python：在 Yuyi 目录打开终端或 PyCharm，运行：
-      python main.py
+1. 完整解压本压缩包到短路径（如 D:\余忆-V0.9.0），不要在压缩包内直接双击运行。
+2. 直接双击 `双击启动-余忆.bat`（或在终端/PyCharm 运行 `python main.py`）：
    - 若本机已安装 PyQt5（见 requirements.txt），自动启动原生 PyQt5 桌面窗口；
-   - 若机房电脑未安装 PyQt5 且无外网，自动无缝切换为【零依赖本地浏览器桌面模式】，用系统浏览器打开完整离线游戏，绝不报错退出。
-3. 也可直接双击 `mobile\余忆-手机横屏版.html`（离线单文件，断网可用），或在手机浏览器中打开试玩。
+   - 若机房电脑未安装 PyQt5 且无外网，自动无缝切换为【零依赖本地浏览器桌面模式】，直接加载根目录 `index.html` 与 `game/`，秒开且绝不报错退出。
 
-二、使用 Ren'Py 主引擎运行
-- 使用 Ren'Py 8.6.2 Launcher，将项目目录指向 Yuyi 的上一级文件夹，选中 Yuyi 启动即可。
-- 正式演出入口为 `game/script.rpy`，与 `main.py` 共用同一套剧情数据 `game/book.json`、医学知识库 `game/medical_kb.json` 及核心状态机 `game/python-packages/yuyi_core.py`。
+二、使用 Ren'Py 8.6.2 主引擎运行
+- 使用 Ren'Py 8.6.2 Launcher，将项目目录指向本文件夹的上一级目录，选中本目录启动即可。
+- 正式演出入口为 `game/script.rpy`（界面已拆分为 `yy_state.rpy`、`yy_styles.rpy` 及 `screen_*.rpy`），与 `main.py` 共用同一套剧情数据 `game/book.json`、医学知识库 `game/medical_kb.json` 及核心状态机 `game/python-packages/yuyi_core.py`。
 
-三、局域网手机联机试玩（可选）
-- 在 Yuyi 目录运行 `python phone.py`，手机与电脑连同一 Wi-Fi，访问终端输出的局域网地址（端口 8026），演示后按 Ctrl+C 停止。
+三、局域网手机试玩 / 离线单文件版（可选）
+- 局域网真机：运行 `python phone.py`，手机与电脑连同一 Wi-Fi，访问终端输出的局域网地址（端口 8026），演示后按 Ctrl+C 停止。
+- 断网离线单文件：运行 `python mobile/rebuild.py` 可生成 `mobile\余忆-手机横屏版.html`。
 
-四、核心功能与快捷操作
-- 快捷键：空格/回车 下一句 ｜ A 自动播放 ｜ F 快进 ｜ S 存读档 ｜ L 最近对白 ｜ M 医学知识 ｜ H 回忆档案 ｜ Esc 设置与说明
+四、团队零代码协作工具
+- 双击 `双击打开可视化素材工具.bat` 可在浏览器内修改 206 节点台词、替换插画/UI/配乐，并自动备份与一键同步三端。
+- 双击 `双击更新配乐与音效.bat` 可批量同步新配乐与音效。
+
+五、核心功能与快捷操作
+- 快捷键：空格/回车 下一句 ｜ A 自动播放（遇互动自动暂停、回对白自动续播） ｜ F 快进 ｜ S 存读档 ｜ L 最近对白 ｜ M 医学知识 ｜ H 回忆档案 ｜ Esc 设置与说明 ｜ F11 全屏
 - 回忆档案（唯一结局收藏入口）：含「结局收藏 0/4」「抉择流程图与回溯（9 节点纯净还原）」「旧物与信件原件（含 3D 拆信动画重温）」。
-- 医学知识与照护助手：内置 MK01–MK08 八张基于 WHO/NIA/CDC/NICE 等权威资料整理的科普卡片，支持本地离线检索问答，并支持用户自行填入 OpenAI 兼容 API（断网自动回退本地库，不含开发者个人密钥）。
+- 医学知识与照护助手：内置 MK01–MK08 八张权威科普卡片（WHO/NIA/CDC/Alzheimer's Association/NICE NG97），支持本地离线检索问答，并支持用户自行填入 DeepSeek/通义千问/智谱/Kimi/OpenAI 兼容 API（断网自动回退本地库，不含开发者个人密钥）。
 
-五、自动化回归测试
-在 Yuyi 目录运行：
+六、自动化回归测试
+在项目根目录运行：
     python tests/routes.py
 预期输出：
-    OK 4 endings reachable: ['A', 'B', 'C', 'D'] | 9 checkpoints: 9 | 8 med cards: ['MK01'...'MK08']
-修改 template.html 或 book.json 后，可运行 `python mobile/rebuild.py` 同步重新生成离线单文件 HTML。
+    OK 4 endings reachable: ['A', 'B', 'C', 'D'] | 9 checkpoints: 9 | 8 med cards: ['MK01'...'MK08'] | preset routes visited 194/206 nodes | HTML/Python parity OK

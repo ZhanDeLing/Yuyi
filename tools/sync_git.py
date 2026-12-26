@@ -17,7 +17,7 @@ def main():
 
     print("\n=== 2/4 提交本地最新改动 ===")
     run(["git", "add", "."])
-    subprocess.run(["git", "commit", "-m", "Sync Yuyi V0.8.8 updates"], cwd=str(ROOT))
+    subprocess.run(["git", "commit", "-m", "Sync Yuyi V0.9.0 updates"], cwd=str(ROOT))
 
     print("\n=== 3/4 推送到 Gitee（国内直连） ===")
     rc_gitee = run(["git", "push", "-u", "gitee", "main"])
