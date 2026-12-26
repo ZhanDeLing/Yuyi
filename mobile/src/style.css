@@ -1,0 +1,140 @@
+/* 《余忆》网页/手机版样式层（View - CSS）：纸张色调、4 档响应式字号与 3D 拆信动画 */
+@font-face{font-family:song;src:url(FONT_URL)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+body{margin:0;background:#f9eddf;overflow:hidden;color:#44332a;font:28px song,"Songti SC","SimSun","Noto Serif CJK SC",serif}
+#game{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden}
+#pic,#stage,.fill{position:absolute;left:0;top:0;width:100%;height:100%}
+#pic{pointer-events:none;object-fit:cover}
+button{display:block;font:inherit;color:inherit;cursor:pointer;border:1.8px solid #675243;background:rgba(255,245,234,.96);border-radius:18px;height:56px;padding:0 22px}
+button:active{background-color:#e9d7c5}button:disabled{opacity:.46}img{pointer-events:none}
+#stage>*{position:absolute}
+.title{font-size:106px;left:11%;top:72px;letter-spacing:.18em}
+.sub{left:11.4%;top:222px;font-size:24px;letter-spacing:2px}
+.hook{left:11.4%;top:262px;font-size:20px;color:#6b5344}
+.stack{display:flex;flex-direction:column;gap:10px}
+.start{left:11.4%;top:308px;width:270px}
+.credit{font-size:18px;top:13px;left:24px;padding:2px 11px;background:#fff6e9d9;border-radius:10px}
+.menu{right:22px;top:14px;font-size:21px;height:48px;padding:0 16px}
+.medbtn{right:108px;top:14px;font-size:21px;height:48px;padding:0 16px}
+.help{right:234px;top:14px;font-size:21px;height:48px;padding:0 16px}
+.badge{position:absolute;right:5px;top:5px;width:9px;height:9px;border-radius:50%;background:#965b44;box-shadow:0 0 0 1.5px #fff5ea;pointer-events:none}
+#toast-layer{position:absolute;top:68px;right:22px;padding:6px 14px;border-radius:14px;background:rgba(255,246,235,.94);border:1.3px solid #967b66;color:#5c4536;font-size:17px;font-family:"Songti SC","SimSun",song,serif;box-shadow:0 3px 10px rgba(70,50,35,.10);cursor:pointer;z-index:15;opacity:0;transform:translateY(-5px);transition:opacity .38s ease,transform .38s ease;pointer-events:none}
+#toast-layer.show{opacity:1;transform:translateY(0);pointer-events:auto}
+#echo-layer{position:absolute;top:54px;left:24px;padding:5px 13px;border-radius:12px;background:rgba(255,247,238,.90);border:1.2px solid #a88f7a;color:#6a4c39;font-size:15px;font-family:"Songti SC","SimSun",song,serif;z-index:14;opacity:0;transform:translateY(-4px);transition:opacity .35s ease,transform .35s ease;pointer-events:none}
+#echo-layer.show{opacity:1;transform:translateY(0)}
+.say{bottom:20px;left:8.75%;width:82.5%;height:142px;padding:10px 70px 10px 42px;border-radius:32px;border:2px solid #473a30;text-align:left;background:#fdf2e8fa;display:flex;flex-direction:column;justify-content:center;line-height:1.32;font-size:29px}
+.say.big{font-size:33px;height:150px}
+.say.face{padding-left:195px}
+.say img{position:absolute;left:15px;bottom:7px;width:154px;height:154px}
+.say b{font-size:24px;color:#8c5037;margin-bottom:4px}.say.big b{font-size:26px}.say:after{content:"▼";position:absolute;right:27px;bottom:23px;font-size:19px}
+/* 对白框右上外沿轻量阅读胶囊栏（探索/选项页自动隐退，不挡画面） */
+.readbar{right:8.8%;bottom:168px;display:flex;gap:6px;z-index:8}
+.readbar.big{bottom:176px}
+.rpill{height:30px;padding:0 11px;font-size:15px;border-radius:12px;border:1.2px solid #8a725f;background:rgba(255,247,238,.86);color:#5c4536;font-family:"Songti SC","SimSun",song,serif}
+.rpill.on{background:#604737;color:#fff8ee;border-color:#4b3629}
+.hint{top:14px;left:50%;transform:translateX(-50%);max-width:60%;text-align:center;border-radius:18px;background:#fff6ecf2;border:1.4px solid #7c6453;font-size:21px;padding:7px 18px;line-height:1.35}
+.hint.big{font-size:24px}
+.opt{width:546px;left:50%;top:59%;transform:translate(-50%,-50%)}
+.opt.mixed{top:90%;width:390px}.opt.voice{left:71%}
+.obj{transform:translate(-50%,-50%);width:94px;height:94px;background:transparent;border:none;padding:0;border-radius:14px}
+.obj img{width:78px;height:78px;vertical-align:middle}.obj:active img{transform:scale(.90)}
+.envspot{transform:translate(-50%,-50%);width:154px;height:112px;border-radius:14px;border:2px dashed rgba(130,82,52,.72);background:rgba(255,246,232,.46);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:19px;color:#5a3e2e;animation:pulseEnv 2s infinite}
+@keyframes pulseEnv{0%,100%{box-shadow:0 0 0 0 rgba(144,86,60,.32)}50%{box-shadow:0 0 0 10px rgba(144,86,60,0)}}
+.tint{background:#fff4e7e2;display:flex;justify-content:center;align-items:center;flex-direction:column;font-size:25px;gap:12px;padding:24px}
+.tint b{font-size:52px;margin-bottom:4px}.tint small{font-size:20px;color:#6e5341;max-width:740px;text-align:center}.tint button{width:410px;height:50px}
+.dialog{background:#2c211966;display:flex;justify-content:center;align-items:center;z-index:20}
+.dialog>div{width:810px;max-width:92%;max-height:92%;background:#fff4e9;padding:18px 34px;border-radius:26px;text-align:center;font-size:21px;overflow-y:auto}
+.dialog button{height:44px;font-size:20px;padding:0 14px}
+.row{display:flex;gap:10px;justify-content:center;align-items:center;width:100%}
+.vol{display:flex;align-items:center;gap:8px;flex:1.25;justify-content:flex-start}
+.vol span.lbl{width:98px;text-align:left;font-size:20px}
+.vol span.val{width:70px;text-align:center;font-size:20px}
+.vol button{width:52px;padding:0}
+.colbtn{flex:1}
+.fullbtn{width:100%}
+.danger{color:#9a3c2f;border-color:#b56b5e}
+.logbox{text-align:left;max-height:420px;overflow-y:auto;padding:8px 12px;margin:6px 0;border-radius:14px;background:#faefe2;display:flex;flex-direction:column;gap:10px;font-size:22px;line-height:1.38}
+.logbox.big{font-size:25px}
+.logbox b{color:#8c5037;margin-right:6px}
+.layer{transform:translate(-50%,-50%)}
+
+:root{--fs-title:22px;--fs-sub:18px;--fs-body:17px;--fs-btn:16px;--btn-h:42px}
+body.compact-ui{--fs-title:26px;--fs-sub:22px;--fs-body:21px;--fs-btn:20px;--btn-h:50px}
+/* 顶层独立覆盖层（放在 #game 内部，随手机横屏旋转自动保持横屏双栏排版，统一四级字号与安全区避让） */
+#overlay{position:absolute;inset:0;z-index:99;display:none;background:rgba(38,26,18,.62);justify-content:center;align-items:center;padding:18px max(24px,env(safe-area-inset-right)) 18px max(24px,env(safe-area-inset-left));font-family:"Songti SC","SimSun","NSimSun","Noto Serif CJK SC",song,serif;user-select:text;-webkit-user-select:text}
+#overlay.open{display:flex}
+.sheet{width:min(1080px,94%);height:min(660px,92%);background:#fff7ee;border:2px solid #6b5343;border-radius:22px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.28)}
+.sheet-hd{display:flex;align-items:center;justify-content:space-between;padding:11px 18px;background:#f4e6d6;border-bottom:1.5px solid #d9c4ae;gap:10px;flex-wrap:wrap}
+.sheet-hd b{font-size:var(--fs-title);color:#463226}
+.sheet-hd .tabs{display:flex;gap:8px;flex-wrap:wrap}
+.smbtn{height:var(--btn-h);padding:0 15px;font-size:var(--fs-btn);border-radius:12px;border:1.4px solid #785f4e;background:#fff9f2;display:inline-flex;align-items:center;justify-content:center}
+.smbtn.active{background:#5d4435;color:#fff8ee}
+.med-body{flex:1;display:flex;overflow:hidden}
+.med-list{width:265px;border-right:1.5px solid #e2d0bd;overflow-y:auto;padding:10px;background:#fbf0e3;display:flex;flex-direction:column;gap:8px;flex-shrink:0}
+body.compact-ui .med-list{width:295px}
+.card-tab{text-align:left;height:auto;padding:10px 12px;border-radius:12px;font-size:var(--fs-btn);line-height:1.38;background:#fff9f1;border:1.3px solid #cbb59f;position:relative}
+.card-tab.sel{background:#604737;color:#fff8ee;border-color:#4b3629}
+.card-tab.locked{opacity:.58;border-style:dashed}
+.card-tab .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#965b44;margin-right:6px}
+.med-main{flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:14px;font-size:var(--fs-body);line-height:1.65;color:#3d2d23}
+.sec{background:#fffdf9;border:1.2px solid #e5d4c2;border-radius:14px;padding:12px 15px;font-size:var(--fs-body)}
+.sec h4{margin:0 0 6px 0;font-size:var(--fs-sub);color:#8c4b32}
+.sec ul{margin:4px 0 0 18px;padding:0}
+.sec li{margin-bottom:4px}
+.warnbox{background:#fdf0ea;border-color:#d8a392}
+.qchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.qchip{height:auto;padding:8px 13px;font-size:var(--fs-btn);border-radius:14px;background:#f7eadb;border:1.2px solid #b89f88;text-align:left;line-height:1.38}
+.chatlog{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.msg{padding:10px 13px;border-radius:13px;font-size:var(--fs-body);line-height:1.6;white-space:pre-wrap}
+.msg.u{align-self:flex-end;background:#604737;color:#fff8ef;max-width:86%}
+.msg.a{align-self:flex-start;background:#f5e9da;border:1px solid #d7c2ac;color:#3b2c22;max-width:96%}
+.askbar{display:flex;gap:8px;margin-top:8px}
+.askbar input,.cfggrid input{flex:1;height:var(--btn-h);padding:0 12px;border-radius:11px;border:1.4px solid #8c7360;background:#fff;font-size:var(--fs-body);font-family:inherit;color:#33251d;user-select:text;-webkit-user-select:text}
+.cfggrid{display:grid;grid-template-columns:120px 1fr;gap:8px 10px;align-items:center;font-size:var(--fs-body);margin-top:8px}
+
+/* 回忆档案：结局收藏拍立得网格 + 《底特律》式抉择树流程图 + 多槽位存读档 */
+.end-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.end-card{background:#fffdf8;border:1.5px solid #cbb49a;border-radius:12px;padding:10px;cursor:pointer;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 12px rgba(85,60,40,.08);transition:transform .2s}
+.end-card:hover{transform:translateY(-2px)}
+.end-pic{position:relative;width:100%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#dfd2c2}
+.end-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.end-card.locked .end-pic img{filter:blur(16px) grayscale(.75);opacity:.38;transform:scale(1.08)}
+.end-mask{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#4f3b2e;gap:4px;font-size:18px;letter-spacing:2px;background:rgba(247,237,224,.32)}
+.end-detail-img{width:min(700px,100%);aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:6px solid #fffdf7;box-shadow:0 6px 20px rgba(60,40,25,.16);align-self:center}
+.meter-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.meter{background:#fbf2e7;border:1.2px solid #dfcbb6;border-radius:12px;padding:10px 12px}
+.meter-hd{display:flex;justify-content:space-between;font-size:15px;color:#5a4132;margin-bottom:6px}
+.meter-bar{height:8px;border-radius:5px;background:#e8d7c5;overflow:hidden}
+.meter-fill{height:100%;background:#8c5840;border-radius:5px;transition:width .35s ease}
+.flow-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.flow-node{background:#fffdf9;border:1.4px solid #c9b098;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:5px;text-align:left;height:auto}
+.flow-node.reach{border-color:#7d553f;background:#fff8ee}
+.flow-node.miss{opacity:.52;border-style:dashed;cursor:default}
+.flow-node small{font-size:13px;color:#8c5b40}
+.save-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.save-tile{background:#fffdf9;border:1.4px solid #d4bea8;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.save-prev{width:100%;aspect-ratio:16/9;border-radius:8px;object-fit:cover;background:#e5d8c8}
+/* 信封开启、信纸抽拉展开与关闭动画专用样式（锁定 V0.7 原版，使用百分比适配 #game 逻辑横屏画布） */
+.env-stage{width:min(760px,92%);max-height:92%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.envelope-box{width:min(470px,84%);height:280px;background:linear-gradient(165deg,#edd6b8,#e1c39d);border:2px solid #856548;border-radius:10px;position:relative;box-shadow:0 16px 36px rgba(0,0,0,.32);cursor:pointer;perspective:900px;transition:transform .45s ease,opacity .4s ease}
+.envelope-box:hover{transform:translateY(-3px)}
+.env-flap{position:absolute;left:-2px;top:-2px;right:-2px;height:142px;background:linear-gradient(180deg,#d8b78e,#e6cba8);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform .52s cubic-bezier(.4,0,.2,1);z-index:4;border-top:2px solid #856548}
+.envelope-box.opening .env-flap{transform:rotateX(180deg);z-index:1}
+.env-pocket{position:absolute;inset:0;border-radius:8px;z-index:3;pointer-events:none;background:linear-gradient(15deg,rgba(133,101,72,.14) 0%,transparent 48%),linear-gradient(345deg,rgba(133,101,72,.14) 0%,transparent 48%)}
+.env-stamp{position:absolute;right:24px;top:24px;width:54px;height:64px;background:#f8efe2;border:2px dotted #9b7d61;transform:rotate(5deg);display:flex;align-items:center;justify-content:center;font-size:13px;color:#7c5b43;z-index:3;box-shadow:2px 3px 6px rgba(0,0,0,.12)}
+.env-addr{position:absolute;left:32px;top:92px;z-index:3;color:#4b382b;text-align:left}
+.env-addr .to{font-size:30px;letter-spacing:4px;font-family:song,serif;margin-bottom:10px}
+.env-addr .pencil{font-size:15px;color:#6e6258;font-style:italic;border-bottom:1px dashed #9e8872;padding-bottom:3px}
+.env-tip{margin-top:16px;padding:7px 18px;border-radius:16px;background:#fff6eadb;color:#493629;font-size:17px}
+.rising-sheet{position:absolute;left:7%;width:86%;height:230px;top:26px;background:#fffaf0;border:1px solid #c9b298;z-index:2;transition:transform .58s cubic-bezier(.22,1,.36,1);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.envelope-box.opening .rising-sheet{transform:translateY(-135px)}
+.letter-paper{width:min(700px,92%);max-height:88%;background:#fffbf2;background-image:repeating-linear-gradient(transparent,transparent 35px,#eadbc8 35px,#eadbc8 36px);border:2px solid #8a6d53;border-radius:14px;padding:26px 32px 22px;box-shadow:0 18px 46px rgba(0,0,0,.35);overflow-y:auto;color:#3c2d23;font-size:19px;line-height:36px;animation:unfoldPaper .48s cubic-bezier(.22,1,.36,1) forwards;transform-origin:top center}
+.letter-paper.big{font-size:22px}
+.letter-paper.closing{animation:foldPaper .34s ease forwards}
+@keyframes unfoldPaper{0%{opacity:0;transform:scaleY(.35) translateY(40px)}100%{opacity:1;transform:scaleY(1) translateY(0)}}
+@keyframes foldPaper{0%{opacity:1;transform:scaleY(1)}100%{opacity:0;transform:scaleY(.28) translateY(45px)}}
+.strike{text-decoration:line-through;color:#9b8877;margin-right:10px;font-size:.9em}
+.letter-p{text-indent:2em;margin:0 0 8px 0}
+.letter-sign{text-align:right;margin-top:18px;padding-right:18px;position:relative}
+.ink-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,#264e86 35%,rgba(38,78,134,.35) 80%,transparent 100%);margin-left:4px;vertical-align:sub;box-shadow:0 0 4px rgba(38,78,134,.45)}
+.letter-ft{display:flex;justify-content:center;gap:14px;margin-top:18px;line-height:normal}

@@ -2,6 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><title>余忆</title>
 <style>
+/* 《余忆》网页/手机版样式层（View - CSS）：纸张色调、4 档响应式字号与 3D 拆信动画 */
 @font-face{font-family:song;src:url(FONT_URL)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 body{margin:0;background:#f9eddf;overflow:hidden;color:#44332a;font:28px song,"Songti SC","SimSun","Noto Serif CJK SC",serif}
@@ -144,6 +145,7 @@ body.compact-ui .med-list{width:295px}
 </style>
 <div id="game"><img id="pic" alt=""><main id="stage"></main><div id="toast-layer"></div><div id="echo-layer"></div><div id="overlay"></div></div>
 <script>
+/* 《余忆》网页/手机版状态层（Model & ViewModel）：剧情数据、存读档、多结局判定、音频与快进 */
 /* ============================================================================
  * 《余忆》V0.7+ 完整 Demo 手机/浏览器离线单文件版核心脚本
  * 严格锁定 V0.7 原版主菜单（5 按钮）、医学知识与照护助手（MK01-MK08 + 双模 AI）、3D 信封动画；
@@ -372,17 +374,22 @@ function canFast(st){
  let n=book[st.at]
  return !!n.lines[st.idx]&&!n.end&&!NO_FAST.has(st.at)
 }
-function stopAuto(){
- autoPlay=false
+function pauseAutoTimer(){
  if(autoTimer){clearTimeout(autoTimer);autoTimer=null}
 }
+function stopAuto(){
+ autoPlay=false
+ pauseAutoTimer()
+}
 function scheduleAuto(){
- if(autoTimer){clearTimeout(autoTimer);autoTimer=null}
- if(!autoPlay||!s||modal||showLog||activeSheet||!canFast(s)){stopAuto();return}
+ pauseAutoTimer()
+ if(!autoPlay||!s||!book[s.at]||book[s.at].end){if(autoPlay)stopAuto();return}
+ if(modal||showLog||activeSheet||!canFast(s))return
  const q=book[s.at].lines[s.idx]
  const ms=Math.max(1400,Math.min(3400,1100+(q.text||'').length*55))
  autoTimer=setTimeout(()=>{
-  if(!autoPlay||!s||modal||showLog||activeSheet||!canFast(s)){stopAuto();draw();return}
+  if(!autoPlay||!s||!book[s.at]||book[s.at].end){stopAuto();draw();return}
+  if(modal||showLog||activeSheet||!canFast(s))return
   act('@next')
  },ms)
 }
@@ -406,6 +413,7 @@ function fastRun(mode){
 
 /* ---------- 三、 锁定 V0.7 原版医学知识检索与在线双模 AI ---------- */
 const STOP_PHRASES=['怎么办','怎么样','怎么','如何','为什么','为啥','什么情况','什么','老人','老年人','妈妈','母亲','爸爸','父母','家人','家属','患者','应该','可以','能否','需要','请问','一下','是不是','有没有','怎么处理','学习']
+/* 《余忆》网页/手机版医学检索与 AI 服务层（Service）：离线双字检索 + 可选在线兼容 API */
 function bigrams(t){
  const c=(t||'').toLowerCase().replace(/[\s，。？！、：；“”‘’「」『』（）()【】《》·\-—,.?!:;]/g,'')
  if(c.length<=1)return c?new Set([c]):new Set()
@@ -502,8 +510,9 @@ async function askMedAI(query){
 }
 
 /* ---------- 四、 顶层弹窗打开与渲染（医学知识 / 回忆档案3页签 / 存读档 / 快进 / 信封3D动画） ---------- */
+/* 《余忆》网页/手机版弹窗视图层（View - Overlays）：医学知识、回忆档案、多槽位存档、3D 拆信 */
 function openMedSheet(cardId){
- stopAuto();modal=false;showLog=false;activeSheet='med'
+ pauseAutoTimer();modal=false;showLog=false;activeSheet='med'
  if(cardId)selCardId=cardId
  else if(profile.unlocked_cards.length){
   const unread=profile.unlocked_cards.find(id=>!profile.read_cards.includes(id))
@@ -513,12 +522,12 @@ function openMedSheet(cardId){
  hideToast();draw();renderOverlay()
 }
 function openArchivesSheet(tabName){
- stopAuto();modal=false;showLog=false;activeSheet='archives'
+ pauseAutoTimer();modal=false;showLog=false;activeSheet='archives'
  arcTab=tabName||'endings';arcDetail=''
  draw();renderOverlay()
 }
 function openSavesSheet(){
- stopAuto();modal=false;showLog=false;activeSheet='saves';savePending=null;saveMsg=''
+ pauseAutoTimer();modal=false;showLog=false;activeSheet='saves';savePending=null;saveMsg=''
  draw();renderOverlay()
 }
 function openFastSheet(){
@@ -530,7 +539,7 @@ function openResetConfirm(){
  draw();renderOverlay()
 }
 function openLetterCeremony(fromStory){
- stopAuto();modal=false;showLog=false;activeSheet='letter'
+ pauseAutoTimer();modal=false;showLog=false;activeSheet='letter'
  letterMode={fromStory:!!fromStory,phase:'sealed'}
  if(!profile.archives.includes('letter_full')){profile.archives.push('letter_full');persist()}
  draw();renderOverlay()
@@ -538,6 +547,7 @@ function openLetterCeremony(fromStory){
 function closeOverlay(){
  activeSheet=null;letterMode=null;savePending=null
  overlay.className='';overlay.textContent='';draw()
+ if(autoPlay)scheduleAuto()
 }
 function oel(tag,cl,t,p){
  let e=document.createElement(tag);if(cl)e.className=cl
@@ -944,7 +954,7 @@ function renderOverlay(){
  }
  if(scrollChatBottom){scrollChatBottom=false;setTimeout(()=>{main.scrollTop=main.scrollHeight},0)}
 }
-
+/* 《余忆》网页/手机版主舞台与交互层（View - Stage）：标题页、对白、探索热点、快捷键与启动 */
 function helpText(st,step){
  const at=st.at,node=book[at],f=st.flags
  if(at==='look'){
@@ -999,7 +1009,7 @@ function go(st,to){
 function act(id){
  if(activeSheet)return
  let fx=null
- if(id==='@menu'){stopAuto();if(showLog)showLog=false;else modal=!modal}
+ if(id==='@menu'){pauseAutoTimer();if(showLog)showLog=false;else modal=!modal}
  else if(id==='@med'){openMedSheet();return}
  else if(id==='@archives'){openArchivesSheet('endings');return}
  else if(id==='@rewind'){openArchivesSheet('flow');return}
@@ -1007,7 +1017,7 @@ function act(id){
  else if(id==='@fast'){openFastSheet();return}
  else if(id==='@reset'){openResetConfirm();return}
  else if(id==='@auto'){autoPlay=!autoPlay;draw();if(autoPlay)scheduleAuto();else stopAuto();return}
- else if(id==='@log'){stopAuto();showLog=true}
+ else if(id==='@log'){pauseAutoTimer();showLog=true}
  else if(id==='@log_close'){showLog=false}
  else if(id==='@hint_mode'){alwaysHint=!alwaysHint}
  else if(id==='@font'){largeText=!largeText}
@@ -1015,7 +1025,7 @@ function act(id){
  else if(id==='@bgm+'){quiet=false;bgmVol=Math.min(100,bgmVol+10)}
  else if(id==='@sfx-'){quiet=false;sfxVol=Math.max(0,sfxVol-10);fx='tap'}
  else if(id==='@sfx+'){quiet=false;sfxVol=Math.min(100,sfxVol+10);fx='tap'}
- else if(id==='@help'){stopAuto();helpStep++}
+ else if(id==='@help'){pauseAutoTimer();helpStep++}
  else if(id==='@sound'){quiet=!quiet;if(!quiet&&bgmVol<=0&&sfxVol<=0){bgmVol=35;sfxVol=55}}
  else if(id==='@start'){stopAuto();s={version:8,at:'door',idx:0,flags:{},log:[],cp:{}};helpStep=0;modal=showLog=false;checkUnlocks('door')}
  else if(id==='@resume'&&saved){stopAuto();s=JSON.parse(JSON.stringify(saved));helpStep=0;modal=showLog=false;checkUnlocks(s.at)}
@@ -1047,11 +1057,11 @@ function act(id){
    if(s.idx>=v.lines.length){
     lastLineTs=performance.now()
     if(!v.options.length){go(s,v.to);checkUnlocks(s.at);fx=stepSfx(prev,s,null)}
-    if(!canFast(s))stopAuto()
+    if(book[s.at]&&book[s.at].end)stopAuto();else if(!canFast(s))pauseAutoTimer()
    }
    helpStep=0
   }else{
-   stopAuto()
+   pauseAutoTimer()
    if(performance.now()-lastLineTs<220)return
    let o=v.options.find(a=>a.id===id&&ok(a.if,s.flags))
    if(!o)return

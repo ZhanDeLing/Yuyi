@@ -12,7 +12,9 @@ import sys
 here = Path(__file__).resolve().parent
 root = here.parent
 game = root / "game"
+sys.path.insert(0, str(here))
 sys.path.insert(0, str(game / "python-packages"))
+from assemble import assemble_template
 import yuyi_core as core
 
 book = json.loads((game / "book.json").read_text(encoding="utf8"))
@@ -41,7 +43,7 @@ for scene in book.values():
         paths.add("art/" + k + ".png")
 
 media_urls = {k: "game/" + k for k in sorted(paths)}
-template = (here / "template.html").read_text(encoding="utf8")
+template = assemble_template(write_cache=True)
 text = (
     template
     .replace("FONT_URL", "game/song.otf")
