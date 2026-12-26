@@ -296,16 +296,23 @@ async function saveCurrentDraft(silent=false){
 }
 
 async function loadAll(){
- const [ra, rb]=await Promise.all([fetch('/api/list'), fetch('/api/book')]);
- assetsData=await ra.json();
- const bj=await rb.json();
- bookData=bj.book||{}; bookKeys=Object.keys(bookData);
- bookHasBackup=!!bj.has_backup;
- facesList=bj.faces||[];
- glyphs=new Set(bj.glyphs||'');
- document.getElementById('workdir').textContent='当前工作目录：'+(bj.root||'');
- if(!bookData[curNode] && bookKeys.length)curNode=bookKeys[0];
- renderCats(); renderMain();
+ try{
+  const [ra, rb]=await Promise.all([fetch('/api/list'), fetch('/api/book')]);
+  assetsData=await ra.json();
+  const bj=await rb.json();
+  if(bj.err){
+   showStatus('读取 game/book.json 失败：'+bj.err+'（常见原因：手动编辑时漏了逗号/引号，或编码不是 UTF-8）','err');
+  }
+  bookData=bj.book||{}; bookKeys=Object.keys(bookData);
+  bookHasBackup=!!bj.has_backup;
+  facesList=bj.faces||[];
+  glyphs=new Set(bj.glyphs||'');
+  document.getElementById('workdir').textContent='当前工作目录：'+(bj.root||'');
+  if(!bookData[curNode] && bookKeys.length)curNode=bookKeys[0];
+  renderCats(); renderMain();
+ }catch(e){
+  showStatus('工具初始化失败：'+e.message+'（请关闭旧的黑框后重新双击打开）','err');
+ }
 }
 
 function renderCats(){
@@ -673,7 +680,15 @@ class StudioHandler(BaseHTTPRequestHandler):
             return
         if parsed.path == "/api/book":
             book_path = GAME / "book.json"
-            book = json.loads(book_path.read_text(encoding="utf8")) if book_path.is_file() else {}
+            book = {}
+            err_msg = ""
+            if book_path.is_file():
+                try:
+                    book = json.loads(book_path.read_text(encoding="utf-8-sig"))
+                except Exception as e:
+                    err_msg = str(e)
+            else:
+                err_msg = "未找到 game/book.json 文件"
             faces = sorted(p.stem for p in (GAME / "art" / "faces").glob("*.png"))
             self._json({
                 "root": str(ROOT),
@@ -681,6 +696,7 @@ class StudioHandler(BaseHTTPRequestHandler):
                 "faces": faces,
                 "glyphs": OTF_GLYPHS,
                 "has_backup": (BACKUP / "book.json").is_file(),
+                "err": err_msg,
             })
             return
         if parsed.path == "/file":
