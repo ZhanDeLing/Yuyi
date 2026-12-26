@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "version": "v0.8.8-1fc55fc",
+  "modes": [
+    "handoff"
+  ],
+  "files": {
+    "PROJECT_OVERVIEW.md": "PROJECT_OVERVIEW.md",
+    "FEATURE_MATRIX.md": "FEATURE_MATRIX.md",
+    "BUSINESS_RULES.md": "BUSINESS_RULES.md",
+    "TEST_SETUP.md": "TEST_SETUP.md",
+    "ACCEPTANCE_CRITERIA.md": "ACCEPTANCE_CRITERIA.md",
+    "KNOWN_ISSUES.md": "KNOWN_ISSUES.md"
+  },
+  "applicability": {},
+  "approvals": [],
+  "tasks": {
+    "identity": "核对项目、版本及需求来源",
+    "scope": "核对授权、环境与执行边界",
+    "handoff": "核对启动复现步骤、功能矩阵和验收标准",
+    "review": "逐份核对报告内容、限制及证据真实性"
+  }
+}

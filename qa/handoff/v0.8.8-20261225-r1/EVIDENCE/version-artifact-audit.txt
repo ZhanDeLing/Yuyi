@@ -1,0 +1,47 @@
+=== YUYI VERSION & ARTIFACT AUDIT (2026-12-25) ===
+Python: 3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]
+Main Repo Path: D:\余忆\Yuyi-Repo
+Main Branch: main
+Main HEAD: 1fc55fcb6985fc7f6c365f63ff2d65765604a85d
+Main Recent Log:
+1fc55fc Sync Yuyi V0.8.8 updates
+c12ebc8 Sync Yuyi V0.8.8 updates
+5b0b1a7 Use pure-ASCII bat calling Python sync_git.py to avoid cmd encoding bugs
+Main Remotes:
+gitee	https://gitee.com/zhandeling/yuyi.git (fetch)
+gitee	https://gitee.com/zhandeling/yuyi.git (push)
+origin	https://github.com/ZhanDeLing/Yuyi.git (fetch)
+origin	https://github.com/ZhanDeLing/Yuyi.git (push)
+Main Status (ignoring untracked qa/): CLEAN
+
+--- Key Source & Runtime Files (Main Repo) ---
+main.py: size=58004 sha256=a37b696d0ba62c5aed9735d12cd517dfd5704ee7ab22fbdea82353297ba74d48
+phone.py: size=4167 sha256=f019606096865b8cd97437f52a8347f35c6d4c0fad06105d577ea30059951d49
+index.html: size=271507 sha256=d284b9dcbf590595a7e1d5050eaceeb19d77c9771c9cbc90c7992857d83e420a
+game/script.rpy: size=51538 sha256=2474942587b0dee6fb045384207bcdd4234f10b0305f5944443b560c204d9cde
+game/book.json: size=230355 sha256=bf2da5f06794c3d15179a1098a85471fa6f56f1c7f8d1828334db3cb094369f8
+game/medical_kb.json: size=33946 sha256=43d96a18751c1d5867ce6ec54db59e6cc2ff2de219f3d7601c521156dc3b950d
+game/python-packages/yuyi_core.py: size=22276 sha256=6737a188408f446965b9cd9d5a96b0af7bde7f51a5c947a44f01e04084f0709f
+game/python-packages/yuyi_med.py: size=12735 sha256=ab23142bee9b1f7b6625d76f479b1ad907c57ce81017d153a4abde9e1dbfeea4
+mobile/template.html: size=72952 sha256=48eacfd6a353f0956e2404fb34a95856da9f9d3d74faa0cb66c61d82c3ed657b
+mobile/build_pages.py: size=2273 sha256=559222a6f4887f4d7900416fb9dc9d63e9c04ad862c86deb5e1a45c2de2460a8
+mobile/rebuild.py: size=3769 sha256=0455ac762d7868f7ddd41489caf6c8ae63387040a3c20f6c00400320cf69236c
+tools/asset_studio.py: size=40945 sha256=d3b3e6274f7262633bff2afdee685deb40ae72658ede68e199d0bdc445348192
+tools/replace_audio.py: size=5607 sha256=18ec17205efc00e198a8960fdb77f85ab31f40247ff79375f6a0acb9fa640f53
+tools/sync_git.py: size=1483 sha256=e8d4d98b4517cb1fcc7e42a60523a560c272c096c2f1c6ddf5cc774b550a49b0
+双击启动-余忆.bat: size=429 sha256=14f364dc93594b6f0607647557c0ef4a752480e8028b2dfd57e67e708753e602
+
+book.json nodes: 206 | medical_kb cards: 8
+book.json contains '阿尔兹海默症' (from 改版后/1/book.json): True
+index.html contains '阿尔兹海默症' (synced with book.json): True
+mobile/余忆-手机横屏版.html exists in Main Repo: True
+
+--- Candidate / Sibling Versions (Isolated) ---
+Refactor Worktree: D:\余忆\Yuyi-Refactor-Test | branch=dev/modular | HEAD=30e9929610e5075024d0dd24f2b92d4262e0d969
+Refactor Dirty:
+M game/book.json
+ M index.html
+ M tools/asset_studio.py
+D:\余忆\课程提交材料包-V0.8.8\源码压缩包-余忆-V0.8.8.zip: size=142961343 sha256=85764ec62d07f540e5b3449ffcf5acb9e0c7e42f1e221c0f7a32b585444ee9e8
+D:\余忆\课程提交材料包-V0.8.8\其他材料-余忆-V0.8.8-手机离线试玩版.html: size=41418424 sha256=197823a188ce66f4a9f9b92594d76c71696536d5a081fa96e483b229ad9e4436
+D:\余忆\余忆-V0.8.9-测试版.zip: size=114824202 sha256=3a8b4dda49d4ba2ff6f8480c70a9e393e3f26d18a77dcb27a6d5be9c80068081

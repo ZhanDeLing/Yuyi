@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "version": "v0.8.8-1fc55fc",
+  "modes": [
+    "test"
+  ],
+  "files": {
+    "TEST_PLAN.md": "TEST_PLAN.md",
+    "TEST_CASES.md": "TEST_CASES.md",
+    "QA_REPORT.md": "QA_REPORT.md",
+    "BUG_REPORT.md": "BUG_REPORT.md",
+    "UX_REVIEW.md": "UX_REVIEW.md",
+    "SCENARIO_SIMULATION.md": "SCENARIO_SIMULATION.md",
+    "TEST_DATA": "TEST_DATA",
+    "AUTOMATION": "AUTOMATION"
+  },
+  "applicability": {
+    "simulation": "yes",
+    "data": "yes",
+    "automation": "yes"
+  },
+  "approvals": [],
+  "tasks": {
+    "identity": "核对项目、版本及需求来源",
+    "scope": "核对授权、环境与执行边界",
+    "test": "逐项核对用例执行记录与缺陷报告",
+    "review": "逐份核对报告内容、限制及证据真实性"
+  }
+}

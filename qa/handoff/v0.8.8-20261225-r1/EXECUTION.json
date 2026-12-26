@@ -1,0 +1,56 @@
+{
+  "tasks": {
+    "identity": "已核对主仓库 D:\\余忆\\Yuyi-Repo（分支 main，HEAD 1fc55fcb6985fc7f6c365f63ff2d65765604a85d，工作区干净），记录 15 个核心源码/产物 SHA-256，确认 game/book.json 与 index.html 同步，并隔离记录候选分支 dev/modular 及历史 ZIP 差异（见 PROJECT_OVERVIEW.md 与 EVIDENCE/version-artifact-audit.txt）。",
+    "scope": "已核对本次仅执行 handoff（开发交接），零修改任何业务代码，未触碰锁定备份目录，无硬编码密钥或真实个人隐私写入文档；明确区分已核对静态/烟雾事实与尚未执行的独立实机测试范围（见 PROJECT_OVERVIEW.md、TEST_SETUP.md、KNOWN_ISSUES.md）。",
+    "handoff": "已完成 6 份自包含交接文档（PROJECT_OVERVIEW.md、FEATURE_MATRIX.md、BUSINESS_RULES.md、TEST_SETUP.md、ACCEPTANCE_CRITERIA.md、KNOWN_ISSUES.md），覆盖 9 大功能模块、8 项已确认业务规则、5 项待确认假设、5 种启动方式、账号/会话与数据重置、安全限制及 10 项验收标准。",
+    "review": "已逐份核对 6 份报告的二级标题、版本号、文件路径、SHA-256 证据哈希、已知问题（KI-01 至 KI-06）与未验证项（NT-01 至 NT-06），确认内容与证据一致且未将未实测项标为通过。"
+  },
+  "cases": [
+    {
+      "id": "H-01",
+      "scope": "只读核对主仓库 D:\\余忆\\Yuyi-Repo（main/1fc55fc）与外部运行产物版本一致性（Windows 11 / Python 3.15.2）",
+      "steps": "前置：不修改任何业务代码。执行版本与哈希核对脚本，记录 Git HEAD、核心源码 SHA-256、book.json 与 index.html 同步性及候选目录/历史 ZIP 指纹。",
+      "expected": "主仓库工作区干净，book.json（206 节点）与 index.html 同步，多候选版本差异明确隔离记录。",
+      "basis": "SKILL.md 第 2 节、第 3 节（建立项目身份与事实来源）",
+      "actual": "主仓库 main 位于 1fc55fc 且干净；book.json（230355 B，206 节点）与 index.html（271507 B）均含最新改动；候选分支 dev/modular 与 3 个历史/测试打包物已隔离记录。",
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "EVIDENCE/version-artifact-audit.txt",
+          "sha256": "6f8b35bd36684016c8e6f5e2dd4e36e1704b6e98b56e73e7b9d451eebbf64b6a"
+        }
+      ]
+    },
+    {
+      "id": "H-02",
+      "scope": "只读运行主仓库既有自动化回归脚本 tests/routes.py（Python 3.15.2，无第三方依赖）",
+      "steps": "前置：位于 D:\\余忆\\Yuyi-Repo。执行 python tests/routes.py 核对 4 结局可达性、9 检查点、8 张医学卡片及 HTML/Python 元数据一致性。",
+      "expected": "退出码 0，4 结局 A/B/C/D 可达，9 检查点与 8 医学卡片完整，HTML/Python 引擎一致。",
+      "basis": "已确认需求 AC-03、AC-04、AC-06",
+      "actual": "退出码 0：OK 4 endings reachable: ['A', 'B', 'C', 'D'] | 9 checkpoints: 9 | 8 med cards: ['MK01'..'MK08'] | preset routes visited 194/206 nodes | HTML/Python parity OK。",
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "EVIDENCE/routes-check.txt",
+          "sha256": "51d0e05299bd6b21ab6193fe4d83a11ba34f2371ad2dab2fe34a9cc167cfffaf"
+        }
+      ]
+    },
+    {
+      "id": "H-03",
+      "scope": "只读烟雾验证 phone.py 本地 HTTP 服务启动与路径越权防护（127.0.0.1 随机空闲端口）",
+      "steps": "前置：不修改源码。通过 phone.create_server('127.0.0.1', 0) 启动服务，依次 GET /、/game/book.json、/game/art/bg/cover.png、/game/../main.py，随后关闭服务。",
+      "expected": "首页与 game/ 内静态资源返回 HTTP 200；越权遍历路径 /game/../main.py 返回 HTTP 403。",
+      "basis": "已确认需求 AC-01 与本地 HTTP 安全边界规则",
+      "actual": "GET / 返回 200（271507 B）、GET /game/book.json 返回 200（230355 B）、GET /game/art/bg/cover.png 返回 200（2231040 B）、GET /game/../main.py 返回 HTTP 403 Forbidden。",
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "EVIDENCE/http-smoke-check.txt",
+          "sha256": "35ddf916ab462d211fa066e94541d71fd568a376b0a22e57490c96026892bcbb"
+        }
+      ]
+    }
+  ],
+  "defects": []
+}

@@ -1,0 +1,44 @@
+{
+  "version": 7,
+  "exportedAt": "2026-12-20T08:00:00.000Z",
+  "s": {
+    "at": "contact",
+    "idx": 99,
+    "flags": {
+      "shift": 1,
+      "train": 1,
+      "reply": 1
+    },
+    "log": [
+      {
+        "role": "小满",
+        "text": "（虚构旧版V0.7迁移测试样本：原停留在已废弃节点 contact）"
+      }
+    ],
+    "cp": {},
+    "version": 7
+  },
+  "slots": [
+    null,
+    null,
+    null
+  ],
+  "profile": {
+    "unlocked_cards": [
+      "MK01",
+      "MK04"
+    ],
+    "read_cards": [
+      "MK01"
+    ],
+    "archives": [
+      "ferry_rec"
+    ],
+    "collection": [
+      "D"
+    ],
+    "seen": [
+      "door:0"
+    ]
+  }
+}

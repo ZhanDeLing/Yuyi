@@ -1,0 +1,30 @@
+{
+  "version": 8,
+  "exportedAt": "2026-12-25T12:00:00.000Z",
+  "s": {
+    "at": "__nonexistent_node_999__",
+    "idx": -5,
+    "flags": {
+      "xss": "<img src=x onerror=alert(1)>"
+    },
+    "log": [
+      {
+        "role": "<script>alert(1)</script>",
+        "text": "<img src=x onerror=alert(1)>"
+      }
+    ],
+    "cp": {},
+    "version": 8
+  },
+  "slots": [
+    null,
+    null,
+    null
+  ],
+  "profile": {
+    "collection": [
+      "A",
+      "INVALID_ENDING"
+    ]
+  }
+}

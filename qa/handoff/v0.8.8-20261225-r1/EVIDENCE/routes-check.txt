@@ -1,0 +1,7 @@
+cmd: python tests/routes.py (cwd=D:\余忆\Yuyi-Repo)
+returncode: 0
+stdout:
+OK 4 endings reachable: ['A', 'B', 'C', 'D'] | 9 checkpoints: 9 | 8 med cards: ['MK01', 'MK02', 'MK03', 'MK04', 'MK05', 'MK06', 'MK07', 'MK08'] | preset routes visited 194/206 nodes | HTML/Python parity OK
+
+stderr:
+

@@ -1,0 +1,5 @@
+phone.create_server('127.0.0.1', 0) bound port=52791
+GET / -> HTTP 200 bytes=271507
+GET /game/book.json -> HTTP 200 bytes=230355
+GET /game/art/bg/cover.png -> HTTP 200 bytes=2231040
+GET /game/../main.py -> HTTPError: HTTP Error 403: Forbidden
